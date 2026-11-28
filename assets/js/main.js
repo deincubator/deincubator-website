@@ -1,0 +1,88 @@
+/* ===== SITE SETTINGS: edit these two lines only ===== */
+var BOOKING_URL = '';   // e.g. 'https://calendly.com/deincubator/30min'  (leave '' until you have it)
+var GA4_ID = '';        // e.g. 'G-XXXXXXXXXX' from Google Analytics      (leave '' to disable analytics)
+var FORMSPREE_ID = '';  // e.g. 'xyzabcd' from formspree.io/f/xyzabcd    (leave '' until you have it)
+/* ==================================================== */
+document.documentElement.classList.add('js');
+(function(){
+  // Mobile menu
+  var b=document.querySelector('.nav-toggle'), n=document.getElementById('site-nav');
+  if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';});}
+  var y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
+
+  // Booking links: any element with class "book-call" opens the booking page once BOOKING_URL is set
+  document.querySelectorAll('.book-call').forEach(function(a){
+    if(BOOKING_URL){a.href=BOOKING_URL;a.target='_blank';a.rel='noopener';}
+  });
+  document.querySelectorAll('.book-only').forEach(function(el){ if(!BOOKING_URL) el.hidden=true; });
+
+  // Forms: Netlify Forms (works automatically on Netlify). On any other host, falls back to the visitor's email app.
+  function encode(fd){var p=[];fd.forEach(function(v,k){p.push(encodeURIComponent(k)+'='+encodeURIComponent(v));});return p.join('&');}
+  document.querySelectorAll('form[data-netlify]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var err=f.querySelector('.error'), missing=false;
+      f.querySelectorAll('[required]').forEach(function(i){ if(!(i.value||'').trim()) missing=true; });
+      if(missing){ if(err){err.textContent='Please fill in the required fields, then send again.';err.hidden=false;} return; }
+      if(err) err.hidden=true;
+      var btn=f.querySelector('button[type=submit]'); if(btn){btn.disabled=true;btn.textContent='Sending…';}
+      var fd=new FormData(f);
+      if((fd.get('bot-field')||'').length){ window.location.href='thank-you.html'; return; }  // spam bot
+      var req;
+      if(FORMSPREE_ID){
+        fd.delete('bot-field'); fd.append('_subject','Website: '+(f.getAttribute('data-subject')||'Enquiry')+' ('+(fd.get('name')||'')+')');
+        if(fd.get('email')) fd.append('_replyto',fd.get('email'));
+        req=fetch('https://formspree.io/f/'+FORMSPREE_ID,{method:'POST',headers:{'Accept':'application/json'},body:fd});
+      } else {
+        req=fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:encode(fd)});
+      }
+      req.then(function(r){ if(!r.ok) throw 0; track('generate_lead',{form:f.getAttribute('name')}); window.location.href='thank-you.html'; })
+        .catch(function(){
+          var lines=[]; fd.forEach(function(v,k){ if(k!=='form-name'&&k!=='bot-field'&&v) lines.push(k+': '+v); });
+          var subj='Website: '+(f.getAttribute('data-subject')||'Enquiry')+' ('+(fd.get('name')||'')+')';
+          window.location.href='mailto:corporate@deincubator.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n'));
+          if(btn){btn.disabled=false;btn.textContent='Send';}
+        });
+    });
+  });
+  var ef=document.getElementById('enquiry');
+  if(ef&&location.hash==='#invest'){var s=ef.elements['interest'];for(var k=0;k<s.options.length;k++){if(/Investment/.test(s.options[k].text)){s.selectedIndex=k;}}}
+
+  // Insights topic filter
+  var chips=document.querySelectorAll('.chip'), list=document.getElementById('ins-list'), cnt=document.getElementById('ins-count');
+  if(chips.length&&list){
+    var items=list.querySelectorAll('li');
+    chips.forEach(function(c){c.addEventListener('click',function(){
+      var f=c.getAttribute('data-f'), n=0;
+      chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false');});
+      items.forEach(function(li){var show=f==='all'||li.getAttribute('data-topic')===f; li.hidden=!show; if(show)n++;});
+      if(cnt) cnt.textContent=n+' articles shown';
+    });});
+  }
+
+  // Analytics (Google Analytics 4), loaded only after the visitor accepts
+  function track(ev,p){ if(window.gtag) window.gtag('event',ev,p||{}); }
+  function loadGA(){
+    if(!GA4_ID||window.gtag) return;
+    var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+GA4_ID; document.head.appendChild(s);
+    window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments);};
+    gtag('js',new Date()); gtag('config',GA4_ID,{anonymize_ip:true});
+  }
+  if(GA4_ID){
+    var c=null; try{c=localStorage.getItem('di-consent');}catch(e){}
+    if(c==='yes') loadGA();
+    else if(c!=='no'){
+      var bar=document.createElement('div'); bar.className='consent'; bar.setAttribute('role','dialog'); bar.setAttribute('aria-label','Cookie consent');
+      bar.innerHTML='<p>We use analytics cookies to understand which pages help visitors. No advertising cookies.</p><div><button type="button" class="btn" data-c="yes">Accept</button><button type="button" class="btn btn-line" data-c="no">Decline</button></div>';
+      document.body.appendChild(bar);
+      bar.addEventListener('click',function(e){var v=e.target.getAttribute('data-c'); if(!v) return; try{localStorage.setItem('di-consent',v);}catch(x){} bar.remove(); if(v==='yes') loadGA();});
+    }
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a'); if(!a) return;
+    var h=a.getAttribute('href')||'';
+    if(/\.pdf$/.test(h)) track('file_download',{file:h});
+    else if(/^mailto:|^tel:|wa\.me/.test(h)) track('contact_click',{href:h});
+    else if(a.classList.contains('book-call')) track('book_call_click');
+  });
+})();

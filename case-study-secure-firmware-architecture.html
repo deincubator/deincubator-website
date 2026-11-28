@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure firmware architecture for TrustZone-enabled STM32 edge devices: a redacted case study</title>
+<meta name="description" content="How we determined and implemented secure firmware requirements for STM32F4/H7/L5 industrial IoT devices, aligned with IEC 61508, NIST SP 800-193 and ETSI…">
+<link rel="canonical" href="https://deincubator.com/case-study-secure-firmware-architecture.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F1E36">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="De Incubator">
+<meta property="og:title" content="Secure firmware architecture for TrustZone-enabled STM32 edge devices: a redacted case study">
+<meta property="og:description" content="How we determined and implemented secure firmware requirements for STM32F4/H7/L5 industrial IoT devices, aligned with IEC 61508, NIST SP 800-193 and ETSI…">
+<meta property="og:url" content="https://deincubator.com/case-study-secure-firmware-architecture.html">
+<meta property="og:image" content="https://deincubator.com/images/og/case-study-secure-firmware-architecture.png">
+<meta property="og:locale" content="en_SG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DeIncubator">
+<meta name="author" content="Dr. Rajiv Ranjan">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://deincubator.com/#org", "name": "De Incubator Pte. Ltd.", "alternateName": "De Incubator", "url": "https://deincubator.com/", "logo": "https://deincubator.com/images/logo.png", "image": "https://deincubator.com/images/og-image.png", "description": "Singapore-based deep-tech incubator and technology, innovation and investment intermediary offering Disruptive Incubation-as-a-Service (DIAAS), patenting, research publication support, embedded and IoT engineering, and satellite IoT services.", "email": "corporate@deincubator.com", "telephone": "+65-8225-3649", "address": {"@type": "PostalAddress", "streetAddress": "10 Anson Road, #10-11, International Plaza", "addressLocality": "Singapore", "postalCode": "079903", "addressCountry": "SG"}, "areaServed": ["Singapore", "India", "Malaysia", "Belgium", "Worldwide"], "knowsAbout": ["Embedded firmware", "Embedded security", "Edge AI", "Power electronics firmware", "Solar microinverter grid codes", "Battery management systems", "EV chargers", "UPS firmware", "HVAC controls", "Building automation protocols", "Industrial IoT", "NAND flash and SSD firmware", "NVMe and PCIe", "UEFI firmware", "Functional safety IEC 61508 and ISO 26262", "Information security management (ISO/IEC 27001 ISMS)", "Patents and IP strategy", "Startup incubation", "Satellite IoT"], "founder": {"@type": "Person", "name": "Dr. Rajiv Ranjan", "jobTitle": "CEO"}, "sameAs": ["https://www.linkedin.com/company/de-incubator-pte-ltd-singapore/", "https://www.facebook.com/de.incubator.98", "https://www.instagram.com/deincubator/", "https://www.x.com/DeIncubator", "https://www.youtube.com/channel/UCD_gukUSoH3kXiBCp1Pxvbw", "https://www.pinterest.com/DeIncubator", "https://www.youtube.com/@disruptiveincubation-as-a-4308"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Secure firmware architecture for TrustZone-enabled STM32 edge devices: a redacted case study", "author": [{"@type": "Person", "name": "Dr. Rajiv Ranjan", "jobTitle": "CEO", "url": "https://sg.linkedin.com/in/rajiv-ranjan-singh-sengar", "sameAs": ["https://sg.linkedin.com/in/rajiv-ranjan-singh-sengar"]}, {"@id": "https://deincubator.com/#org"}], "publisher": {"@id": "https://deincubator.com/#org"}, "datePublished": "2026-11-27", "mainEntityOfPage": "https://deincubator.com/case-study-secure-firmware-architecture.html", "image": "https://deincubator.com/images/og/case-study-secure-firmware-architecture.png", "wordCount": 743, "inLanguage": "en", "genre": "Case study"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deincubator.com/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://deincubator.com/case-studies.html"}, {"@type": "ListItem", "position": 3, "name": "Secure firmware architecture for TrustZone-enabled STM32 edge devices: a redacted case study", "item": "https://deincubator.com/case-study-secure-firmware-architecture.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="De Incubator home"><img src="images/brand/emblem.png" alt="" width="72" height="30"><span><b>De Incubator</b><small>Deep-tech incubator, Singapore</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul><li><a href="incubation.html">Incubation</a></li><li><a href="engineering.html">Engineering</a></li><li><a href="quantum-technologies.html">Quantum</a></li><li><a href="academic-research-support.html">Research</a></li><li><a href="case-studies.html">Case studies</a></li><li><a href="insights.html">Insights</a></li><li><a href="clients-and-events.html">Clients</a></li><li><a href="about-us.html">About</a></li><li><a href="work-with-us.html">Work with us</a></li><li><a class="btn" href="contact-us.html">Contact us</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+<header class="page-head"><div class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> / <a href="case-studies.html">Case studies</a></p>
+<p class="ins-topic">Embedded systems &amp; firmware · Case study</p>
+<h1 class="post-title">Secure firmware architecture for TrustZone-enabled STM32 edge devices: a redacted case study</h1>
+<p class="post-meta">By <strong><a href="https://sg.linkedin.com/in/rajiv-ranjan-singh-sengar" target="_blank" rel="noopener">Dr. Rajiv Ranjan</a></strong>, CEO, De Incubator · <time datetime="2026-11-27">27 November 2026</time> · 4 min read</p>
+<p class="pdf-banner">Downloaded from <a href="https://deincubator.com/">deincubator.com</a> · Read online: <a href="https://deincubator.com/case-study-secure-firmware-architecture.html">deincubator.com/case-study-secure-firmware-architecture.html</a></p>
+<p class="post-pdf"><a class="pdf-dl" href="pdf/case-study-secure-firmware-architecture.pdf" download>Download PDF</a></p>
+</div></header>
+<div class="wrap post-wrap"><div class="prose">
+<p>The purpose of a secure firmware architecture is to protect embedded systems, and the wider products or environments they control, from cybersecurity threats, manipulation, data theft or system compromise at the lowest level of operation: the firmware. This redacted case study shows how we determined the security requirements for a family of STM32-based industrial devices, first generically and then for the specific project.</p>
+<h2>1. Generic requirements determination</h2>
+<h3>1.1 Context-level synopsis</h3>
+<p>A secure firmware architecture is requirements-driven and threat-aware, and it aligns with industry standards such as IEC 62443, ISO/SAE 21434, NIST SP 800-193 and ETSI EN 303 645. The process typically includes, but is not limited to, the following phases:</p>
+<div class="tbl"><table><thead><tr><th>Phase</th><th>Area of interest</th></tr></thead><tbody><tr><td>Threat modelling</td><td>Assets, attack vectors, threat agents</td></tr><tr><td>Use-case security analysis</td><td>Boot process, communication, firmware update</td></tr><tr><td>Compliance mapping</td><td>Industry, legal, product-specific</td></tr><tr><td>Risk assessment</td><td>Probability vs. impact, STRIDE/DREAD</td></tr></tbody></table></div>
+<h3>1.2 Core secure firmware architectural requirements</h3>
+<p><strong>Boot-time security.</strong> Secure boot with Root-of-Trust (RoT) validation, for example through SHA-256, ECC and PKI; a chain of trust from Boot ROM to bootloader to OS; and anti-rollback with version verification.</p>
+<p><strong>Runtime protection.</strong> Memory Protection Units (MPU); stack canaries and W^X memory enforcement; anti-glitch protection; and real-time watchdog and system health checks.</p>
+<p><strong>Update and patch management.</strong> Over-the-air (OTA) or local secure update with signed and encrypted firmware; atomic updates with fallback (A/B partitions); and version control with rollback protection.</p>
+<p><strong>Cryptography and key management.</strong> Secure key storage (eFuse, TPM, TrustZone, HSM); symmetric (AES-128/256) and asymmetric (ECC/RSA) support; a hardware True Random Number Generator (TRNG); and secure key provisioning during manufacturing.</p>
+<p><strong>Interface and communication security.</strong> TLS/DTLS for external connectivity such as MQTT and HTTPS; protection of sensitive SPI and I²C buses; and secure debug, such as JTAG lock and SWD access control.</p>
+<p><strong>Access control.</strong> Device and user authentication; secure provisioning of root certificates and cloud onboarding; and trusted execution (TF-M, OP-TEE, Arm TrustZone).</p>
+<h3>1.3 Requirements in tabular form (excerpt)</h3>
+<div class="tbl"><table><thead><tr><th>Requirement ID</th><th>Category</th><th>Description</th><th>Justification</th></tr></thead><tbody><tr><td style="white-space:nowrap">SEC-FW-001</td><td>Boot security</td><td>Firmware must verify the signature at every boot step</td><td>Prevent malicious code injection</td></tr><tr><td style="white-space:nowrap">SEC-FW-005</td><td>Update security</td><td>Support encrypted OTA with rollback protection</td><td>Ensure integrity and prevent downgrade</td></tr><tr><td style="white-space:nowrap">SEC-FW-012</td><td>Debug port security</td><td>JTAG/SWD must be locked post-production</td><td>Prevent reverse engineering</td></tr><tr><td style="white-space:nowrap">SEC-FW-020</td><td>Key management</td><td>Use a hardware secure element for key storage</td><td>Protect sensitive credentials</td></tr></tbody></table></div>
+<h2>2. Project-specific requirements: STM32 platform checklist</h2>
+<p><strong>Platform scope:</strong> STM32F4, STM32H7 and STM32L5 with TrustZone enabled. <strong>Use cases:</strong> industrial IoT, smart edge device, secure bootloader. <strong>Compliance goal:</strong> IEC 61508, NIST SP 800-193, ETSI EN 303 645. Every requirement below was implemented and verified (&#10003;).</p>
+<h3>2.1 Boot-time security</h3>
+<div class="tbl"><table><thead><tr><th>ID</th><th>Requirement</th><th>Description</th><th>Status</th></tr></thead><tbody><tr><td style="white-space:nowrap">SECBOOT-1</td><td>Secure boot with root of trust</td><td>Enable secure boot using STM32 BSEC/OTP fuses and STM32 trusted boot</td><td>&#10003;</td></tr><tr><td style="white-space:nowrap">SECBOOT-2</td><td>Boot image authentication</td><td>Enforce cryptographic signature validation (ECDSA/SHA-256)</td><td>&#10003;</td></tr><tr><td style="white-space:nowrap">SECBOOT-3</td><td>Anti-rollback support</td><td>Maintain a firmware version counter in secure storage, such as OTP</td><td>&#10003;</td></tr><tr><td style="white-space:nowrap">SECBOOT-4</td><td>Boot failure recovery</td><td>Implement a fallback boot partition or recovery mode</td><td>&#10003;</td></tr></tbody></table></div>
+<h3>2.2 Runtime protection and integrity</h3>
+<div class="tbl"><table><thead><tr><th>ID</th><th>Requirement</th><th>Description</th><th>Status</th></tr></thead><tbody><tr><td style="white-space:nowrap">SECRUN-1</td><td>Stack overflow protection</td><td>Use the MPU and compiler guards or stack canaries</td><td>&#10003;</td></tr><tr><td style="white-space:nowrap">SECRUN-2</td><td>Memory Protection Unit</td><td>Isolate privileged from non-privileged code and data</td><td>&#10003;</td></tr><tr><td style="white-space:nowrap">SECRUN-3</td><td>Secure debug disable</td><td>Lock SWD/JTAG access post-production</td><td>&#10003;</td></tr><tr><td style="white-space:nowrap">SECRUN-4</td><td>Watchdog and tamper interrupts</td><td>Enable the tamper-pin IRQ and dual watchdogs (IWDG, WWDG)</td><td>&#10003;</td></tr><tr><td style="white-space:nowrap">SECRUN-5</td><td>Interrupt sanitisation</td><td>Sanitise the vector table and validate ISR origin</td><td>&#10003;</td></tr></tbody></table></div>
+<h3>2.3 Key management and cryptography</h3>
+<div class="tbl"><table><thead><tr><th>ID</th><th>Requirement</th><th>Description</th><th>Status</th></tr></thead><tbody><tr><td style="white-space:nowrap">SEC-KEY1</td><td>Secure key storage</td><td>Use STM32 TrustZone with secure RAM or eFuse to protect keys</td><td>&#10003;</td></tr><tr><td style="white-space:nowrap">SEC-KEY2</td><td>Hardware-accelerated crypto</td><td>Use the STM32 crypto peripherals (AES, SHA-256, RNG)</td><td>&#10003;</td></tr><tr><td style="white-space:nowrap">SEC-KEY3</td><td>Key provisioning and wipe</td><td>Implement secure manufacturing provisioning and zeroisation</td><td>&#10003;</td></tr><tr><td style="white-space:nowrap">SEC-KEY4</td><td>Session key management</td><td>Rotate keys during OTA or the secure session handshake</td><td>&#10003;</td></tr></tbody></table></div>
+<h3>2.4 OTA update security</h3>
+<div class="tbl"><table><thead><tr><th>ID</th><th>Requirement</th><th>Description</th><th>Status</th></tr></thead><tbody><tr><td style="white-space:nowrap">SECOTA-1</td><td>OTA image signing</td><td>All update binaries must be signed (ECDSA + SHA-256)</td><td>&#10003;</td></tr><tr><td style="white-space:nowrap">SECOTA-2</td><td>Encrypted update package</td><td>Encrypt images using AES-GCM or AES-CCM</td><td>&#10003;</td></tr><tr><td style="white-space:nowrap">SECOTA-3</td><td>Rollback protection</td><td>Firmware versioning must prevent downgrades</td><td>&#10003;</td></tr><tr><td style="white-space:nowrap">SECOTA-4</td><td>A/B firmware partitioning</td><td>Maintain dual partitions with integrity-check fallback</td><td>&#10003;</td></tr><tr><td style="white-space:nowrap">SECOTA-5</td><td>Update authentication and validation</td><td>Authenticate and verify the image before applying it</td><td>&#10003;</td></tr></tbody></table></div>
+<h3>2.5 Peripheral and communication security</h3>
+<div class="tbl"><table><thead><tr><th>ID</th><th>Requirement</th><th>Description</th><th>Status</th></tr></thead><tbody><tr><td style="white-space:nowrap">SECCOM-1</td><td>TLS/DTLS for external comms</td><td>Secure MQTT/HTTPS using TLS/DTLS with the STM32 crypto engines</td><td>&#10003;</td></tr><tr><td style="white-space:nowrap">SECCOM-2</td><td>Secure debug interface</td><td>SWD/JTAG disabled or password-gated through the boot configuration</td><td>&#10003;</td></tr><tr><td style="white-space:nowrap">SECCOM-3</td><td>Encrypted bus communication</td><td>Protect sensitive I²C/SPI buses where applicable</td><td>&#10003;</td></tr></tbody></table></div>
+<h3>2.6 Compliance and logging</h3>
+<div class="tbl"><table><thead><tr><th>ID</th><th>Requirement</th><th>Description</th><th>Status</th></tr></thead><tbody><tr><td style="white-space:nowrap">SECCOMP-1</td><td>Audit logging</td><td>Log tamper events, reset causes and failed login attempts</td><td>&#10003;</td></tr><tr><td style="white-space:nowrap">SECCOMP-2</td><td>Standard mapping</td><td>Map controls to IEC 61508 and NIST SP 800-193</td><td>&#10003;</td></tr><tr><td style="white-space:nowrap">SECCOMP-3</td><td>Test vectors for security validation</td><td>Maintain reproducible test scripts for every security module</td><td>&#10003;</td></tr></tbody></table></div>
+<h2>3. Outcome</h2>
+<p>The result was a traceable requirements baseline running from threat model to implementation to test vector. Every boot-time, runtime, key-management, OTA, communication and logging requirement was implemented on the target STM32 families and mapped to the chosen standards, giving the client a firmware foundation that can be audited and extended across its product line.</p>
+<div class="disclaimer"><h2>Confidentiality note</h2><p>This case study is published in redacted form. Client names, personnel, commercial terms and other project-identifying details have been removed or generalised, and some content has been reorganised for public reading. Figures quoted are indicative and are not client-specific performance commitments. Nothing here discloses confidential or proprietary client information.</p></div>
+<div class="share"><span>Share</span>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https://deincubator.com/case-study-secure-firmware-architecture.html" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://wa.me/?text=Secure firmware architecture for TrustZone-enabled STM32 edge devices: a redacted case study%20https://deincubator.com/case-study-secure-firmware-architecture.html" target="_blank" rel="noopener">WhatsApp</a>
+<a href="mailto:?subject=Secure firmware architecture for TrustZone-enabled STM32 edge devices: a redacted case study&amp;body=https://deincubator.com/case-study-secure-firmware-architecture.html">Email</a></div>
+<aside class="author-box"><img src="images/team/rajiv-ranjan.webp" alt="Dr. Rajiv Ranjan" width="72" height="90" loading="lazy"><div><p class="ab-name"><a href="https://sg.linkedin.com/in/rajiv-ranjan-singh-sengar" target="_blank" rel="noopener">Dr. Rajiv Ranjan</a></p><p class="muted">CEO of De Incubator Pte. Ltd., Singapore. Serial innovator, US corporate patent practitioner and deep-tech strategist who has worked on more than 8,000 advanced-technology patent applications. <a href="https://sg.linkedin.com/in/rajiv-ranjan-singh-sengar" target="_blank" rel="noopener">LinkedIn profile</a> · <a href="about-us.html">About our team</a></p></div></aside>
+<p class="post-cta">Need a secure bootloader, OTA pipeline or security requirements baseline for your device? <a href="contact-us.html">Talk to us</a> or see our <a href="embedded-security-edge-ai.html">embedded security services</a>.</p>
+<div class="pdf-end"><p><strong>De Incubator Pte. Ltd.</strong>, 10 Anson Road, #10-11, International Plaza, Singapore 079903 · <a href="https://deincubator.com/">deincubator.com</a> · <a href="mailto:corporate@deincubator.com">corporate@deincubator.com</a></p><p>Read this online at <a href="https://deincubator.com/case-study-secure-firmware-architecture.html">deincubator.com/case-study-secure-firmware-architecture.html</a> · More insights and case studies at <a href="https://deincubator.com/insights.html">deincubator.com/insights.html</a> · Author: <a href="https://sg.linkedin.com/in/rajiv-ranjan-singh-sengar">Dr. Rajiv Ranjan on LinkedIn</a></p></div>
+</div></div>
+</article>
+<section class="section alt"><div class="wrap split"><header><h2>More insights</h2></header><div><ul class="ins-list"><li><span class="ins-topic">Embedded systems &amp; firmware</span><h3><a href="insight-ai-assisted-code-review-sop.html">A standard operating procedure for AI-assisted manual code review of C and C++ programs</a></h3><p class="ins-meta">Dr. Rajiv Ranjan</p></li><li><span class="ins-topic">Embedded systems &amp; firmware</span><h3><a href="insight-secure-embedded-linux-yocto.html">Secure embedded Linux development using Yocto: requirements, feasibility and system design</a></h3><p class="ins-meta">Dr. Rajiv Ranjan</p></li><li><span class="ins-topic">Embedded systems &amp; firmware</span><h3><a href="insight-semiconductor-program-management.html">The future of embedded systems and semiconductor program management: AI, automation and next-gen manufacturing</a></h3><p class="ins-meta">Dr. Rajiv Ranjan</p></li></ul><p><a href="insights.html">All insights</a> · <a href="case-studies.html">All case studies</a></p></div></div></section>
+<section class="callout"><div class="wrap">
+<div><h2>Tell us what you’re working on</h2><p>Share your idea, research problem or product brief. We’ll reply with how we can help and what it would take.</p></div>
+<div class="actions" style="margin-top:0"><a class="btn book-call" href="contact-us.html">Book a 30-minute call</a><a class="btn btn-line" href="work-with-us.html">See how we engage</a><a class="btn btn-line" href="https://wa.me/919900430281" rel="noopener">WhatsApp us</a></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>De Incubator Pte. Ltd.</h2>
+        <address>10 Anson Road, #10-11, International Plaza<br>Singapore 079903</address>
+        <p style="margin-top:.75rem"><a href="mailto:corporate@deincubator.com">corporate@deincubator.com</a><br><a href="tel:+6582253649">+65 8225 3649</a></p>
+        <p class="muted">Offices in Singapore, Brussels, Bengaluru, Delhi and Kuala Lumpur.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="incubation.html">Incubation &amp; IP</a></li>
+          <li><a href="academic-research-support.html">Research support</a></li>
+          <li><a href="engineering.html">Engineering services</a></li>
+          <li><a href="embedded-iot-engineering.html">Embedded &amp; IoT</a></li>
+          <li><a href="embedded-security-edge-ai.html">Embedded security &amp; Edge AI</a></li>
+          <li><a href="power-electronics-firmware.html">Power electronics &amp; energy</a></li>
+          <li><a href="industrial-automation-hvac.html">Industrial automation &amp; HVAC</a></li>
+          <li><a href="storage-uefi-firmware.html">SSD, NVMe &amp; UEFI firmware</a></li>
+          <li><a href="satellite-iot.html">Satellite IoT &amp; CubeSats</a></li>
+          <li><a href="quantum-technologies.html">Quantum technologies</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="invention-disclosures.html">Invention disclosures</a></li>
+          <li><a href="work-with-us.html">Work with us</a></li>
+          <li><a href="ip-health-check.html">IP health check</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Follow us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/de-incubator-pte-ltd-singapore/" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@disruptiveincubation-as-a-4308" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.x.com/DeIncubator" rel="noopener">X (Twitter)</a></li>
+          <li><a href="https://www.facebook.com/de.incubator.98" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/deincubator/" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© <span id="year">2026</span> De Incubator Pte. Ltd. All rights reserved. Disruptive Incubation-as-a-Service (DIAAS).</p>
+  </div>
+</footer>
+<a class="wa" href="https://wa.me/919900430281" rel="noopener">WhatsApp us</a>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
