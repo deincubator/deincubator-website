@@ -1,7 +1,7 @@
 /* ===== SITE SETTINGS: edit these two lines only ===== */
 var BOOKING_URL = '';   // e.g. 'https://calendly.com/deincubator/30min'  (leave '' until you have it)
-var GA4_ID = '';        // e.g. 'G-XXXXXXXXXX' from Google Analytics      (leave '' to disable analytics)
-var FORMSPREE_ID = 'G-21TFYM85FC';  // e.g. 'xyzabcd' from formspree.io/f/xyzabcd    (leave '' until you have it)
+var GA4_ID = 'G-21TFYM85FC';        // e.g. 'G-XXXXXXXXXX' from Google Analytics      (leave '' to disable analytics)
+var FORMSPREE_ID = '';  // e.g. 'xyzabcd' from formspree.io/f/xyzabcd    (leave '' until you have it)
 /* ==================================================== */
 document.documentElement.classList.add('js');
 (function(){
