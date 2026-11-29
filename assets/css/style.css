@@ -1,7 +1,6 @@
 /* De Incubator — site styles
    Concept: the blueprint. Patent-figure line-work on navy drafting sheets;
    content on cool paper. Theme layer at the end of this file. */
-@import url("https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&display=swap");
 :root{
   --paper:#EDF1F6; --surface:#FFFFFF; --ink:#0E1D35; --ink-2:#4A5871;
   --rule:#D3DBE6; --accent:#D10A4A; --accent-hover:#A8083C; --tint:#FCE8EF; --brand:#F00F55;
@@ -929,3 +928,8 @@ h1{font-size:clamp(2.6rem,5.8vw,4.5rem);font-weight:700;line-height:1.02}
 .logos li,.logos li.name{aspect-ratio:2/1;min-height:0}
 .logos li img{max-height:100%;object-fit:contain}
 .logos li.name span{font-size:clamp(.95rem,1.4vw,1.1rem);font-weight:650}
+
+/* accessibility: WhatsApp button contrast >= 4.5:1 */
+.wa{background:#167A40}
+.wa:hover{background:#11633A}
+@media (prefers-color-scheme:dark){.pdlc-n{background:#C8094A}}
