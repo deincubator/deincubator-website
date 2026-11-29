@@ -656,3 +656,43 @@ body{background:
   .hero h1,.page-head h1,.facts dt{-webkit-text-fill-color:#000;background:none}}
 .site-header{background:linear-gradient(180deg,color-mix(in srgb,var(--band) 92%,transparent),color-mix(in srgb,var(--band) 84%,transparent));
   box-shadow:inset 0 -1px 0 rgba(141,179,230,.14),0 10px 30px -20px rgba(0,0,0,.6)}
+
+/* =====================================================================
+   ADJUSTMENT: stronger glows, no hover lift
+   ===================================================================== */
+/* stronger aurora on navy bands */
+.hero::before,.page-head::before,.callout::before{
+  background:
+    radial-gradient(42% 50% at 74% 38%,rgba(70,140,255,.70),transparent 70%),
+    radial-gradient(34% 44% at 92% 84%,rgba(255,20,95,.55),transparent 70%),
+    radial-gradient(38% 44% at 10% 6%,rgba(130,95,255,.40),transparent 70%)}
+.hero::after,.page-head::after,.callout::after,.site-footer::before{height:2px;
+  background:linear-gradient(90deg,transparent,rgba(141,179,230,.9) 30%,rgba(255,90,140,1) 70%,transparent);
+  box-shadow:0 0 18px rgba(255,60,120,.6)}
+
+/* brighter diagram glow */
+.figure svg{filter:drop-shadow(0 0 6px rgba(141,179,230,.55)) drop-shadow(0 0 22px rgba(90,150,255,.35))}
+.figure .hl{fill:rgba(240,15,85,.26);filter:drop-shadow(0 0 10px rgba(255,40,110,.7))}
+
+/* stronger button glow, no lift */
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 10px 30px -8px rgba(240,15,85,.95),0 0 18px rgba(240,15,85,.35)}
+.btn:hover{transform:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 36px -6px rgba(255,30,100,1),0 0 28px rgba(255,30,100,.55)}
+.wa{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 30px -8px rgba(30,170,90,.95),0 0 18px rgba(30,170,90,.4)}
+
+/* panels: glow on hover instead of lifting */
+.rows > li:hover{transform:none;border-color:color-mix(in srgb,var(--brand) 55%,var(--rule));
+  box-shadow:inset 0 1px 0 var(--glass-edge),var(--shadow-soft),0 0 0 4px rgba(240,15,85,.10),0 0 30px -4px rgba(240,15,85,.35)}
+.rows > li::before{box-shadow:0 0 16px rgba(240,15,85,.85)}
+.facts dt::before{box-shadow:0 0 14px rgba(240,15,85,.9)}
+.facts{box-shadow:inset 0 1px 0 var(--glass-edge),0 28px 60px -28px rgba(14,29,53,.6),0 0 40px -10px rgba(70,140,255,.35)}
+
+/* stronger ambient light on light sections */
+body{background:
+  radial-gradient(60rem 40rem at 100% 30rem,rgba(91,140,220,.18),transparent 70%),
+  radial-gradient(50rem 36rem at 0% 120rem,rgba(240,15,85,.10),transparent 70%),
+  var(--paper)}
+.section.alt{background:
+  radial-gradient(40rem 22rem at 85% 0%,rgba(91,140,220,.22),transparent 70%),
+  linear-gradient(180deg,var(--alt),color-mix(in srgb,var(--alt) 60%,var(--paper)))}
+.site-footer{background:
+  radial-gradient(40rem 18rem at 85% 0%,rgba(64,128,230,.28),transparent 70%),var(--band-deep)}
