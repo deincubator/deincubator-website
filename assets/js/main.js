@@ -46,7 +46,10 @@ document.documentElement.classList.add('js');
     });
   });
   var ef=document.getElementById('enquiry');
-  if(ef&&location.hash==='#invest'){var s=ef.elements['interest'];for(var k=0;k<s.options.length;k++){if(/Investment/.test(s.options[k].text)){s.selectedIndex=k;}}}
+  // Contact form: pre-select the topic from the link the visitor followed (e.g. contact-us.html#ip-incubation)
+  var HASH_TOPICS={'#invest':/Investment/,'#engineering-incubation':/^Engineering incubation/,'#ip-incubation':/^IP incubation/,'#incubation':/Not sure which incubation/};
+  if(ef&&HASH_TOPICS[location.hash]){var s=ef.elements['interest'];for(var k=0;k<s.options.length;k++){if(HASH_TOPICS[location.hash].test(s.options[k].text)){s.selectedIndex=k;break;}}
+    var ml=ef.querySelector('#name'); if(ml) setTimeout(function(){ef.scrollIntoView({block:'start'});},50);}
 
   // Insights topic filter
   var chips=document.querySelectorAll('.chip'), list=document.getElementById('ins-list'), cnt=document.getElementById('ins-count');
@@ -68,7 +71,7 @@ document.documentElement.classList.add('js');
     var file=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'')||'index';
     var topics={
       'index':'General enquiry','about-us':'General enquiry','contact-us':'General enquiry','clients-and-events':'General enquiry',
-      'incubation':'Incubation, patents & IP','ip-health-check':'IP health check',
+      'incubation':'Incubation (engineering or IP)','engineering-incubation':'Engineering incubation','ip-incubation':'IP incubation','ip-health-check':'IP health check',
       'engineering':'Engineering services','embedded-iot-engineering':'Engineering services: embedded & IoT',
       'embedded-security-edge-ai':'Engineering services: embedded security & Edge AI',
       'power-electronics-firmware':'Engineering services: power electronics & energy',
@@ -85,7 +88,7 @@ document.documentElement.classList.add('js');
       else if(/^case-study-/.test(file)) topic='A project like this case study';
       else topic='General enquiry';
     }
-    if(file==='contact-us'&&location.hash==='#invest') topic='Investment';
+    if(file==='contact-us'){var ht={'#invest':'Investment','#engineering-incubation':'Engineering incubation','#ip-incubation':'IP incubation','#incubation':'Incubation (not sure which track)'}[location.hash]; if(ht) topic=ht;}
     var canon=document.querySelector('link[rel="canonical"]');
     var url=canon?canon.href:location.href.split('#')[0];
     var msg='Hello Dr. Rajiv, CEO, De Incubator, I found you on your website.\n\n'+
