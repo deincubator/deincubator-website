@@ -60,6 +60,42 @@ document.documentElement.classList.add('js');
     });});
   }
 
+  // WhatsApp: pre-fill the message with the page and topic the visitor came from
+  (function(){
+    var WA_NUMBER='919900430281';
+    var links=document.querySelectorAll('a[href^="https://wa.me/'+WA_NUMBER+'"]');
+    if(!links.length) return;
+    var file=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'')||'index';
+    var topics={
+      'index':'General enquiry','about-us':'General enquiry','contact-us':'General enquiry','clients-and-events':'General enquiry',
+      'incubation':'Incubation, patents & IP','ip-health-check':'IP health check',
+      'engineering':'Engineering services','embedded-iot-engineering':'Engineering services: embedded & IoT',
+      'embedded-security-edge-ai':'Engineering services: embedded security & Edge AI',
+      'power-electronics-firmware':'Engineering services: power electronics & energy',
+      'industrial-automation-hvac':'Engineering services: industrial automation & HVAC',
+      'storage-uefi-firmware':'Engineering services: SSD, NVMe & UEFI firmware',
+      'quantum-technologies':'Deep-tech due diligence & quantum','academic-research-support':'Academic research support',
+      'satellite-iot':'Satellite IoT & CubeSats','invention-disclosures':'Investment & invention disclosures',
+      'work-with-us':'Starting a project','case-studies':'A project like your case studies','insights':'Your insights articles'
+    };
+    var h1=document.querySelector('h1'), pageTitle=(h1?h1.textContent:document.title).replace(/\s+/g,' ').trim();
+    var topic=topics[file];
+    if(!topic){
+      if(/^insight-/.test(file)) topic='Article discussion';
+      else if(/^case-study-/.test(file)) topic='A project like this case study';
+      else topic='General enquiry';
+    }
+    if(file==='contact-us'&&location.hash==='#invest') topic='Investment';
+    var canon=document.querySelector('link[rel="canonical"]');
+    var url=canon?canon.href:location.href.split('#')[0];
+    var msg='Hello Dr. Rajiv, CEO, De Incubator, I found you on your website.\n\n'+
+      'Topic: '+topic+'\n'+
+      'Page: '+pageTitle+'\n'+
+      'Link: '+url+'\n\n'+
+      'My enquiry: ';
+    links.forEach(function(a){ a.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg); });
+  })();
+
   // Analytics (Google Analytics 4), loaded only after the visitor accepts
   function track(ev,p){ if(window.gtag) window.gtag('event',ev,p||{}); }
   function loadGA(){
