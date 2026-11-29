@@ -933,3 +933,56 @@ h1{font-size:clamp(2.6rem,5.8vw,4.5rem);font-weight:700;line-height:1.02}
 .wa{background:#167A40}
 .wa:hover{background:#11633A}
 @media (prefers-color-scheme:dark){.pdlc-n{background:#C8094A}}
+
+/* =====================================================================
+   BOARD & EXECUTIVE ADVISORY
+   ===================================================================== */
+.nav .has-sub.sub-right ul.sub{left:auto;right:-.9rem}
+@media (max-width:1230px){.nav .has-sub.sub-right ul.sub{right:auto}}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+@media (max-width:960px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.roles{grid-template-columns:1fr}}
+.role{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:1.4rem 1.5rem;position:relative}
+.role::before{content:"";position:absolute;left:1.5rem;top:-1px;width:2.25rem;height:3px;border-radius:0 0 3px 3px;background:var(--brand)}
+.role h3{font-size:1.15rem;margin:.2rem 0 .5rem}
+.role p{color:var(--ink-2);margin:0}
+.fit-table table{min-width:46rem}
+.fit-table tbody th{width:14rem}
+.fit-table td:last-child{color:var(--ink-2)}
+.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:2rem;border:1px solid var(--rule);border-radius:14px 14px 0 0;overflow:hidden;background:var(--surface)}
+.band{padding:1.4rem 1.3rem;border-left:1px solid var(--rule);position:relative}
+.band:first-child{border-left:0}
+.band:not(:last-child)::after{content:"";position:absolute;right:-7px;top:1.9rem;width:12px;height:12px;background:var(--surface);border-top:1px solid var(--rule);border-right:1px solid var(--rule);transform:rotate(45deg);z-index:1}
+.band .ref{font-size:1rem}
+.band h3{font-size:1.15rem;margin:.35rem 0 .45rem}
+.band p{color:var(--ink-2);margin:0;font-size:.95rem}
+.band-gov{background:var(--band);color:var(--band-ink-2);border-radius:0 0 14px 14px;padding:1rem 1.3rem;font-size:.95rem}
+.band-gov b{color:var(--band-ink);font-weight:600;margin-right:.35rem}
+@media (max-width:860px){.bands{grid-template-columns:repeat(2,minmax(0,1fr))}.band:nth-child(3){border-left:0}.band:nth-child(n+3){border-top:1px solid var(--rule)}.band::after{display:none}}
+@media (max-width:520px){.bands{grid-template-columns:1fr}.band{border-left:0;border-top:1px solid var(--rule)}.band:first-child{border-top:0}}
+.profile{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:clamp(1.25rem,4vw,3rem);margin-top:1.5rem;align-items:start}
+@media (max-width:760px){.profile{grid-template-columns:1fr}.profile-photo{max-width:14rem}}
+.profile-photo{margin:0}
+.profile-photo img{width:100%;height:auto;border-radius:14px;display:block}
+.profile-body h3{font-size:1.6rem;margin:0}
+.profile-role{color:var(--accent);font-weight:600;margin:.2rem 0 1rem}
+.profile-body h4{font-family:var(--display);font-size:1rem;margin:1.4rem 0 .6rem}
+.profile-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+@media (max-width:900px){.profile-cols{grid-template-columns:1fr}}
+ul.plain{list-style:none;margin:0;padding:0}
+ul.plain li{padding:.45rem 0;border-top:1px solid var(--rule);font-size:.95rem}
+ul.plain li:first-child{border-top:0}
+ul.plain li span{color:var(--ink-2);white-space:nowrap;margin-left:.25rem}
+.profile-meta{font-size:.95rem;color:var(--ink-2);margin-top:1.25rem}
+.profile-meta b{color:var(--ink)}
+.steps.steps-2{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:620px){.steps.steps-2{grid-template-columns:1fr}}
+@media (max-width:700px){
+  .fit-table{overflow:visible}
+  .fit-table table,.fit-table tbody,.fit-table tr,.fit-table th,.fit-table td{display:block;width:auto;min-width:0}
+  .fit-table thead{display:none}
+  .fit-table table{background:none}
+  .fit-table tr{background:var(--surface);border:1px solid var(--rule);border-radius:12px;margin-bottom:.75rem;overflow:hidden}
+  .section .tbl.fit-table tbody th{width:auto;background:var(--alt);border:0}
+  .section .tbl.fit-table td{border:0;border-top:1px solid var(--rule)}
+  .fit-table td::before{content:attr(data-label);display:block;font-size:.78rem;font-weight:600;letter-spacing:.02em;color:var(--ink-2);margin-bottom:.2rem}
+}
