@@ -2,7 +2,7 @@ DE INCUBATOR WEBSITE - HOW TO PUT IT ONLINE
 ===========================================
 
 PREVIEW ON YOUR LAPTOP
-  Double-click index.html. (Fonts load from Google, so be online.)
+  Double-click index.html. Fonts are stored in assets/fonts, so it works offline.
 
 UPLOAD (GoDaddy Linux/cPanel hosting, or any Apache host such as Hostinger)
   1. cPanel > File Manager > public_html
@@ -49,6 +49,11 @@ NEW PAGES
   work-with-us.html     engagement models, process and FAQ
   ip-health-check.html  lead-magnet questionnaire
   thank-you.html        form confirmation
+  insights-quantum-technologies.html, insights-power-electronics-energy.html,
+  insights-embedded-systems-security.html, insights-patents-ip-strategy.html
+                        topic hub pages (linked from Insights, service pages and
+                        each article's topic label). Add new articles to their hub.
+  contact-us.html#book  inline Calendly calendar (shown once BOOKING_URL is set)
 
 INSIGHTS, PDFs AND INVENTION DISCLOSURES
   - Every full article and case study has a "Download PDF" button. The PDFs

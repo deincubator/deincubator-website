@@ -11,8 +11,14 @@ document.documentElement.classList.add('js');
   var y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
 
   // Booking links: any element with class "book-call" opens the booking page once BOOKING_URL is set
+  var calFrame=document.getElementById('cal-frame');
+  if(calFrame&&BOOKING_URL){
+    calFrame.src=BOOKING_URL+'?embed_domain='+encodeURIComponent(location.hostname||'deincubator.com')+'&embed_type=Inline';
+  }
   document.querySelectorAll('.book-call').forEach(function(a){
-    if(BOOKING_URL){a.href=BOOKING_URL;a.target='_blank';a.rel='noopener';}
+    if(!BOOKING_URL) return;
+    if(calFrame&&!a.classList.contains('book-ext')){a.href='#book';return;}  // same page: scroll to the inline calendar
+    a.href=BOOKING_URL;a.target='_blank';a.rel='noopener';
   });
   document.querySelectorAll('.book-only').forEach(function(el){ if(!BOOKING_URL) el.hidden=true; });
 
@@ -122,6 +128,12 @@ document.documentElement.classList.add('js');
     var h=a.getAttribute('href')||'';
     if(/\.pdf$/.test(h)) track('file_download',{file:h});
     else if(/^mailto:|^tel:|wa\.me/.test(h)) track('contact_click',{href:h});
-    else if(a.classList.contains('book-call')) track('book_call_click');
+    else if(a.classList.contains('book-call')) track('book_call_click',{page:location.pathname.split('/').pop()||'index.html',link_text:(a.textContent||'').trim().slice(0,60)});
+  });
+  // Calendly inline calendar: record when a visitor picks a time and when a booking is completed
+  window.addEventListener('message',function(e){
+    if(!/^https:\/\/([a-z0-9-]+\.)?calendly\.com$/.test(e.origin)||!e.data||typeof e.data.event!=='string') return;
+    if(e.data.event==='calendly.date_and_time_selected') track('book_call_time_selected');
+    else if(e.data.event==='calendly.event_scheduled') track('book_call_scheduled');
   });
 })();
