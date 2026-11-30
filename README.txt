@@ -53,6 +53,9 @@ NEW PAGES
   insights-embedded-systems-security.html, insights-patents-ip-strategy.html
                         topic hub pages (linked from Insights, service pages and
                         each article's topic label). Add new articles to their hub.
+  nda.html              online NDA (not indexed, not in the menu). Send clients the link
+                        https://deincubator.com/nda.html . Settings: first lines of
+                        assets/js/nda.js (NDA_FORMSPREE_ID, NDA_EMAIL, NDA_VERSION).
   contact-us.html#book  inline Calendly calendar (shown once BOOKING_URL is set)
 
 INSIGHTS, PDFs AND INVENTION DISCLOSURES

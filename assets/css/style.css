@@ -1053,3 +1053,35 @@ ul.plain li span{color:var(--ink-2);white-space:nowrap;margin-left:.25rem}
 .ins-topic a{color:inherit;text-decoration:none}
 .ins-topic a:hover{text-decoration:underline}
 #book{scroll-margin-top:5rem}
+/* NDA page */
+.nda-form [hidden]{display:none!important}
+.nda-wrap{max-width:52rem}
+.nda-form{max-width:none}
+.nda-form fieldset{border:1px solid var(--rule);border-radius:14px;padding:1.25rem 1.4rem 1.4rem;margin:0;display:grid;gap:1rem;background:var(--surface)}
+.nda-form legend{font-family:var(--display);font-weight:700;font-size:1.1rem;padding:0 .4rem}
+.nda-form .lbl{display:block;font-weight:600;font-size:.95rem;margin-bottom:.35rem}
+.nda-form label.opt{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;margin:.25rem 0}
+.nda-form label.opt input{width:auto;margin-top:.3rem}
+.nda-form .needs{border-color:#B3261E!important}
+.nda-doc{max-height:34rem;overflow:auto;background:#fff;color:#111;border:1px solid var(--rule);border-radius:8px;padding:1.5rem 1.75rem;font-family:var(--serif);font-size:1rem;line-height:1.6}
+.nda-doc h2.nda-title{font-family:var(--display);text-align:center;text-transform:uppercase;font-size:1.3rem;margin:0}
+.nda-doc .nda-sub{text-align:center;font-size:.85rem;color:#555;margin:.25rem 0 1.25rem}
+.nda-doc h3{font-family:var(--display);font-size:1rem;margin:1.25rem 0 .4rem;color:#111}
+.nda-doc p{margin:0 0 .7rem}
+.nda-doc .and{text-align:center;font-weight:600}
+.nda-doc .fill{background:#FFF4D6;font-weight:600}
+.nda-doc .blank{color:#9A6B00;font-style:italic}
+.nda-doc .sig-table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.95rem}
+.nda-doc .sig-table th,.nda-doc .sig-table td{border:1px solid #bbb;padding:.5rem .6rem;text-align:left;vertical-align:top;width:50%}
+.nda-doc .sig-img{display:block;max-width:220px;max-height:80px;margin-top:.25rem}
+.nda-doc .nda-ref{font-size:.8rem;color:#555;word-break:break-all;margin-top:1rem}
+.sig-pad{display:block;width:100%;height:160px;background:#fff;border:1px dashed var(--ink-2);border-radius:8px;touch-action:none;cursor:crosshair}
+.sig-pad.locked{cursor:default;opacity:.8}
+.linkbtn{background:none;border:0;padding:.4rem 0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem}
+.nda-done{margin-top:1.5rem;border:2px solid #1B7F3B;border-radius:14px;padding:1.25rem 1.4rem;background:#EEF8F1;color:#0F3D1E}
+@media print{
+  body *{visibility:hidden}
+  #nda-text,#nda-text *{visibility:visible}
+  #nda-text{position:absolute;left:0;top:0;max-height:none;overflow:visible;border:0;padding:0;font-size:11pt}
+  .nda-doc .fill{background:none}
+}
