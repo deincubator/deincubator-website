@@ -1,5 +1,5 @@
 /* ===== SITE SETTINGS: edit these two lines only ===== */
-var BOOKING_URL = '';   // e.g. 'https://calendly.com/deincubator/30min'  (leave '' until you have it)
+var BOOKING_URL = 'https://calendly.com/corporate-deincubator/30min';   // e.g. 'https://calendly.com/deincubator/30min'  (leave '' until you have it)
 var GA4_ID = 'G-21TFYM85FC';        // e.g. 'G-XXXXXXXXXX' from Google Analytics      (leave '' to disable analytics)
 var FORMSPREE_ID = 'xoedolgl';  // e.g. 'xyzabcd' from formspree.io/f/xyzabcd    (leave '' until you have it)
 /* ==================================================== */
