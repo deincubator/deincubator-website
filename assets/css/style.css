@@ -1034,3 +1034,10 @@ ul.plain li span{color:var(--ink-2);white-space:nowrap;margin-left:.25rem}
   .vs-table td.us::before{color:var(--ink);font-weight:600}
 }
 .section .tbl.vs-table thead th.us{background:#C8094A;border-color:#C8094A}
+
+/* Executive team cards: title, tagline, roles, LinkedIn */
+.team .team-title{font-weight:600;color:var(--ink)}
+.team .team-tag{font-size:.88rem;margin-top:.35rem;line-height:1.45}
+.team-roles{list-style:none;padding:0;margin:.7rem 0 0;font-size:.86rem;color:var(--ink-2);line-height:1.4}
+.team-roles li{padding:.35rem 0;border-top:1px solid var(--rule)}
+.team .team-link{margin-top:.6rem;font-size:.9rem}
