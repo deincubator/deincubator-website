@@ -154,19 +154,19 @@ var NDA_VERSION = 'DI-NDA v2.0 (December 2026)';
         typed_signature:v('typed_name'), electronic_signature_consent:'Yes', document_sha256:h,
         drawn_signature_png:signed.sig, full_agreement_text:plain, browser:navigator.userAgent
       };
-      var done=function(ok,why){
+      var done=function(ok){
         document.getElementById('nda-done').hidden=false;
         document.getElementById('nda-done-msg').textContent= ok
           ? 'Signed and sent to De Incubator. Reference '+ref+'. Rajiv Ranjan will countersign and send you the executed copy.'
-          : 'Signed. Your email app has opened with the details. Please press Send so De Incubator receives it. Reference '+ref+'.'+(why?' (Online sending failed: '+why+')':'');
+          : 'Signed. Your email app has opened with the details. Please press Send so De Incubator receives it. Reference '+ref+'.';
         btn.textContent='Signed'; document.getElementById('nda-done').scrollIntoView({behavior:'smooth',block:'center'});
         if(window.gtag) gtag('event','nda_signed',{nda_type:data.nda_type});
       };
       if(NDA_FORMSPREE_ID){
         var fd=new FormData(); Object.keys(data).forEach(function(k){ fd.append(k,data[k]); });
         fetch('https://formspree.io/f/'+NDA_FORMSPREE_ID,{method:'POST',headers:{'Accept':'application/json'},body:fd})
-          .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok) throw ((j.errors&&j.errors.map(function(x){return x.message;}).join('; '))||j.error||('HTTP '+r.status)); done(true); }); })
-          .catch(function(why){ mail(data); done(false,why); });
+          .then(function(r){ if(!r.ok) throw 0; done(true); })
+          .catch(function(){ mail(data); done(false); });
       } else { mail(data); done(false); }
     });
   });
