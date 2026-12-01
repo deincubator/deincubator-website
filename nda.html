@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Non-Disclosure Agreement | De Incubator</title>
+<meta name="description" content="Sign a non-disclosure agreement with DE Incubator Pte. Ltd. online.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070A12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="De Incubator home"><img src="images/brand/emblem.png" alt="" width="72" height="30"><span><b>De Incubator</b><small>Deep-tech incubator, Singapore</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul><li class="has-sub"><a href="incubation.html">Incubation</a><ul class="sub"><li><a href="engineering-incubation.html"><b>Engineering incubation</b><span>We build your technology</span></a></li><li><a href="ip-incubation.html"><b>IP incubation</b><span>We protect and monetise your invention</span></a></li></ul></li><li><a href="engineering.html">Engineering</a></li><li><a href="quantum-technologies.html">Quantum</a></li><li><a href="academic-research-support.html">Research</a></li><li><a href="case-studies.html">Case studies</a></li><li><a href="insights.html">Insights</a></li><li><a href="clients-and-events.html">Clients</a></li><li><a href="about-us.html">About</a></li><li class="has-sub sub-right"><a href="work-with-us.html">Work with us</a><ul class="sub"><li><a href="work-with-us.html"><b>Engagement models</b><span>Projects, teams and incubation</span></a></li><li><a href="board-advisory.html"><b>Board &amp; executive advisory</b><span>Board seats, councils and fractional roles</span></a></li></ul></li><li><a class="btn" href="contact-us.html">Contact us</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head"><div class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> / Non-disclosure agreement</p>
+<h1>Non-disclosure agreement</h1>
+<p class="lede">Fill in your details, read the agreement as it updates, then sign below. The date and time of signing are added automatically, and DE Incubator countersigns.</p>
+</div></section>
+<section class="section"><div class="wrap nda-wrap">
+<form class="form nda-form" id="nda-form" novalidate>
+<p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<fieldset><legend>1. Agreement options</legend>
+<div><span class="lbl">Type of NDA</span>
+<label class="opt"><input type="radio" name="direction" value="one-way" checked> One-way: you share information with DE Incubator</label>
+<label class="opt"><input type="radio" name="direction" value="mutual"> Mutual: both parties share and protect information</label></div>
+<label class="opt"><input type="checkbox" name="ip_clauses"> Include patent and IP engagement terms (IP ownership, background and foreground IP, retained know-how, limitation of liability)</label>
+<div><label for="law">Governing law and disputes</label>
+<select id="law" name="law"><option value="singapore">Singapore law, SIAC arbitration in Singapore</option><option value="india">Indian law, arbitration in Bengaluru</option></select></div>
+<div><label for="purpose">Specific project or purpose (optional)</label>
+<textarea id="purpose" name="purpose" rows="2" placeholder="For example: evaluation of a battery management invention for patent filing"></textarea>
+<p class="note">Leave blank for a general NDA.</p></div>
+</fieldset>
+<fieldset><legend>2. Your details</legend>
+<div><span class="lbl">You are signing as</span>
+<label class="opt"><input type="radio" name="client_type" value="company" checked> A company or organisation</label>
+<label class="opt"><input type="radio" name="client_type" value="individual"> An individual</label></div>
+<div><label for="client_name" id="name-label">Company legal name</label><input id="client_name" name="client_name" required autocomplete="organization"></div>
+<div class="row co-only"><div><label for="client_reg">Registration number (optional)</label><input id="client_reg" name="client_reg"></div>
+<div><label for="client_country">Country of incorporation</label><input id="client_country" name="client_country" data-req required></div></div>
+<div><label for="client_address" id="addr-label">Registered business address</label><textarea id="client_address" name="client_address" rows="2" required autocomplete="street-address"></textarea></div>
+<div class="row"><div><label for="signer_name">Signatory name</label><input id="signer_name" name="signer_name" required autocomplete="name"></div>
+<div class="co-only"><label for="signer_title">Signatory title</label><input id="signer_title" name="signer_title" data-req required autocomplete="organization-title" placeholder="For example: Director"></div></div>
+<div class="row"><div><label for="signer_email">Email</label><input id="signer_email" name="signer_email" type="email" required autocomplete="email"></div>
+<div><label for="signer_phone">Phone (optional)</label><input id="signer_phone" name="signer_phone" type="tel" autocomplete="tel"></div></div>
+</fieldset>
+<fieldset class="nda-doc-fs"><legend>3. Read the agreement</legend>
+<div class="nda-doc" id="nda-text" aria-live="polite"></div>
+</fieldset>
+<fieldset><legend>4. Sign</legend>
+<div><span class="lbl">Draw your signature</span>
+<canvas id="sig-pad" class="sig-pad" aria-label="Signature pad: draw your signature with a mouse, finger or stylus"></canvas>
+<button type="button" class="linkbtn" id="sig-clear">Clear signature</button></div>
+<div><label for="typed_name">Type your full name to confirm</label><input id="typed_name" name="typed_name" required autocomplete="off"></div>
+<label class="opt"><input type="checkbox" name="consent" required> I have read this agreement, I am authorised to sign it, and I agree to sign it electronically.</label>
+<p class="error" id="nda-error" role="alert" hidden></p>
+<div><button class="btn" type="submit" id="nda-sign">Sign agreement</button></div>
+<p class="note">On signing, the date and time are recorded and the signed agreement is sent to DE Incubator only. We never share it.</p>
+</fieldset>
+</form>
+<div class="nda-done" id="nda-done" hidden role="status">
+<p id="nda-done-msg"></p>
+<p><button type="button" class="btn keep" id="nda-print">Download or print your signed copy (PDF)</button></p>
+<p class="note">In the print window, choose “Save as PDF”.</p>
+</div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>De Incubator Pte. Ltd.</h2>
+        <address>10 Anson Road, #10-11, International Plaza<br>Singapore 079903</address>
+        <p style="margin-top:.75rem"><a href="mailto:corporate@deincubator.com">corporate@deincubator.com</a><br><a href="tel:+6582253649">+65 8225 3649</a></p>
+        <p class="muted">Offices in Singapore, Brussels, Bengaluru, Delhi and Kuala Lumpur.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="why-de-incubator.html">Why De Incubator</a></li>
+          <li><a href="engineering-incubation.html">Engineering incubation</a></li>
+          <li><a href="ip-incubation.html">IP incubation</a></li>
+          <li><a href="board-advisory.html">Board &amp; executive advisory</a></li>
+          <li><a href="academic-research-support.html">Research support</a></li>
+          <li><a href="engineering.html">Engineering services</a></li>
+          <li><a href="embedded-iot-engineering.html">Embedded &amp; IoT</a></li>
+          <li><a href="embedded-security-edge-ai.html">Embedded security &amp; Edge AI</a></li>
+          <li><a href="power-electronics-firmware.html">Power electronics &amp; energy</a></li>
+          <li><a href="industrial-automation-hvac.html">Industrial automation &amp; HVAC</a></li>
+          <li><a href="storage-uefi-firmware.html">SSD, NVMe &amp; UEFI firmware</a></li>
+          <li><a href="satellite-iot.html">Satellite IoT &amp; CubeSats</a></li>
+          <li><a href="quantum-technologies.html">Quantum technologies</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="invention-disclosures.html">Invention disclosures</a></li>
+          <li><a href="work-with-us.html">Work with us</a></li>
+          <li><a href="ip-health-check.html">IP health check</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Follow us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/de-incubator-pte-ltd-singapore/" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@disruptiveincubation-as-a-4308" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.x.com/DeIncubator" rel="noopener">X (Twitter)</a></li>
+          <li><a href="https://www.facebook.com/de.incubator.98" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/deincubator/" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© <span id="year">2026</span> De Incubator Pte. Ltd. All rights reserved. Disruptive Incubation-as-a-Service (DIAAS). <a href="disclaimer.html">Disclaimer</a></p>
+  </div>
+<a class="wa" href="https://wa.me/919900430281" rel="noopener">WhatsApp us</a>
+</footer>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/nda.js" defer></script>
+</body>
+</html>

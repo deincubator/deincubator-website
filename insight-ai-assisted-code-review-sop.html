@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A standard operating procedure for AI-assisted manual code review of C and C++ programs</title>
+<meta name="description" content="A ten-phase, audit-ready SOP for manual C/C++ code review assisted by a large language model, from context and syntax to safety, economics and innovation.">
+<link rel="canonical" href="https://deincubator.com/insight-ai-assisted-code-review-sop.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#070A12">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="De Incubator">
+<meta property="og:title" content="A standard operating procedure for AI-assisted manual code review of C and C++ programs">
+<meta property="og:description" content="A ten-phase, audit-ready SOP for manual C/C++ code review assisted by a large language model, from context and syntax to safety, economics and innovation.">
+<meta property="og:url" content="https://deincubator.com/insight-ai-assisted-code-review-sop.html">
+<meta property="og:image" content="https://deincubator.com/images/og/insight-ai-assisted-code-review-sop.png">
+<meta property="og:locale" content="en_SG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DeIncubator">
+<meta name="author" content="Dr. Rajiv Ranjan">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://deincubator.com/#org", "name": "De Incubator Pte. Ltd.", "alternateName": "De Incubator", "url": "https://deincubator.com/", "logo": "https://deincubator.com/images/logo.png", "image": "https://deincubator.com/images/og-image.png", "description": "Singapore-based deep-tech incubator and technology, innovation and investment intermediary offering Disruptive Incubation-as-a-Service (DIAAS), patenting, research publication support, embedded and IoT engineering, and satellite IoT services.", "email": "corporate@deincubator.com", "telephone": "+65-8225-3649", "address": {"@type": "PostalAddress", "streetAddress": "10 Anson Road, #10-11, International Plaza", "addressLocality": "Singapore", "postalCode": "079903", "addressCountry": "SG"}, "areaServed": ["Singapore", "India", "Malaysia", "Belgium", "Worldwide"], "knowsAbout": ["Embedded firmware", "Embedded security", "Edge AI", "Power electronics firmware", "Solar microinverter grid codes", "Battery management systems", "EV chargers", "UPS firmware", "HVAC controls", "Building automation protocols", "Industrial IoT", "NAND flash and SSD firmware", "NVMe and PCIe", "UEFI firmware", "Functional safety IEC 61508 and ISO 26262", "Information security management (ISO/IEC 27001 ISMS)", "Patents and IP strategy", "Startup incubation", "Satellite IoT"], "founder": {"@type": "Person", "name": "Dr. Rajiv Ranjan", "jobTitle": "CEO"}, "sameAs": ["https://www.linkedin.com/company/de-incubator-pte-ltd-singapore/", "https://www.facebook.com/de.incubator.98", "https://www.instagram.com/deincubator/", "https://www.x.com/DeIncubator", "https://www.youtube.com/channel/UCD_gukUSoH3kXiBCp1Pxvbw", "https://www.pinterest.com/DeIncubator", "https://www.youtube.com/@disruptiveincubation-as-a-4308"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "A standard operating procedure for AI-assisted manual code review of C and C++ programs", "author": [{"@type": "Person", "name": "Dr. Rajiv Ranjan", "jobTitle": "CEO", "url": "https://www.linkedin.com/in/rajiv-ranjan-singh-sengar/", "sameAs": ["https://www.linkedin.com/in/rajiv-ranjan-singh-sengar/"]}, {"@id": "https://deincubator.com/#org"}], "publisher": {"@id": "https://deincubator.com/#org"}, "datePublished": "2026-11-27", "mainEntityOfPage": "https://deincubator.com/insight-ai-assisted-code-review-sop.html", "image": "https://deincubator.com/images/og/insight-ai-assisted-code-review-sop.png", "wordCount": 819, "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deincubator.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://deincubator.com/insights.html"}, {"@type": "ListItem", "position": 3, "name": "A standard operating procedure for AI-assisted manual code review of C and C++ programs", "item": "https://deincubator.com/insight-ai-assisted-code-review-sop.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="De Incubator home"><img src="images/brand/emblem.png" alt="" width="72" height="30"><span><b>De Incubator</b><small>Deep-tech incubator, Singapore</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul><li class="has-sub"><a href="incubation.html">Incubation</a><ul class="sub"><li><a href="engineering-incubation.html"><b>Engineering incubation</b><span>We build your technology</span></a></li><li><a href="ip-incubation.html"><b>IP incubation</b><span>We protect and monetise your invention</span></a></li></ul></li><li><a href="engineering.html">Engineering</a></li><li><a href="quantum-technologies.html">Quantum</a></li><li><a href="academic-research-support.html">Research</a></li><li><a href="case-studies.html">Case studies</a></li><li><a href="insights.html">Insights</a></li><li><a href="clients-and-events.html">Clients</a></li><li><a href="about-us.html">About</a></li><li class="has-sub sub-right"><a href="work-with-us.html">Work with us</a><ul class="sub"><li><a href="work-with-us.html"><b>Engagement models</b><span>Projects, teams and incubation</span></a></li><li><a href="board-advisory.html"><b>Board &amp; executive advisory</b><span>Board seats, councils and fractional roles</span></a></li></ul></li><li><a class="btn" href="contact-us.html">Contact us</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+<header class="page-head"><div class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> / <a href="insights.html">Insights</a></p>
+<p class="ins-topic"><a href="insights-embedded-systems-security.html">Embedded systems &amp; firmware</a>None</p>
+<h1 class="post-title">A standard operating procedure for AI-assisted manual code review of C and C++ programs</h1>
+<p class="post-meta">By <strong><a href="https://www.linkedin.com/in/rajiv-ranjan-singh-sengar/" target="_blank" rel="noopener">Dr. Rajiv Ranjan</a></strong>, CEO, De Incubator · <time datetime="2026-11-27">27 November 2026</time> · 4 min read</p>
+<p class="pdf-banner">Downloaded from <a href="https://deincubator.com/">deincubator.com</a> · Read online: <a href="https://deincubator.com/insight-ai-assisted-code-review-sop.html">deincubator.com/insight-ai-assisted-code-review-sop.html</a></p>
+<p class="post-pdf"><a class="pdf-dl" href="pdf/insight-ai-assisted-code-review-sop.pdf" download>Download PDF</a></p>
+</div></header>
+<div class="wrap post-wrap"><div class="prose">
+<h2>1. Purpose</h2>
+<p>This SOP defines a rigorous, defensible and audit-ready framework for manual code reviews of C and C++ programs assisted by a large language model (LLM) such as ChatGPT. Its objective is to systematically find and remove:</p>
+<ul>
+<li>syntactic defects;</li>
+<li>semantic inconsistencies;</li>
+<li>logical loopholes and edge-case failures;</li>
+<li>whitespace, formatting and readability flaws;</li>
+<li>security, safety and reliability risks;</li>
+<li>performance, memory and concurrency inefficiencies;</li>
+<li>gaps in technical, operational, economic, commercial, scientific and market feasibility;</li>
+</ul>
+<p>while also evaluating the codebase for disruptive potential, long-term sustainability and business impact. It is designed to be reproducible, regulator-friendly and context-adaptive, for enterprise, safety-critical, research and commercial environments.</p>
+<h2>2. Scope</h2>
+<ul>
+<li><strong>Languages:</strong> C (C90, C99, C11, C18) and C++ (C++11 through C++23).</li>
+<li><strong>Domains:</strong> embedded systems, firmware and device drivers, system software, high-performance computing, and safety- and mission-critical applications.</li>
+<li><strong>Review types:</strong> pre-commit, design-phase, security audit, refactoring and modernisation, and due-diligence or M&amp;A technical audit.</li>
+</ul>
+<h2>3. Guiding principles</h2>
+<ol>
+<li><strong>Human authority, AI augmentation:</strong> the AI assists; humans decide.</li>
+<li><strong>Context first:</strong> every finding is interpreted in its operational, domain and business context.</li>
+<li><strong>Evidence-driven judgement:</strong> no opinion without rationale.</li>
+<li><strong>Defence-in-depth review:</strong> syntax → semantics → architecture → business.</li>
+<li><strong>Disruptive value orientation:</strong> review for future advantage, not only correctness.</li>
+<li><strong>Explainability and traceability:</strong> every recommendation must be explainable and auditable.</li>
+</ol>
+<h2>4. Roles and responsibilities</h2>
+<div class="tbl"><table><thead><tr><th>Role</th><th>Responsibilities</th></tr></thead><tbody><tr><td>Lead reviewer (human)</td><td>Owns final decisions and sign-off; defines review objectives and constraints; interprets AI output critically</td></tr><tr><td>Domain expert</td><td>Validates domain-specific assumptions (embedded, finance, medical and so on); assesses real-world operational risk</td></tr><tr><td>AI review assistant</td><td>Performs structured analysis; identifies patterns, anomalies and gaps; generates alternative implementations and insights</td></tr><tr><td>Quality and compliance observer (optional)</td><td>Ensures SOP adherence; maps findings to standards (MISRA, CERT, ISO, IEC, POSIX)</td></tr></tbody></table></div>
+<h2>5. Review inputs</h2>
+<p><strong>Mandatory:</strong> complete, compilable source units; build configuration and compiler flags; target platform details; coding standards (MISRA, AUTOSAR, internal); and functional and non-functional requirements. <strong>Recommended:</strong> threat models, performance benchmarks, and market or product positioning documents.</p>
+<h2>6. Workflow</h2>
+<h3>Phase 1: context establishment</h3>
+<p>Identify the intended functionality, the target environment (OS, hardware, compiler) and the safety, security and performance constraints, then classify the code as experimental, commercial, safety-critical or mission-critical. Typical prompts: “Explain what this code is trying to achieve in plain English” and “List the implicit assumptions the code makes.”</p>
+<h3>Phase 2: syntactic and structural analysis</h3>
+<p>Check language-standard compliance, header and namespace hygiene, macro and preprocessor misuse, undefined or implementation-defined behaviour, and whitespace, indentation and formatting anomalies. Outputs: compiler-warning risks, portability red flags and points where readability degrades.</p>
+<h3>Phase 3: semantic and logical integrity</h3>
+<p>Inspect control-flow correctness, boundary conditions, completeness of error handling, state consistency and temporal correctness (order of operations). Use the AI to walk through edge cases, spot contradictory logic paths and find dead code and unreachable states.</p>
+<h3>Phase 4: memory, concurrency and resource safety</h3>
+<p>Mandatory for C and C++: stack-versus-heap discipline, lifetime and ownership clarity, pointer-aliasing risks, buffer overflows and underflows, and race conditions and deadlocks. AI output here must be cross-validated with human reasoning and tooling.</p>
+<h3>Phase 5: security and safety evaluation</h3>
+<p>Assess input-validation robustness, trust-boundary violations, privilege-escalation vectors and fail-safe versus fail-dangerous behaviour, mapped against CERT C/C++, CWE and the relevant domain safety standards.</p>
+<h3>Phase 6: performance and scalability</h3>
+<p>Assess algorithmic complexity, cache behaviour, I/O efficiency and real-time determinism. The AI proposes alternative algorithms and highlights hidden performance traps.</p>
+<h3>Phase 7: technical and architectural soundness</h3>
+<p>Evaluate modularity and cohesion, coupling and dependency direction, extensibility, maintainability and testability, and decide whether the code enables or blocks future evolution.</p>
+<h3>Phase 8: economic, commercial and market feasibility</h3>
+<p>This phase separates ordinary reviews from excellent ones. Assess cost of ownership, availability of the necessary skills in the market, licensing and IP risks, time-to-market implications and competitive differentiation. The AI helps surface hidden long-term costs and refactor-versus-rewrite trade-offs.</p>
+<h3>Phase 9: innovation lens</h3>
+<p>Ask explicitly whether the code can become a platform rather than a feature, whether it locks the organisation into legacy thinking, and whether an architectural pivot could create asymmetric advantage. Prompt the AI for unconventional but viable redesigns and leapfrog opportunities.</p>
+<h3>Phase 10: consolidation, risk ranking and decision</h3>
+<p>Classify findings as critical/blocking, high, medium, low/cosmetic, or strategic opportunity. Each finding records a description, evidence, impact, recommendation and decision (fix, accept or defer).</p>
+<h2>7. Quality gates and acceptance criteria</h2>
+<p>A review is successful and defensible only if all critical issues are resolved or formally waived, contextual assumptions are documented, business and technical risks are explicitly acknowledged, and the human reviewer signs off independently of the AI output.</p>
+<h2>8. Documentation and auditability</h2>
+<p>Every review produces a summary report, an annotated findings log, a trace of AI prompts and responses for transparency, and a final human judgement statement.</p>
+<h2>9. Ethical, legal and governance considerations</h2>
+<ul>
+<li>AI outputs are advisory, not authoritative.</li>
+<li>No proprietary code is shared outside approved environments.</li>
+<li>IP ownership remains with the organisation.</li>
+<li>Bias and hallucination risks are actively mitigated.</li>
+</ul>
+<h2>10. Continuous improvement</h2>
+<p>The SOP is adaptive (updated as tools and standards evolve), context-sensitive (tuned per domain and criticality) and living (refined after every major review cycle). Feedback loops are mandatory.</p>
+<div class="share"><span>Share</span>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https://deincubator.com/insight-ai-assisted-code-review-sop.html" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://wa.me/?text=A standard operating procedure for AI-assisted manual code review of C and C++ programs%20https://deincubator.com/insight-ai-assisted-code-review-sop.html" target="_blank" rel="noopener">WhatsApp</a>
+<a href="mailto:?subject=A standard operating procedure for AI-assisted manual code review of C and C++ programs&amp;body=https://deincubator.com/insight-ai-assisted-code-review-sop.html">Email</a></div>
+<div class="author-box"><img src="images/team/rajiv-ranjan.webp" alt="Dr. Rajiv Ranjan" width="72" height="90" loading="lazy"><div><p class="ab-name"><a href="https://www.linkedin.com/in/rajiv-ranjan-singh-sengar/" target="_blank" rel="noopener">Dr. Rajiv Ranjan</a></p><p class="muted">CEO of De Incubator Pte. Ltd., Singapore. Serial innovator, US corporate patent practitioner and deep-tech strategist who has worked on more than 8,000 advanced-technology patent applications. <a href="https://www.linkedin.com/in/rajiv-ranjan-singh-sengar/" target="_blank" rel="noopener">LinkedIn profile</a> · <a href="about-us.html">About our team</a></p></div></div>
+<p class="post-cta">Want an independent, audit-ready review of safety-critical or embedded C/C++ code? <a href="contact-us.html">Talk to us</a> or see our <a href="embedded-iot-engineering.html">embedded engineering services</a>.</p>
+<div class="pdf-end"><p><strong>De Incubator Pte. Ltd.</strong>, 10 Anson Road, #10-11, International Plaza, Singapore 079903 · <a href="https://deincubator.com/">deincubator.com</a> · <a href="mailto:corporate@deincubator.com">corporate@deincubator.com</a></p><p>Read this online at <a href="https://deincubator.com/insight-ai-assisted-code-review-sop.html">deincubator.com/insight-ai-assisted-code-review-sop.html</a> · More insights and case studies at <a href="https://deincubator.com/insights.html">deincubator.com/insights.html</a> · Author: <a href="https://www.linkedin.com/in/rajiv-ranjan-singh-sengar/">Dr. Rajiv Ranjan on LinkedIn</a></p></div>
+</div></div>
+</article>
+<section class="section alt"><div class="wrap split"><header><h2>More insights</h2></header><div><ul class="ins-list"><li><span class="ins-topic">Embedded systems &amp; firmware</span><h3><a href="insight-ai-assisted-code-review-sop.html">A standard operating procedure for AI-assisted manual code review of C and C++ programs</a></h3><p class="ins-meta">Dr. Rajiv Ranjan</p></li><li><span class="ins-topic">Embedded systems &amp; firmware</span><h3><a href="insight-secure-embedded-linux-yocto.html">Secure embedded Linux development using Yocto: requirements, feasibility and system design</a></h3><p class="ins-meta">Dr. Rajiv Ranjan</p></li><li><span class="ins-topic">Embedded systems &amp; firmware</span><h3><a href="insight-semiconductor-program-management.html">The future of embedded systems and semiconductor program management: AI, automation and next-gen manufacturing</a></h3><p class="ins-meta">Dr. Rajiv Ranjan</p></li></ul><p><a href="insights.html">All insights</a></p></div></div></section>
+<section class="callout"><div class="wrap">
+<div><h2>Tell us what you’re working on</h2><p>Share your idea, research problem or product brief. We’ll reply with how we can help and what it would take.</p></div>
+<div class="actions" style="margin-top:0"><a class="btn book-call" href="contact-us.html">Book a 30-minute call</a><a class="btn btn-line" href="work-with-us.html">See how we engage</a><a class="btn btn-line" href="https://wa.me/919900430281" rel="noopener">WhatsApp us</a></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>De Incubator Pte. Ltd.</h2>
+        <address>10 Anson Road, #10-11, International Plaza<br>Singapore 079903</address>
+        <p style="margin-top:.75rem"><a href="mailto:corporate@deincubator.com">corporate@deincubator.com</a><br><a href="tel:+6582253649">+65 8225 3649</a></p>
+        <p class="muted">Offices in Singapore, Brussels, Bengaluru, Delhi and Kuala Lumpur.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="why-de-incubator.html">Why De Incubator</a></li>
+          <li><a href="engineering-incubation.html">Engineering incubation</a></li>
+          <li><a href="ip-incubation.html">IP incubation</a></li>
+          <li><a href="board-advisory.html">Board &amp; executive advisory</a></li>
+          <li><a href="academic-research-support.html">Research support</a></li>
+          <li><a href="engineering.html">Engineering services</a></li>
+          <li><a href="embedded-iot-engineering.html">Embedded &amp; IoT</a></li>
+          <li><a href="embedded-security-edge-ai.html">Embedded security &amp; Edge AI</a></li>
+          <li><a href="power-electronics-firmware.html">Power electronics &amp; energy</a></li>
+          <li><a href="industrial-automation-hvac.html">Industrial automation &amp; HVAC</a></li>
+          <li><a href="storage-uefi-firmware.html">SSD, NVMe &amp; UEFI firmware</a></li>
+          <li><a href="satellite-iot.html">Satellite IoT &amp; CubeSats</a></li>
+          <li><a href="quantum-technologies.html">Quantum technologies</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="invention-disclosures.html">Invention disclosures</a></li>
+          <li><a href="work-with-us.html">Work with us</a></li>
+          <li><a href="ip-health-check.html">IP health check</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Follow us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/de-incubator-pte-ltd-singapore/" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@disruptiveincubation-as-a-4308" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.x.com/DeIncubator" rel="noopener">X (Twitter)</a></li>
+          <li><a href="https://www.facebook.com/de.incubator.98" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/deincubator/" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© <span id="year">2026</span> De Incubator Pte. Ltd. All rights reserved. Disruptive Incubation-as-a-Service (DIAAS). <a href="disclaimer.html">Disclaimer</a></p>
+  </div>
+<a class="wa" href="https://wa.me/919900430281" rel="noopener">WhatsApp us</a>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

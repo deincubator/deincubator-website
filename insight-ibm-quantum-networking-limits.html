@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limitations in IBM’s quantum networking assertions | De Incubator</title>
+<meta name="description" content="Limitations in IBM’s quantum networking assertions: transduction bottlenecks, repeater challenges and distributed-QPU constraints.">
+<link rel="canonical" href="https://deincubator.com/insight-ibm-quantum-networking-limits.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#070A12">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="De Incubator">
+<meta property="og:title" content="Limitations in IBM’s quantum networking assertions | De Incubator">
+<meta property="og:description" content="Limitations in IBM’s quantum networking assertions: transduction bottlenecks, repeater challenges and distributed-QPU constraints.">
+<meta property="og:url" content="https://deincubator.com/insight-ibm-quantum-networking-limits.html">
+<meta property="og:image" content="https://deincubator.com/images/og/insight-ibm-quantum-networking-limits.png">
+<meta property="og:locale" content="en_SG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DeIncubator">
+<meta name="author" content="Dr. Rajiv Ranjan">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://deincubator.com/#org", "name": "De Incubator Pte. Ltd.", "alternateName": "De Incubator", "url": "https://deincubator.com/", "logo": "https://deincubator.com/images/logo.png", "image": "https://deincubator.com/images/og-image.png", "description": "Singapore-based deep-tech incubator and technology, innovation and investment intermediary offering Disruptive Incubation-as-a-Service (DIAAS), patenting, research publication support, embedded and IoT engineering, and satellite IoT services.", "email": "corporate@deincubator.com", "telephone": "+65-8225-3649", "address": {"@type": "PostalAddress", "streetAddress": "10 Anson Road, #10-11, International Plaza", "addressLocality": "Singapore", "postalCode": "079903", "addressCountry": "SG"}, "areaServed": ["Singapore", "India", "Malaysia", "Belgium", "Worldwide"], "knowsAbout": ["Embedded firmware", "Embedded security", "Edge AI", "Power electronics firmware", "Solar microinverter grid codes", "Battery management systems", "EV chargers", "UPS firmware", "HVAC controls", "Building automation protocols", "Industrial IoT", "NAND flash and SSD firmware", "NVMe and PCIe", "UEFI firmware", "Functional safety IEC 61508 and ISO 26262", "Information security management (ISO/IEC 27001 ISMS)", "Patents and IP strategy", "Startup incubation", "Satellite IoT"], "founder": {"@type": "Person", "name": "Dr. Rajiv Ranjan", "jobTitle": "CEO"}, "sameAs": ["https://www.linkedin.com/company/de-incubator-pte-ltd-singapore/", "https://www.facebook.com/de.incubator.98", "https://www.instagram.com/deincubator/", "https://www.x.com/DeIncubator", "https://www.youtube.com/channel/UCD_gukUSoH3kXiBCp1Pxvbw", "https://www.pinterest.com/DeIncubator", "https://www.youtube.com/@disruptiveincubation-as-a-4308"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Limitations in IBM’s quantum networking assertions: transduction bottlenecks, repeater challenges and distribu", "author": [{"@type": "Person", "name": "Dr. Rajiv Ranjan", "jobTitle": "CEO", "url": "https://www.linkedin.com/in/rajiv-ranjan-singh-sengar/", "sameAs": ["https://www.linkedin.com/in/rajiv-ranjan-singh-sengar/"]}, {"@id": "https://deincubator.com/#org"}], "publisher": {"@id": "https://deincubator.com/#org"}, "datePublished": "2025-12-12", "mainEntityOfPage": "https://deincubator.com/insight-ibm-quantum-networking-limits.html", "image": "https://deincubator.com/images/og/insight-ibm-quantum-networking-limits.png", "wordCount": 931, "isBasedOn": "https://www.linkedin.com/pulse/limitations-ibms-quantum-networking-assertions-singh-sengar-6oz1c", "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deincubator.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://deincubator.com/insight-ibm-quantum-networking-limits.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="De Incubator home"><img src="images/brand/emblem.png" alt="" width="72" height="30"><span><b>De Incubator</b><small>Deep-tech incubator, Singapore</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul><li class="has-sub"><a href="incubation.html">Incubation</a><ul class="sub"><li><a href="engineering-incubation.html"><b>Engineering incubation</b><span>We build your technology</span></a></li><li><a href="ip-incubation.html"><b>IP incubation</b><span>We protect and monetise your invention</span></a></li></ul></li><li><a href="engineering.html">Engineering</a></li><li><a href="quantum-technologies.html">Quantum</a></li><li><a href="academic-research-support.html">Research</a></li><li><a href="case-studies.html">Case studies</a></li><li><a href="insights.html">Insights</a></li><li><a href="clients-and-events.html">Clients</a></li><li><a href="about-us.html">About</a></li><li class="has-sub sub-right"><a href="work-with-us.html">Work with us</a><ul class="sub"><li><a href="work-with-us.html"><b>Engagement models</b><span>Projects, teams and incubation</span></a></li><li><a href="board-advisory.html"><b>Board &amp; executive advisory</b><span>Board seats, councils and fractional roles</span></a></li></ul></li><li><a class="btn" href="contact-us.html">Contact us</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+<header class="page-head"><div class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> / <a href="insights.html">Insights</a></p>
+<p class="ins-topic"><a href="insights-quantum-technologies.html">Quantum technologies</a>None</p>
+<h1 class="post-title">Limitations in IBM’s quantum networking assertions: transduction bottlenecks, repeater challenges and distributed-QPU constraints</h1>
+<p class="post-meta">By <strong><a href="https://www.linkedin.com/in/rajiv-ranjan-singh-sengar/" target="_blank" rel="noopener">Dr. Rajiv Ranjan</a></strong>, CEO, De Incubator · <time datetime="2025-12-12">12 December 2025</time> · 5 min read</p>
+<p class="post-orig">First published on <a href="https://www.linkedin.com/pulse/limitations-ibms-quantum-networking-assertions-singh-sengar-6oz1c" target="_blank" rel="noopener">LinkedIn</a></p>
+<p class="pdf-banner">Downloaded from <a href="https://deincubator.com/">deincubator.com</a> · Read online: <a href="https://deincubator.com/insight-ibm-quantum-networking-limits.html">deincubator.com/insight-ibm-quantum-networking-limits.html</a></p>
+<p class="post-pdf"><a class="pdf-dl" href="pdf/insight-ibm-quantum-networking-limits.pdf" download>Download PDF</a></p>
+</div></header>
+<div class="wrap post-wrap"><div class="prose">
+<blockquote class="claim"><p><strong>IBM Claim A:</strong> “Links + QNUs will enable scaling beyond roadmap; entangle cryogenically separated processors within five years.”</p></blockquote>
+<p><strong>Counterargument:</strong> The central technical chokepoint is high-efficiency, low-noise microwave ↔ optical quantum transduction and real-world quantum repeaters for long-distance entanglement. State-of-the-art transduction experimentations demonstrate progress, however achieving high conversion efficiency with low added noise and adequate bandwidth/rate still remains as an active research barrier, and efficiencies and noise floors reported in reviews are still far from production-grade requirements for low-overhead distributed quantum gates. That renders the five-year milestone optimistic for production entanglement across cryogenic, geographically separated QPUs truly useful for error-corrected operations.</p>
+<p>(See <a href="https://arxiv.org/html/2509.26349v1" target="_blank" rel="noopener">Microwave-to-Optical Quantum Transduction of Photons for Quantum Interconnects</a> )</p>
+<p><strong>Inference:</strong> Demonstration-oriented entanglement is plausible within 5 years under forcefully controlled lab conditions. However, moving to datacenter-grade, repeatable QNU links with throughput, fidelity, error budgets and failure modes acceptable to error-corrected architectures is probably longer and higher TRL cost vis-à-vis the blog emphasizes.</p>
+<p>(See <a href="https://www.sciencedirect.com/science/article/pii/S1574013725000231" target="_blank" rel="noopener">sciencedirect.com</a>)</p>
+<blockquote class="claim"><p><strong>IBM Claim B:</strong> “Photons as flying qubits; transduction is the challenging piece — Cisco partnership will help.”</p></blockquote>
+<p><strong>Counterargument:</strong> Collaborations with networking incumbents, such as Cisco, may help in the context of classical cabling, optics and datacenter integration; nevertheless the physics of transduction, i.e., microwave-to-optical conversion, is a separate, deep materials/quantum-device problem. Recent innovations by Caltech and others disclose orders-of-magnitude enhancements, yet the metric that matters for system viability is not a matter of single lab performance, however: (a) conversion efficiency (b) added noise floor (c) bandwidth/repetition rate * (d) device yield &amp; manufacturability. Each method for converting microwave signals to optical signals has its own strengths and weaknesses, and making these devices work reliably in real datacenters with special packaging, extreme cooling, and light protection is very difficult and costly. Having said all of that, Cisco’s expertise may fail to remove the materials and physics bottleneck.</p>
+<p>(See <a href="https://www.caltech.edu/about/news/low-noise-transducers-to-bridge-the-gap-between-microwave-and-optical-qubits" target="_blank" rel="noopener">Low-Noise Transducers to Bridge the Gap Between Microwave and Optical Qubits</a> )</p>
+<p><strong>Inference:</strong> As a matter of fact, IBM should treat transduction as a longer-term R&amp;D vertical with pilot production investment and manufacturing research in lieu of a solved “link with Cisco and go” problem.</p>
+<blockquote class="claim"><p><strong>IBM Claim C:</strong> “Networking will let us treat separated QPUs as a single logical computer (entangled nodes act like a single quantum computer).”</p></blockquote>
+<p><strong>Counterargument:</strong> While the foregoing statement is mathematically valid for entangled nodes, however there are severe systems-level constraints, namely latency, synchronization, entanglement fidelity, and the classical coordination overhead, i.e., acquire outputs and consolidate. As a matter of fact, distributed algorithms must be resilient to probabilistic entanglement generation, variable link rates, and decoherence during entanglement heralding. In the context of error-corrected workloads that necessitate low logical error rates, distributed logical gates implemented across nodes have stricter fidelity budgets vis-à-vis local gates, wherein these budgets translate to very high demands on link performance and quantum memory coherence times. Further, the IBM blog fails to quantify these budgets or the operational cost of the required classical orchestration.</p>
+<p>(See Scaling beyond our roadmap with networked quantum computers | IBM Quantum Computing Blog )</p>
+<p><strong>Inference:</strong> The utility for fault-tolerant workloads is not established absent detailed gate-level budgets and simulations, while it is plausible for hybrid tasks, such as QoR-sensitive subroutines, sensing networks, hybrid classical-quantum HPC, however the blog’s blanket implication that networks neatly “act like a single computer” polishes over these costs.</p>
+<blockquote class="claim"><p><strong>IBM Claim D:</strong> “Quantum computing internet is a long-term goal and will need community/partners.”</p></blockquote>
+<p><strong>Counterargument:</strong> Building a quantum internet demands new standards, long-haul repeater deployment, fiber upgrades, and potentially cross-jurisdiction regulatory frameworks from the standpoint of cryptography, export control. As a matter of fact, long-distance quantum links will likely be constrained first by telecom infrastructure economics and national/regulatory priorities. While the blog correctly points at needed partnerships, however underplays the market &amp; policy complexity of operationalization of a quantum internet across countries and service providers.</p>
+<p>(See Scaling beyond our roadmap with networked quantum computers | IBM Quantum Computing Blog )</p>
+<p><strong>Inference:</strong> IBM should draw parallel paths: (1) lab R&amp;D on transduction &amp; short-range QNUs, (2) domestic/regional pilot networks with captive customers, for example defense, research campuses, and (3) policy/standards work with regulators because purely technical partnerships may fail to unlock the last mile of deployment.</p>
+<p><strong>Transducer Commercialization Gap:</strong> Proof-of-concept transducers exist, however there’s a large gap from lab prototypes to high-yield, packaged devices that meet datacenter reliability, throughput and noise budgets. Thus, this poses as a TRL/Manufacturability gap. (See <a href="https://arxiv.org/html/2509.26349v1" target="_blank" rel="noopener">Microwave-to-Optical Quantum Transduction of Photons for Quantum Interconnects</a> )</p>
+<p><strong>Absence of Cost/Fidelity Budgets in The Blog:</strong> IBM’s post lacks quantitative gate-/link-level budgets showing how entanglement fidelity, link latency, and repeater rates translate to logical error rates and required physical redundancy. In actuality, investors and systems engineers need those numbers before committing to pilots. (See <a href="https://arxiv.org/html/2509.26349v1" target="_blank" rel="noopener">Microwave-to-Optical Quantum Transduction of Photons for Quantum Interconnects</a> )</p>
+<p><strong>Quantum Repeaters &amp; Long-Distance Entanglement:</strong> In the context of kilometer+ links repeater technology and protocols are still early and may require significant R&amp;D to be practical and cheap. This affects market timing for a “quantum internet”.</p>
+<p>(See <a href="https://www.researchgate.net/publication/394951756_Quantum_Repeaters_to_Extend_the_Communication_Range_Present_and_Future_Perspectives" target="_blank" rel="noopener">(PDF) Quantum Repeaters to Extend the Communication Range: Present and Future Perspectives</a> )</p>
+<p><strong>Operational Complexity and Orchestration:</strong> Running a distributed quantum datacenter will require new orchestration layers: real-time entanglement scheduling, buffer management, fidelity tracking and classical/quantum sync, which is a complex software stack that IBM must build/test. The blog mentions the need for partnerships and research however overlooks concrete orchestration architectures.</p>
+<p><strong>Economics &amp; Productization Path Missing:</strong> The blog describes scientific goals well but does not present staged business models (captured value at each TRL step), cost of QNU manufacture, or near-term revenue paths (e.g., quantum-linked sensing hubs, hybrid HPC racks). Without those, investability is unclear.</p>
+<section class="sources"><h2>Sources referenced</h2><ul><li><a href="https://arxiv.org/html/2509.26349v1" target="_blank" rel="noopener">Microwave-to-Optical Quantum Transduction of Photons for Quantum Interconnects</a></li><li><a href="https://www.caltech.edu/about/news/low-noise-transducers-to-bridge-the-gap-between-microwave-and-optical-qubits" target="_blank" rel="noopener">Low-Noise Transducers to Bridge the Gap Between Microwave and Optical Qubits</a></li><li><a href="https://www.sciencedirect.com/science/article/pii/S1574013725000231" target="_blank" rel="noopener">ScienceDirect review</a></li><li><a href="https://www.ibm.com/quantum/blog/networked-quantum-computers" target="_blank" rel="noopener">Scaling beyond our roadmap with networked quantum computers | IBM Quantum Computing Blog</a></li><li><a href="https://www.researchgate.net/publication/394951756_Quantum_Repeaters_to_Extend_the_Communication_Range_Present_and_Future_Perspectives" target="_blank" rel="noopener">(PDF) Quantum Repeaters to Extend the Communication Range: Present and Future Perspectives</a></li></ul></section>
+<div class="share"><span>Share</span>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https://deincubator.com/insight-ibm-quantum-networking-limits.html" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://wa.me/?text=Limitations in IBM’s quantum networking assertions: transduction bottlenecks, repeater challenges and distributed-QPU constraints%20https://deincubator.com/insight-ibm-quantum-networking-limits.html" target="_blank" rel="noopener">WhatsApp</a>
+<a href="mailto:?subject=Limitations in IBM’s quantum networking assertions: transduction bottlenecks, repeater challenges and distributed-QPU constraints&amp;body=https://deincubator.com/insight-ibm-quantum-networking-limits.html">Email</a></div>
+<div class="author-box"><img src="images/team/rajiv-ranjan.webp" alt="Dr. Rajiv Ranjan" width="72" height="90" loading="lazy"><div><p class="ab-name"><a href="https://www.linkedin.com/in/rajiv-ranjan-singh-sengar/" target="_blank" rel="noopener">Dr. Rajiv Ranjan</a></p><p class="muted">CEO of De Incubator Pte. Ltd., Singapore. Serial innovator, US corporate patent practitioner and deep-tech strategist who has worked on more than 8,000 advanced-technology patent applications. <a href="https://www.linkedin.com/in/rajiv-ranjan-singh-sengar/" target="_blank" rel="noopener">LinkedIn profile</a> · <a href="about-us.html">About our team</a></p></div></div>
+<p class="post-cta">Evaluating a deep-tech claim, investment or technology roadmap? <a href="contact-us.html">Talk to us</a> or see our <a href="incubation.html">deep-tech due diligence and incubation</a>.</p>
+<div class="pdf-end"><p><strong>De Incubator Pte. Ltd.</strong>, 10 Anson Road, #10-11, International Plaza, Singapore 079903 · <a href="https://deincubator.com/">deincubator.com</a> · <a href="mailto:corporate@deincubator.com">corporate@deincubator.com</a></p><p>Read this online at <a href="https://deincubator.com/insight-ibm-quantum-networking-limits.html">deincubator.com/insight-ibm-quantum-networking-limits.html</a> · More insights and case studies at <a href="https://deincubator.com/insights.html">deincubator.com/insights.html</a> · Author: <a href="https://www.linkedin.com/in/rajiv-ranjan-singh-sengar/">Dr. Rajiv Ranjan on LinkedIn</a></p></div>
+</div></div>
+</article>
+<section class="section alt"><div class="wrap split"><header><h2>More insights</h2></header><div><ul class="ins-list"><li><span class="ins-topic">Quantum technologies</span><h3><a href="insight-quantum-socket-3d-wiring.html">3D quantum wiring: can the quantum socket scale to 10,000 qubits?</a></h3><p class="ins-meta">Dr. Rajiv Ranjan</p></li><li><span class="ins-topic">Quantum technologies</span><h3><a href="insight-quantum-correlations-qubit-lifetime.html">Beyond the headline: why extended quantum correlations do not yet mean longer-lived qubits</a></h3><p class="ins-meta">Dr. Rajiv Ranjan</p></li><li><span class="ins-topic">Quantum technologies</span><h3><a href="insight-afc-quantum-repeater-assessment.html">A critical operability and scalability assessment of AFC-based rare-earth quantum repeater frameworks</a></h3><p class="ins-meta">Dr. Rajiv Ranjan</p></li></ul><p><a href="insights.html">All insights</a></p></div></div></section>
+<section class="callout"><div class="wrap">
+<div><h2>Tell us what you’re working on</h2><p>Share your idea, research problem or product brief. We’ll reply with how we can help and what it would take.</p></div>
+<div class="actions" style="margin-top:0"><a class="btn book-call" href="contact-us.html">Book a 30-minute call</a><a class="btn btn-line" href="work-with-us.html">See how we engage</a><a class="btn btn-line" href="https://wa.me/919900430281" rel="noopener">WhatsApp us</a></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>De Incubator Pte. Ltd.</h2>
+        <address>10 Anson Road, #10-11, International Plaza<br>Singapore 079903</address>
+        <p style="margin-top:.75rem"><a href="mailto:corporate@deincubator.com">corporate@deincubator.com</a><br><a href="tel:+6582253649">+65 8225 3649</a></p>
+        <p class="muted">Offices in Singapore, Brussels, Bengaluru, Delhi and Kuala Lumpur.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="why-de-incubator.html">Why De Incubator</a></li>
+          <li><a href="engineering-incubation.html">Engineering incubation</a></li>
+          <li><a href="ip-incubation.html">IP incubation</a></li>
+          <li><a href="board-advisory.html">Board &amp; executive advisory</a></li>
+          <li><a href="academic-research-support.html">Research support</a></li>
+          <li><a href="engineering.html">Engineering services</a></li>
+          <li><a href="embedded-iot-engineering.html">Embedded &amp; IoT</a></li>
+          <li><a href="embedded-security-edge-ai.html">Embedded security &amp; Edge AI</a></li>
+          <li><a href="power-electronics-firmware.html">Power electronics &amp; energy</a></li>
+          <li><a href="industrial-automation-hvac.html">Industrial automation &amp; HVAC</a></li>
+          <li><a href="storage-uefi-firmware.html">SSD, NVMe &amp; UEFI firmware</a></li>
+          <li><a href="satellite-iot.html">Satellite IoT &amp; CubeSats</a></li>
+          <li><a href="quantum-technologies.html">Quantum technologies</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="invention-disclosures.html">Invention disclosures</a></li>
+          <li><a href="work-with-us.html">Work with us</a></li>
+          <li><a href="ip-health-check.html">IP health check</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Follow us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/de-incubator-pte-ltd-singapore/" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@disruptiveincubation-as-a-4308" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.x.com/DeIncubator" rel="noopener">X (Twitter)</a></li>
+          <li><a href="https://www.facebook.com/de.incubator.98" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/deincubator/" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© <span id="year">2026</span> De Incubator Pte. Ltd. All rights reserved. Disruptive Incubation-as-a-Service (DIAAS). <a href="disclaimer.html">Disclaimer</a></p>
+  </div>
+<a class="wa" href="https://wa.me/919900430281" rel="noopener">WhatsApp us</a>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

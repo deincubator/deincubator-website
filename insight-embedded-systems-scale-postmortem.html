@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embedded systems catastrophe at scale | De Incubator</title>
+<meta name="description" content="Embedded systems catastrophe at scale: a system-architecture postmortem. An analysis by Dr. Rajiv Ranjan of De Incubator.">
+<link rel="canonical" href="https://deincubator.com/insight-embedded-systems-scale-postmortem.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#070A12">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="De Incubator">
+<meta property="og:title" content="Embedded systems catastrophe at scale | De Incubator">
+<meta property="og:description" content="Embedded systems catastrophe at scale: a system-architecture postmortem. An analysis by Dr. Rajiv Ranjan of De Incubator.">
+<meta property="og:url" content="https://deincubator.com/insight-embedded-systems-scale-postmortem.html">
+<meta property="og:image" content="https://deincubator.com/images/og/insight-embedded-systems-scale-postmortem.png">
+<meta property="og:locale" content="en_SG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DeIncubator">
+<meta name="author" content="Dr. Rajiv Ranjan">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://deincubator.com/#org", "name": "De Incubator Pte. Ltd.", "alternateName": "De Incubator", "url": "https://deincubator.com/", "logo": "https://deincubator.com/images/logo.png", "image": "https://deincubator.com/images/og-image.png", "description": "Singapore-based deep-tech incubator and technology, innovation and investment intermediary offering Disruptive Incubation-as-a-Service (DIAAS), patenting, research publication support, embedded and IoT engineering, and satellite IoT services.", "email": "corporate@deincubator.com", "telephone": "+65-8225-3649", "address": {"@type": "PostalAddress", "streetAddress": "10 Anson Road, #10-11, International Plaza", "addressLocality": "Singapore", "postalCode": "079903", "addressCountry": "SG"}, "areaServed": ["Singapore", "India", "Malaysia", "Belgium", "Worldwide"], "knowsAbout": ["Embedded firmware", "Embedded security", "Edge AI", "Power electronics firmware", "Solar microinverter grid codes", "Battery management systems", "EV chargers", "UPS firmware", "HVAC controls", "Building automation protocols", "Industrial IoT", "NAND flash and SSD firmware", "NVMe and PCIe", "UEFI firmware", "Functional safety IEC 61508 and ISO 26262", "Information security management (ISO/IEC 27001 ISMS)", "Patents and IP strategy", "Startup incubation", "Satellite IoT"], "founder": {"@type": "Person", "name": "Dr. Rajiv Ranjan", "jobTitle": "CEO"}, "sameAs": ["https://www.linkedin.com/company/de-incubator-pte-ltd-singapore/", "https://www.facebook.com/de.incubator.98", "https://www.instagram.com/deincubator/", "https://www.x.com/DeIncubator", "https://www.youtube.com/channel/UCD_gukUSoH3kXiBCp1Pxvbw", "https://www.pinterest.com/DeIncubator", "https://www.youtube.com/@disruptiveincubation-as-a-4308"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Embedded systems catastrophe at scale: a system-architecture postmortem", "author": [{"@type": "Person", "name": "Dr. Rajiv Ranjan", "jobTitle": "CEO", "url": "https://www.linkedin.com/in/rajiv-ranjan-singh-sengar/", "sameAs": ["https://www.linkedin.com/in/rajiv-ranjan-singh-sengar/"]}, {"@id": "https://deincubator.com/#org"}], "publisher": {"@id": "https://deincubator.com/#org"}, "datePublished": "2026-01-15", "mainEntityOfPage": "https://deincubator.com/insight-embedded-systems-scale-postmortem.html", "image": "https://deincubator.com/images/og/insight-embedded-systems-scale-postmortem.png", "wordCount": 855, "isBasedOn": "https://www.linkedin.com/pulse/scale-embedded-systems-catastrophe-postmortem-lb-singh-61pqc", "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deincubator.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://deincubator.com/insight-embedded-systems-scale-postmortem.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="De Incubator home"><img src="images/brand/emblem.png" alt="" width="72" height="30"><span><b>De Incubator</b><small>Deep-tech incubator, Singapore</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul><li class="has-sub"><a href="incubation.html">Incubation</a><ul class="sub"><li><a href="engineering-incubation.html"><b>Engineering incubation</b><span>We build your technology</span></a></li><li><a href="ip-incubation.html"><b>IP incubation</b><span>We protect and monetise your invention</span></a></li></ul></li><li><a href="engineering.html">Engineering</a></li><li><a href="quantum-technologies.html">Quantum</a></li><li><a href="academic-research-support.html">Research</a></li><li><a href="case-studies.html">Case studies</a></li><li><a href="insights.html">Insights</a></li><li><a href="clients-and-events.html">Clients</a></li><li><a href="about-us.html">About</a></li><li class="has-sub sub-right"><a href="work-with-us.html">Work with us</a><ul class="sub"><li><a href="work-with-us.html"><b>Engagement models</b><span>Projects, teams and incubation</span></a></li><li><a href="board-advisory.html"><b>Board &amp; executive advisory</b><span>Board seats, councils and fractional roles</span></a></li></ul></li><li><a class="btn" href="contact-us.html">Contact us</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+<header class="page-head"><div class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> / <a href="insights.html">Insights</a></p>
+<p class="ins-topic"><a href="insights-embedded-systems-security.html">Embedded systems &amp; firmware</a>None</p>
+<h1 class="post-title">Embedded systems catastrophe at scale: a system-architecture postmortem</h1>
+<p class="post-meta">By <strong><a href="https://www.linkedin.com/in/rajiv-ranjan-singh-sengar/" target="_blank" rel="noopener">Dr. Rajiv Ranjan</a></strong>, CEO, De Incubator · <time datetime="2026-01-15">15 January 2026</time> · 4 min read</p>
+<p class="post-orig">First published on <a href="https://www.linkedin.com/pulse/scale-embedded-systems-catastrophe-postmortem-lb-singh-61pqc" target="_blank" rel="noopener">LinkedIn</a></p>
+<p class="pdf-banner">Downloaded from <a href="https://deincubator.com/">deincubator.com</a> · Read online: <a href="https://deincubator.com/insight-embedded-systems-scale-postmortem.html">deincubator.com/insight-embedded-systems-scale-postmortem.html</a></p>
+<p class="post-pdf"><a class="pdf-dl" href="pdf/insight-embedded-systems-scale-postmortem.pdf" download>Download PDF</a></p>
+</div></header>
+<div class="wrap post-wrap"><div class="prose">
+<p>As a matter of fact, majority embedded systems fail in consequence of ins and outs excluding debauched code. However, embedded systems fail subsequent to implementation of the code. The embedded systems fail when the product is subjected to scaling or augmentation, global distribution, certification, field deployment, or operate beyond the first generation thereof. At that juncture, the causes are exclusive, excruciating, and hard to reverse or rollback.</p>
+<p>Subsequent to having invested over two decades in the domains of power electronics, industrial control, data center infrastructure, and safety-critical systems, I deciphered one pattern repeats itself unremittingly and that is embedded systems fail at scale in consequence of the fact that architecture-oriented decisions were deferred, intentionally or unintentionally, or for that matter the approach was architecture-agnostic, or simply stated not made at all.</p>
+<p>Thus, in the light of the foregoing argument, this is not a firmware problem. It is a system-architecture problem.</p>
+<h2>Scaling is Dependent on the Solidity of the Firmware - The Parable</h2>
+<p>This conviction inaudibly abolishes otherwise competent products. A prototype runs satisfactorily in the context of a lab environment, wherein control loops are stable, and wherein performance numbers are apparently upright. Then reality arrives in the context of certification, manufacturing, field installation, harsh electrical environments, and extended lifecycle expectations. Thereafter, all of sudden EMI issues appear that no filter can fix, safety margins collapse under corner cases, certification rework explodes schedules, and field failures appear years later, and not weeks later. As a matter of fact, none of the forecited issues are firmware-oriented defects. However, they are architectural blind spots or corners.</p>
+<h2>Recurrently Perceptible Real Failure Points - Architectural Directional Design Approach o Intent Was Bottom-Up, Not Top-Down</h2>
+<p>In real world scenarios, majority of systems are built by way of assembling a processor, a power stage, one or more sensors, and some code snippets. However, in the context of the forecited system there is still a missing top-down architectural intent, which may be emphasized by posing and responding to the following queries: “Potential Catastrophe Modes,” “Prevailing and Applicable Regulatory Limitations,” “Determination of Software Independence of Entities, Attributes, Methods, and Interfaces thereof” and “Fail Safe Design or Fault-Tolerant or Fault-Resistant.” Having stated all of the above, it is obvious that in the event that the forecited queries are deferred intentionally or unintentionally, or for that matter the approach is architecture-agnostic, or simply stated not made at all, the system is rendered fragile.</p>
+<h2>Consideration of Compliance as Fill-In-The-Blank Exercise or Checklist’s Check-boxes</h2>
+<p>As a matter of fact, UL, IEC, NEC, and EMC are often treated as line items to be handled at a later stage or deferred. However, compliance is not a test problem; it is rather an architecture problem. For the standpoint of exemplification, voltage levels, grounding strategy, isolation boundaries, fault containment, thermal paths are some of the listing of choices facilitating determining whether or not certification is smooth or catastrophic. Just the once the architecture infringes the spirit of the standard, no amount of documentation may save it.</p>
+<h2>Management of Electrical Budget (or Power) as a Utility in lieu of a Design Axis</h2>
+<p>In the context of architecture and design, the rampant assumption is that power is not the liability of the architect or designer. However, at scale, power dominates everything, namely EMI behavior, thermal stress, reliability, safety and availability. In the context of data centers, industrial control, and high-availability systems, power architecture defines system behavior more than control algorithms do. Thus, ignoring this early guarantees rework later.</p>
+<h2>Discovery of Fail-Safe or Fault-Tolerant or Fail-Resistant Architecture and Design in Absence</h2>
+<p>As a general rule, good systems simply do not just work when things go right. However, they behave predictably when things go wrong, for example sensor failure, communication loss, partial power collapse, installation errors, and grounding faults. In the light of the foregoing, it is obvious that in the event that failure behavior is not explicitly designed, the field will design it unpredictably and uncontrollably.</p>
+<h2>Architecture is Scaling-Compatible, Not Intelligence</h2>
+<p>In general, the systems that survive scale have a few things in common, namely flawless architectural ownership or liability, treatment of standards as design inputs, hardware safety is software-independent, explicit fault containment, simple and repeatable design patterns, and teams skilled to think in the context of systems, or at system-level, and not components, or at component level. Noticeable here is the fact that such and similar systems are often not the one, which are most “innovative” on paper. However, they are shippable, certifiable, survivable, and evolvable.</p>
+<h2>Mandated Shift in Senior Engineering School-of-Thought</h2>
+<p>At some point in an engineering career, the value equation transforms, and it relocates from “Merely Operational” to “Operational under or at Scale, when shipped, when subjected to certification or is certified, and under maturity?” That shift from component thinking to system thinking is where most failures are avoided long before they happen.</p>
+<h2>Terminal Thought</h2>
+<p>Most embedded systems do not fail because engineers are not smart enough. They fail because architecture was never considered as a first-class discipline under first principle. Likewise, at scale, systems do not break where code is imperfect; however they break where architectural intent is or was missing.</p>
+<section class="sources"><h2>Sources referenced</h2><ul><li><a href="https://www.embedur.ai/embedded-system-ecosystem/" target="_blank" rel="noopener">embedUR: Embedded system architecture</a></li></ul></section>
+<div class="share"><span>Share</span>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https://deincubator.com/insight-embedded-systems-scale-postmortem.html" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://wa.me/?text=Embedded systems catastrophe at scale: a system-architecture postmortem%20https://deincubator.com/insight-embedded-systems-scale-postmortem.html" target="_blank" rel="noopener">WhatsApp</a>
+<a href="mailto:?subject=Embedded systems catastrophe at scale: a system-architecture postmortem&amp;body=https://deincubator.com/insight-embedded-systems-scale-postmortem.html">Email</a></div>
+<div class="author-box"><img src="images/team/rajiv-ranjan.webp" alt="Dr. Rajiv Ranjan" width="72" height="90" loading="lazy"><div><p class="ab-name"><a href="https://www.linkedin.com/in/rajiv-ranjan-singh-sengar/" target="_blank" rel="noopener">Dr. Rajiv Ranjan</a></p><p class="muted">CEO of De Incubator Pte. Ltd., Singapore. Serial innovator, US corporate patent practitioner and deep-tech strategist who has worked on more than 8,000 advanced-technology patent applications. <a href="https://www.linkedin.com/in/rajiv-ranjan-singh-sengar/" target="_blank" rel="noopener">LinkedIn profile</a> · <a href="about-us.html">About our team</a></p></div></div>
+<p class="post-cta">Evaluating a deep-tech claim, investment or technology roadmap? <a href="contact-us.html">Talk to us</a> or see our <a href="embedded-iot-engineering.html">embedded systems engineering</a>.</p>
+<div class="pdf-end"><p><strong>De Incubator Pte. Ltd.</strong>, 10 Anson Road, #10-11, International Plaza, Singapore 079903 · <a href="https://deincubator.com/">deincubator.com</a> · <a href="mailto:corporate@deincubator.com">corporate@deincubator.com</a></p><p>Read this online at <a href="https://deincubator.com/insight-embedded-systems-scale-postmortem.html">deincubator.com/insight-embedded-systems-scale-postmortem.html</a> · More insights and case studies at <a href="https://deincubator.com/insights.html">deincubator.com/insights.html</a> · Author: <a href="https://www.linkedin.com/in/rajiv-ranjan-singh-sengar/">Dr. Rajiv Ranjan on LinkedIn</a></p></div>
+</div></div>
+</article>
+<section class="section alt"><div class="wrap split"><header><h2>More insights</h2></header><div><ul class="ins-list"><li><span class="ins-topic">Embedded systems &amp; firmware</span><h3><a href="insight-automotive-linux-platform.html">Automotive Linux-based platforms have evolved beyond the OS problem</a></h3><p class="ins-meta">Dr. Rajiv Ranjan</p></li><li><span class="ins-topic">Embedded systems &amp; firmware</span><h3><a href="insight-adaptive-certification-aware-firmware.html">Firmware architecture is no longer static: toward adaptive, multi-axis, certification-aware systems</a></h3><p class="ins-meta">Dr. Rajiv Ranjan</p></li><li><span class="ins-topic">AI, robotics &amp; computing</span><h3><a href="insight-time-adaptive-telecom-architecture.html">From OSS/BSS to living telecom platforms: why 5G, cloud-native and agentic AI demand time-adaptive architectures</a></h3><p class="ins-meta">Dr. Rajiv Ranjan</p></li></ul><p><a href="insights.html">All insights</a></p></div></div></section>
+<section class="callout"><div class="wrap">
+<div><h2>Tell us what you’re working on</h2><p>Share your idea, research problem or product brief. We’ll reply with how we can help and what it would take.</p></div>
+<div class="actions" style="margin-top:0"><a class="btn book-call" href="contact-us.html">Book a 30-minute call</a><a class="btn btn-line" href="work-with-us.html">See how we engage</a><a class="btn btn-line" href="https://wa.me/919900430281" rel="noopener">WhatsApp us</a></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>De Incubator Pte. Ltd.</h2>
+        <address>10 Anson Road, #10-11, International Plaza<br>Singapore 079903</address>
+        <p style="margin-top:.75rem"><a href="mailto:corporate@deincubator.com">corporate@deincubator.com</a><br><a href="tel:+6582253649">+65 8225 3649</a></p>
+        <p class="muted">Offices in Singapore, Brussels, Bengaluru, Delhi and Kuala Lumpur.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="why-de-incubator.html">Why De Incubator</a></li>
+          <li><a href="engineering-incubation.html">Engineering incubation</a></li>
+          <li><a href="ip-incubation.html">IP incubation</a></li>
+          <li><a href="board-advisory.html">Board &amp; executive advisory</a></li>
+          <li><a href="academic-research-support.html">Research support</a></li>
+          <li><a href="engineering.html">Engineering services</a></li>
+          <li><a href="embedded-iot-engineering.html">Embedded &amp; IoT</a></li>
+          <li><a href="embedded-security-edge-ai.html">Embedded security &amp; Edge AI</a></li>
+          <li><a href="power-electronics-firmware.html">Power electronics &amp; energy</a></li>
+          <li><a href="industrial-automation-hvac.html">Industrial automation &amp; HVAC</a></li>
+          <li><a href="storage-uefi-firmware.html">SSD, NVMe &amp; UEFI firmware</a></li>
+          <li><a href="satellite-iot.html">Satellite IoT &amp; CubeSats</a></li>
+          <li><a href="quantum-technologies.html">Quantum technologies</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="invention-disclosures.html">Invention disclosures</a></li>
+          <li><a href="work-with-us.html">Work with us</a></li>
+          <li><a href="ip-health-check.html">IP health check</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Follow us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/de-incubator-pte-ltd-singapore/" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@disruptiveincubation-as-a-4308" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.x.com/DeIncubator" rel="noopener">X (Twitter)</a></li>
+          <li><a href="https://www.facebook.com/de.incubator.98" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/deincubator/" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© <span id="year">2026</span> De Incubator Pte. Ltd. All rights reserved. Disruptive Incubation-as-a-Service (DIAAS). <a href="disclaimer.html">Disclaimer</a></p>
+  </div>
+<a class="wa" href="https://wa.me/919900430281" rel="noopener">WhatsApp us</a>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
