@@ -1080,7 +1080,7 @@ ul.plain li span{color:var(--ink-2);white-space:nowrap;margin-left:.25rem}
 .linkbtn{background:none;border:0;padding:.4rem 0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem}
 .nda-done{margin-top:1.5rem;border:2px solid #1B7F3B;border-radius:14px;padding:1.25rem 1.4rem;background:#EEF8F1;color:#0F3D1E}
 @media print{
-  body *{visibility:hidden}
+  body:has(#nda-text) *{visibility:hidden}
   #nda-text,#nda-text *{visibility:visible}
   #nda-text{position:absolute;left:0;top:0;max-height:none;overflow:visible;border:0;padding:0;font-size:11pt}
   .nda-doc .fill{background:none}
