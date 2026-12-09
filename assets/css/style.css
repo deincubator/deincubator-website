@@ -1111,3 +1111,15 @@ ul.plain li span{color:var(--ink-2);white-space:nowrap;margin-left:.25rem}
 .cs-glance dd{margin:0}
 @media (max-width:40rem){.cs-glance dl>div{grid-template-columns:1fr;gap:.1rem}}
 @media print{.cs-glance{break-inside:avoid}}
+
+/* Training catalogue */
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+@media (max-width:52rem){.course-grid{grid-template-columns:1fr}}
+.course{padding:1.4rem 1.5rem;border:1px solid var(--rule);border-radius:12px;background:var(--panel-grad);box-shadow:var(--shadow-soft);scroll-margin-top:6rem}
+.course h3{margin:0 0 .25rem}
+.course-meta{margin:0 0 .6rem;font-size:.9rem;font-weight:600;color:var(--accent)}
+.course ul{margin:.6rem 0 .8rem;padding-left:1.15rem}
+.course li{margin:.2rem 0}
+.course-build{margin:.8rem 0 0;padding:.7rem .9rem;border-left:3px solid var(--accent);background:var(--alt);border-radius:0 8px 8px 0}
+.course-jump a{text-decoration:none}
+@media print{.course{break-inside:avoid;box-shadow:none}}

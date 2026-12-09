@@ -1,3 +1,34 @@
+DE INCUBATOR WEBSITE UPDATE (version 4), 9 December 2026
+Copy every file in this package into the ROOT of the deincubator-website repository (overwrite when asked), then commit and push.
+
+NEW ENGAGEMENT MODEL: BUILD-WITH-TRAINING
+  work-with-us.html     8th engagement model "Build-with-training programme": workshop on the client's own product,
+                        co-development with their engineers, structured handover; priced per milestone. "Seven" -> "Eight".
+  training.html         rebuilt as Build-with-training programmes: how a programme runs (workshop on your product ->
+                        co-develop -> hand over), workshop-only vs programme, and 11 programmes in four tracks, each
+                        with a workshop lab and "What we build together":
+                          Safety, security and compliance: Functional safety for firmware teams (IEC 61508, ISO 26262,
+                            EN 50716/50128, MIL-STD-882E); EU Cyber Resilience Act; three secure-firmware workshops
+                          Power electronics and energy: EMC design for power electronics; Battery state estimation
+                          Defence and aerospace: Edge AI on microcontrollers and ASICs for defence and security;
+                            Designing electronics for MIL-STD-810H and MIL-STD-461H (export-control note)
+                          Engineering method and IP: Requirements engineering to patent-level rigour; Patents for R&D engineers
+                        Each has its own link, e.g. training.html#edge-ai-defence. New title, description, structured data.
+  Menu (all pages)      Engineering > "Build-with-training: Solve the problem, grow your team"; footer link renamed.
+  index.html            "Also available" gains a Build-with-training card.
+  engineering.html      link renamed "Build-with-training programmes for your team".
+  contact-us.html       new topic "Build-with-training programme or workshop".
+
+MIL-STD CLAIMS added wherever IEC 61508 / ISO 26262 / SIL 4 are claimed
+  MIL-STD-882E (system safety, the defence counterpart of IEC 61508 / ISO 26262),
+  MIL-STD-810H with Change 1 (environmental), MIL-STD-461H (EMC, released April 2026; supersedes 461G)
+  index.html, engineering.html (461G -> 461H and 461G), engineering-incubation.html, embedded-iot-engineering.html,
+  work-with-us.html, insights-embedded-systems-security.html, and the structured data on every page.
+
+ALSO
+  assets/css/style.css   programme card styles
+  sitemap.xml            lastmod updated for changed pages
+
 DE INCUBATOR WEBSITE UPDATE (version 3), 9 December 2026
 Copy every file in this package into the ROOT of the deincubator-website repository (overwrite when asked), then commit and push.
 
