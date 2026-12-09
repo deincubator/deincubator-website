@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edge AI for a Driver-Monitoring ASIC: Case Study | De Incubator</title>
+<meta name="description" content="How we architected the firmware and inference pipeline for an AI-enabled driver-monitoring automotive ASIC with a CNN accelerator, 1 GB DDR3 and a 1 W power envelope.">
+<link rel="canonical" href="https://deincubator.com/case-study-edge-ai-driver-monitoring-asic.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#070A12">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="De Incubator">
+<meta property="og:title" content="Edge AI for a Driver-Monitoring ASIC: Case Study | De Incubator">
+<meta property="og:description" content="How we architected the firmware and inference pipeline for an AI-enabled driver-monitoring automotive ASIC with a CNN accelerator, 1 GB DDR3 and a 1 W power envelope.">
+<meta property="og:url" content="https://deincubator.com/case-study-edge-ai-driver-monitoring-asic.html">
+<meta property="og:image" content="https://deincubator.com/images/og-image.png">
+<meta property="og:locale" content="en_SG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DeIncubator">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://deincubator.com/#org", "name": "De Incubator Pte. Ltd.", "alternateName": "De Incubator", "url": "https://deincubator.com/", "logo": "https://deincubator.com/images/logo.png", "image": "https://deincubator.com/images/og-image.png", "description": "Singapore-based engineering and IP incubator. Embedded firmware and hardware engineering from specification to product for battery energy storage (BESS), solar inverters, UPS, EV chargers, HVAC, industrial automation and medical devices, plus patents, IP incubation, technical due diligence and Disruptive Incubation-as-a-Service (DIAAS).", "email": "corporate@deincubator.com", "telephone": "+65-8225-3649", "address": {"@type": "PostalAddress", "streetAddress": "10 Anson Road, #10-11, International Plaza", "addressLocality": "Singapore", "postalCode": "079903", "addressCountry": "SG"}, "areaServed": ["Singapore", "India", "Malaysia", "Belgium", "Worldwide"], "knowsAbout": ["Battery energy storage systems (BESS)", "Embedded firmware", "Embedded hardware design", "Requirements engineering", "Power electronics firmware", "Solar inverters and microinverter grid codes", "Battery management systems", "EV chargers and battery swapping", "UPS firmware", "HVAC controls", "Building automation protocols (BACnet)", "Industrial protocols (HART, PROFINET, Modbus)", "Industrial IoT", "Embedded security", "Secure boot, MCUboot and TF-M", "Arm TrustZone", "Product cybersecurity (IEC 62443, EU Cyber Resilience Act)", "Functional safety up to SIL 4 (IEC 61508, ISO 26262, EN 50128)", "DO-178C and DO-254", "Server management security (DMTF SPDM, Redfish)", "Edge AI", "NAND flash and SSD firmware", "NVMe and PCIe", "UEFI firmware", "Information security management (ISO/IEC 27001 ISMS)", "Patents and IP strategy", "Startup incubation", "Satellite IoT"], "founder": {"@type": "Person", "name": "Dr. Rajiv Ranjan", "jobTitle": "CEO"}, "sameAs": ["https://www.linkedin.com/company/de-incubator-pte-ltd-singapore/", "https://www.facebook.com/de.incubator.98", "https://www.instagram.com/deincubator/", "https://www.x.com/DeIncubator", "https://www.youtube.com/channel/UCD_gukUSoH3kXiBCp1Pxvbw", "https://www.pinterest.com/DeIncubator", "https://www.youtube.com/@disruptiveincubation-as-a-4308"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Edge AI firmware for a driver-monitoring automotive ASIC", "author": {"@id": "https://deincubator.com/#org"}, "publisher": {"@id": "https://deincubator.com/#org"}, "datePublished": "2026-12-08", "dateModified": "2026-12-08", "mainEntityOfPage": "https://deincubator.com/case-study-edge-ai-driver-monitoring-asic.html", "image": "https://deincubator.com/images/og-image.png", "description": "How we architected the firmware and inference pipeline for an AI-enabled driver-monitoring automotive ASIC with a CNN accelerator, 1 GB DDR3 and a 1 W power envelope."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deincubator.com/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://deincubator.com/case-studies.html"}, {"@type": "ListItem", "position": 3, "name": "Edge AI firmware for a driver-monitoring automotive ASIC", "item": "https://deincubator.com/case-study-edge-ai-driver-monitoring-asic.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="De Incubator home"><img src="images/brand/emblem.webp" alt="De Incubator logo" width="72" height="30"><span><b>De Incubator</b><small>Deep-tech incubator, Singapore</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul><li class="has-sub"><a href="incubation.html">Incubation</a><ul class="sub"><li><a href="engineering-incubation.html"><b>Engineering incubation</b><span>We build your technology</span></a></li><li><a href="ip-incubation.html"><b>IP incubation</b><span>We protect and monetise your invention</span></a></li></ul></li><li class="has-sub"><a href="engineering.html">Engineering</a><ul class="sub"><li><a href="engineering.html"><b>Engineering services</b><span>Embedded, firmware and hardware</span></a></li><li><a href="engineering.html#standards"><b>Standards and protocols</b><span>Safety, aerospace, medical, security, energy</span></a></li><li><a href="secure-commissioning.html"><b>Secure commissioning</b><span>Locked devices, verified installers, automatic warranty</span></a></li><li><a href="training.html"><b>Training</b><span>Secure firmware, TrustZone, MCU boot</span></a></li></ul></li><li><a href="quantum-technologies.html">Quantum</a></li><li><a href="academic-research-support.html">Research</a></li><li><a href="case-studies.html">Case studies</a></li><li><a href="books.html">Books</a></li><li><a href="insights.html">Insights</a></li><li><a href="clients-and-events.html">Clients</a></li><li><a href="about-us.html">About</a></li><li class="has-sub sub-right"><a href="work-with-us.html">Work with us</a><ul class="sub"><li><a href="work-with-us.html"><b>Engagement models</b><span>Projects, teams and incubation</span></a></li><li><a href="board-advisory.html"><b>Board &amp; executive advisory</b><span>Board seats, councils and fractional roles</span></a></li></ul></li><li><a class="btn" href="contact-us.html">Contact us</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+<header class="page-head"><div class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> / <a href="case-studies.html">Case studies</a></p>
+<p class="ins-topic"><a href="insights-embedded-systems-security.html">Embedded systems &amp; firmware</a> · Case study</p>
+<h1 class="post-title">Edge AI firmware for a driver-monitoring automotive ASIC</h1>
+<p class="post-meta">By <strong>De Incubator engineering team</strong> · <time datetime="2026-12-08">8 December 2026</time> · 3 min read</p>
+</div></header>
+<div class="wrap post-wrap"><div class="prose">
+<p>Driver-monitoring systems must run neural-network inference on camera video inside a very small power budget. This case study summarises our work on the firmware and inference pipeline for an AI-enabled, context-aware processor built for driver monitoring.</p>
+<h2>1. The silicon</h2>
+<ul>
+<li>An automotive ASIC optimised for dedicated driver-monitoring systems.</li>
+<li>A stacked-die architecture with several layers of ICs and 1 GB of on-chip DDR3 SDRAM.</li>
+<li>A fast AI video processor with a CNN accelerator, working as a low-power device.</li>
+<li>Automotive image sensors with a 1 W power rating.</li>
+</ul>
+<h2>2. Challenge</h2>
+<p>The firmware had to run the models efficiently on a small ARM Cortex-A5 processor, support several model frameworks, and keep memory use and power low enough for sub-watt edge inference.</p>
+<h2>3. What we did</h2>
+<ul>
+<li>Acted as technical architect and led the firmware team on the control and communication architecture.</li>
+<li>Led the firmware and inference pipeline on the ARM Cortex-A5 CPU, supporting TensorFlow, Caffe, MXNet and ONNX models.</li>
+<li>Integrated the ONNX Runtime and AI model pipelines into embedded C++ firmware.</li>
+<li>Optimised the ARM compiler toolchain and the memory layout for sub-watt inference.</li>
+</ul>
+<h2>4. Result</h2>
+<p>Firmware and an inference pipeline for sub-watt edge inference on the ASIC’s Cortex-A5 processor, covering the main model formats in common use. Performance data is available on request.</p>
+<h2>5. Related Edge AI work</h2>
+<p>We have architected and implemented 64 Edge AI features for a hybrid inverter; the features themselves are confidential. We have also trained and deployed deep neural network models to meet performance, accuracy and power targets on the TI TMS320F28P55x controller and the TDA4VM processor, using the Python and C++ APIs of TensorFlow Lite, PyTorch and MXNet.</p>
+<h2>Tools and platforms</h2>
+<p>ARM Cortex-A5, TensorFlow, Caffe, MXNet, ONNX and ONNX Runtime, embedded C++, ARM compiler toolchain, TI C2000 and TDA4VM.</p>
+<p class="post-cta">Need Edge AI deployed within tight power, memory and latency limits? <a href="contact-us.html#engineering-incubation">Send us your problem</a> or see our <a href="embedded-security-edge-ai.html">embedded security and Edge AI services</a>.</p>
+</div></div>
+</article>
+<section class="section alt"><div class="wrap split"><header><h2>More case studies</h2></header><div><ul class="ins-list"><li><span class="ins-topic">Case study</span><h3><a href="case-study-secure-firmware-architecture.html">Secure firmware architecture for TrustZone-enabled STM32 edge devices: a redacted case study</a></h3></li><li><span class="ins-topic">Case study</span><h3><a href="case-study-in-vehicle-network-latency.html">Managing in-vehicle network latency: a context-aware incremental innovation SOP with four macro design embodiments</a></h3></li><li><span class="ins-topic">Case study</span><h3><a href="case-study-ssa-context-adaptive-payload.html">Context-adaptive on-board payload architecture for space situational awareness: requirements determination</a></h3></li></ul><p><a href="case-studies.html">All case studies</a></p></div></div></section>
+<section class="callout"><div class="wrap">
+<div><h2>Tell us what you’re working on</h2><p>Share your idea, research problem or product brief. We’ll reply with how we can help and what it would take.</p></div>
+<div class="actions" style="margin-top:0"><a class="btn book-call" href="contact-us.html">Book a 30-minute call</a><a class="btn btn-line" href="work-with-us.html">See how we engage</a><a class="btn btn-line" href="https://wa.me/919900430281" rel="noopener">WhatsApp us</a></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>De Incubator Pte. Ltd.</h2>
+        <address>10 Anson Road, #10-11, International Plaza<br>Singapore 079903</address>
+        <p style="margin-top:.75rem"><a href="mailto:corporate@deincubator.com">corporate@deincubator.com</a><br><a href="tel:+6582253649">+65 8225 3649</a></p>
+        <p class="muted">Offices in Singapore, Brussels, Bengaluru, Delhi and Kuala Lumpur.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="why-de-incubator.html">Why De Incubator</a></li>
+          <li><a href="engineering-incubation.html">Engineering incubation</a></li>
+          <li><a href="ip-incubation.html">IP incubation</a></li>
+          <li><a href="board-advisory.html">Board &amp; executive advisory</a></li>
+          <li><a href="academic-research-support.html">Research support</a></li>
+          <li><a href="engineering.html">Engineering services</a></li>
+          <li><a href="engineering.html#standards">Standards and protocols</a></li>
+          <li><a href="secure-commissioning.html">Secure commissioning</a></li>
+          <li><a href="training.html">Embedded security training</a></li>
+          <li><a href="embedded-iot-engineering.html">Embedded &amp; IoT</a></li>
+          <li><a href="embedded-security-edge-ai.html">Embedded security &amp; Edge AI</a></li>
+          <li><a href="power-electronics-firmware.html">Power electronics &amp; energy</a></li>
+          <li><a href="industrial-automation-hvac.html">Industrial automation &amp; HVAC</a></li>
+          <li><a href="storage-uefi-firmware.html">SSD, NVMe &amp; UEFI firmware</a></li>
+          <li><a href="satellite-iot.html">Satellite IoT &amp; CubeSats</a></li>
+          <li><a href="quantum-technologies.html">Quantum technologies</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
+          <li><a href="books.html">Books by Dr. Rajiv Ranjan</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="invention-disclosures.html">Invention disclosures</a></li>
+          <li><a href="work-with-us.html">Work with us</a></li>
+          <li><a href="ip-health-check.html">IP health check</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Follow us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/de-incubator-pte-ltd-singapore/" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@disruptiveincubation-as-a-4308" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.x.com/DeIncubator" rel="noopener">X (Twitter)</a></li>
+          <li><a href="https://www.facebook.com/de.incubator.98" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/deincubator/" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© <span id="year">2026</span> De Incubator Pte. Ltd. All rights reserved. Disruptive Incubation-as-a-Service (DIAAS). <a href="disclaimer.html">Disclaimer</a></p>
+  </div>
+<a class="wa" href="https://wa.me/919900430281" rel="noopener">WhatsApp us</a>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

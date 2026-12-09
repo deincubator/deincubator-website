@@ -1,0 +1,25 @@
+DE INCUBATOR WEBSITE UPDATE (version 2), 9 December 2026
+This package replaces the earlier one. Copy every file in this folder into the ROOT of the deincubator-website repository (overwrite when asked), then commit and push.
+
+NEW PAGES (7)
+  matter-protocol-engineering.html            Matter implementation, testing and certification support
+  cyber-resilience-act-firmware.html          EU Cyber Resilience Act readiness for embedded products
+  grid-code-grid-forming-firmware.html        Grid-code and grid-forming inverter firmware
+  case-study-grid-code-microinverter-firmware.html
+  case-study-nand-onfi-toggle-ddr-optimisation.html
+  case-study-hvac-system-management-protocols.html
+  case-study-edge-ai-driver-monitoring-asic.html
+
+UPDATED PAGES
+  index.html                    delivered rows and problems list rewritten with no client or project names; Matter, 64 Edge AI features, SIL 4 grouping, HART 5/6/7; Honeywell removed
+  clients-and-events.html       Honeywell logo and text removed (this page and the homepage clients block are the only places that name clients)
+  case-studies.html             client lines removed from all entries; four existing entries now link to full case studies (no duplicates added)
+  why-de-incubator.html, engineering-incubation.html, work-with-us.html   client names removed from proof lines
+  engineering.html              Recent delivered work section; Matter row in the standards table
+  embedded-iot-engineering.html Matter card
+  embedded-security-edge-ai.html 64 Edge AI features line
+  industrial-automation-hvac.html HART 5, 6 and 7
+  contact-us.html               new topics (cyber compliance, grid-code, Matter, Edge AI / storage) and a hint on what to include
+  about-us.html                 wording only; no individual added
+  insights.html, insights-embedded-systems-security.html, insights-power-electronics-energy.html   new case studies listed
+  sitemap.xml                   new URLs; dates refreshed

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matter Protocol Implementation, Testing &amp; Certification | De Incubator</title>
+<meta name="description" content="Matter protocol implementation across versions, interoperability testing, and compliance and certification support for smart-home, appliance and energy products.">
+<link rel="canonical" href="https://deincubator.com/matter-protocol-engineering.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#070A12">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="De Incubator">
+<meta property="og:title" content="Matter Protocol Implementation, Testing &amp; Certification | De Incubator">
+<meta property="og:description" content="Matter protocol implementation across versions, interoperability testing, and compliance and certification support for smart-home, appliance and energy products.">
+<meta property="og:url" content="https://deincubator.com/matter-protocol-engineering.html">
+<meta property="og:image" content="https://deincubator.com/images/og-image.png">
+<meta property="og:locale" content="en_SG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DeIncubator">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://deincubator.com/#org", "name": "De Incubator Pte. Ltd.", "alternateName": "De Incubator", "url": "https://deincubator.com/", "logo": "https://deincubator.com/images/logo.png", "image": "https://deincubator.com/images/og-image.png", "description": "Singapore-based engineering and IP incubator. Embedded firmware and hardware engineering from specification to product for battery energy storage (BESS), solar inverters, UPS, EV chargers, HVAC, industrial automation and medical devices, plus patents, IP incubation, technical due diligence and Disruptive Incubation-as-a-Service (DIAAS).", "email": "corporate@deincubator.com", "telephone": "+65-8225-3649", "address": {"@type": "PostalAddress", "streetAddress": "10 Anson Road, #10-11, International Plaza", "addressLocality": "Singapore", "postalCode": "079903", "addressCountry": "SG"}, "areaServed": ["Singapore", "India", "Malaysia", "Belgium", "Worldwide"], "knowsAbout": ["Battery energy storage systems (BESS)", "Embedded firmware", "Embedded hardware design", "Requirements engineering", "Power electronics firmware", "Solar inverters and microinverter grid codes", "Battery management systems", "EV chargers and battery swapping", "UPS firmware", "HVAC controls", "Building automation protocols (BACnet)", "Industrial protocols (HART, PROFINET, Modbus)", "Industrial IoT", "Embedded security", "Secure boot, MCUboot and TF-M", "Arm TrustZone", "Product cybersecurity (IEC 62443, EU Cyber Resilience Act)", "Functional safety up to SIL 4 (IEC 61508, ISO 26262, EN 50128)", "DO-178C and DO-254", "Server management security (DMTF SPDM, Redfish)", "Edge AI", "NAND flash and SSD firmware", "NVMe and PCIe", "UEFI firmware", "Information security management (ISO/IEC 27001 ISMS)", "Patents and IP strategy", "Startup incubation", "Satellite IoT"], "founder": {"@type": "Person", "name": "Dr. Rajiv Ranjan", "jobTitle": "CEO"}, "sameAs": ["https://www.linkedin.com/company/de-incubator-pte-ltd-singapore/", "https://www.facebook.com/de.incubator.98", "https://www.instagram.com/deincubator/", "https://www.x.com/DeIncubator", "https://www.youtube.com/channel/UCD_gukUSoH3kXiBCp1Pxvbw", "https://www.pinterest.com/DeIncubator", "https://www.youtube.com/@disruptiveincubation-as-a-4308"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Matter protocol implementation, testing and certification support", "serviceType": "Embedded product engineering", "description": "Matter protocol implementation across versions, interoperability testing, and compliance and certification support for smart-home, appliance and energy products.", "provider": {"@id": "https://deincubator.com/#org"}, "url": "https://deincubator.com/matter-protocol-engineering.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deincubator.com/"}, {"@type": "ListItem", "position": 2, "name": "Engineering", "item": "https://deincubator.com/engineering.html"}, {"@type": "ListItem", "position": 3, "name": "Matter", "item": "https://deincubator.com/matter-protocol-engineering.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="De Incubator home"><img src="images/brand/emblem.webp" alt="De Incubator logo" width="72" height="30"><span><b>De Incubator</b><small>Deep-tech incubator, Singapore</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul><li class="has-sub"><a href="incubation.html">Incubation</a><ul class="sub"><li><a href="engineering-incubation.html"><b>Engineering incubation</b><span>We build your technology</span></a></li><li><a href="ip-incubation.html"><b>IP incubation</b><span>We protect and monetise your invention</span></a></li></ul></li><li class="has-sub"><a href="engineering.html">Engineering</a><ul class="sub"><li><a href="engineering.html"><b>Engineering services</b><span>Embedded, firmware and hardware</span></a></li><li><a href="engineering.html#standards"><b>Standards and protocols</b><span>Safety, aerospace, medical, security, energy</span></a></li><li><a href="secure-commissioning.html"><b>Secure commissioning</b><span>Locked devices, verified installers, automatic warranty</span></a></li><li><a href="training.html"><b>Training</b><span>Secure firmware, TrustZone, MCU boot</span></a></li></ul></li><li><a href="quantum-technologies.html">Quantum</a></li><li><a href="academic-research-support.html">Research</a></li><li><a href="case-studies.html">Case studies</a></li><li><a href="books.html">Books</a></li><li><a href="insights.html">Insights</a></li><li><a href="clients-and-events.html">Clients</a></li><li><a href="about-us.html">About</a></li><li class="has-sub sub-right"><a href="work-with-us.html">Work with us</a><ul class="sub"><li><a href="work-with-us.html"><b>Engagement models</b><span>Projects, teams and incubation</span></a></li><li><a href="board-advisory.html"><b>Board &amp; executive advisory</b><span>Board seats, councils and fractional roles</span></a></li></ul></li><li><a class="btn" href="contact-us.html">Contact us</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head"><div class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> / <a href="engineering.html">Engineering</a> / Matter</p>
+<h1>Matter protocol: implementation, testing and certification support</h1>
+<p class="lede">We implement Matter on your device across specification versions, test it against the ecosystems your customers use, and support you through compliance and certification.</p>
+<div class="actions"><a class="btn book-call" href="contact-us.html">Book a 30-minute call</a><a class="btn btn-line" href="contact-us.html#engineering-incubation">Send us your Matter question</a></div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+<header><h2>What we do</h2></header>
+<div>
+<p>Matter is the connectivity standard that lets smart-home, appliance and energy products work across the major ecosystems. Our engineers are hands-on with the specification and the firmware beneath it.</p>
+<ul class="ticks one">
+<li><strong>Implementation.</strong> Matter device firmware on your microcontroller or SoC platform, including commissioning, device attestation and credentials provisioning, over-the-air updates and the device types and clusters your product needs.</li>
+<li><strong>Version migration.</strong> Moving a product from one Matter release to the next without breaking existing fabrics, and choosing which release to certify against.</li>
+<li><strong>Testing.</strong> Interoperability testing against the major controllers and ecosystems, and pre-certification test runs so surprises appear in your lab, not at the test house.</li>
+<li><strong>Compliance and certification support.</strong> Preparing your product, documentation and credentials for certification through the Connectivity Standards Alliance and its authorised test labs.</li>
+<li><strong>Security.</strong> Secure boot, signed updates and protected key storage designed in from the first line of code.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="section alt"><div class="wrap split">
+<header><h2>Matter in 2026</h2></header>
+<div>
+<p>The Connectivity Standards Alliance publishes about two Matter releases a year. Matter 1.4 and 1.5 are in the market, Matter 1.6 arrived in June 2026 with NFC-based commissioning and Joint Fabric, and 1.6.1 followed in September 2026. Matter 1.3 introduced energy reporting and support for EV chargers and major appliances, which matters for power and energy products.</p>
+<p>That pace creates a real engineering problem: which release do you build on, how do you keep the product updatable, and when do you certify? We help you decide, then build and test it.</p>
+</div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+<header><h2>Matter, security and regulation together</h2></header>
+<div>
+<p>Connected products now face several security rules at once. The Alliance’s Product Security 1.1 specification, released with Matter 1.6, is designed to cover the cybersecurity requirements of the EU Radio Equipment Directive and the Singapore Cybersecurity Labelling Scheme. The EU Cyber Resilience Act adds vulnerability reporting, in force since 11 September 2026, and wider product requirements from 11 December 2027.</p>
+<p>We design the firmware once so the same secure-boot, update and key-management work supports all of these, instead of paying for each separately.</p>
+<ul class="ticks one">
+<li>Secure boot, signed firmware updates and device identity</li>
+<li>Vulnerability handling and update processes ready for CRA reporting</li>
+<li>Evidence prepared for certification and regulatory reviews</li>
+</ul>
+</div>
+</div></section>
+
+<section class="section alt"><div class="wrap split">
+<header><h2>Where Matter fits</h2></header>
+<div>
+<ul class="ticks one">
+<li>Smart-home and appliance products, including HVAC and thermostats</li>
+<li>Energy products such as solar and battery systems, EV chargers and meters</li>
+<li>Gateways and bridges connecting existing devices to Matter</li>
+<li>Products built on Wi-Fi, Thread and Ethernet</li>
+</ul>
+<p>Related services: <a href="embedded-iot-engineering.html">embedded and IoT engineering</a>, <a href="embedded-security-edge-ai.html">embedded security</a> and <a href="cyber-resilience-act-firmware.html">Cyber Resilience Act readiness</a>.</p>
+</div>
+</div></section>
+
+<section class="callout"><div class="wrap">
+<div><h2>Planning a Matter product?</h2><p>Tell us the product, the target Matter release and your launch date. We’ll reply with how we can help and what it would take.</p></div>
+<div class="actions" style="margin-top:0"><a class="btn book-call" href="contact-us.html">Book a 30-minute call</a><a class="btn btn-line" href="contact-us.html#engineering-incubation">Send us your problem</a><a class="btn btn-line" href="https://wa.me/919900430281" rel="noopener">WhatsApp us</a></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>De Incubator Pte. Ltd.</h2>
+        <address>10 Anson Road, #10-11, International Plaza<br>Singapore 079903</address>
+        <p style="margin-top:.75rem"><a href="mailto:corporate@deincubator.com">corporate@deincubator.com</a><br><a href="tel:+6582253649">+65 8225 3649</a></p>
+        <p class="muted">Offices in Singapore, Brussels, Bengaluru, Delhi and Kuala Lumpur.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="why-de-incubator.html">Why De Incubator</a></li>
+          <li><a href="engineering-incubation.html">Engineering incubation</a></li>
+          <li><a href="ip-incubation.html">IP incubation</a></li>
+          <li><a href="board-advisory.html">Board &amp; executive advisory</a></li>
+          <li><a href="academic-research-support.html">Research support</a></li>
+          <li><a href="engineering.html">Engineering services</a></li>
+          <li><a href="engineering.html#standards">Standards and protocols</a></li>
+          <li><a href="secure-commissioning.html">Secure commissioning</a></li>
+          <li><a href="training.html">Embedded security training</a></li>
+          <li><a href="embedded-iot-engineering.html">Embedded &amp; IoT</a></li>
+          <li><a href="embedded-security-edge-ai.html">Embedded security &amp; Edge AI</a></li>
+          <li><a href="power-electronics-firmware.html">Power electronics &amp; energy</a></li>
+          <li><a href="industrial-automation-hvac.html">Industrial automation &amp; HVAC</a></li>
+          <li><a href="storage-uefi-firmware.html">SSD, NVMe &amp; UEFI firmware</a></li>
+          <li><a href="satellite-iot.html">Satellite IoT &amp; CubeSats</a></li>
+          <li><a href="quantum-technologies.html">Quantum technologies</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
+          <li><a href="books.html">Books by Dr. Rajiv Ranjan</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="invention-disclosures.html">Invention disclosures</a></li>
+          <li><a href="work-with-us.html">Work with us</a></li>
+          <li><a href="ip-health-check.html">IP health check</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Follow us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/de-incubator-pte-ltd-singapore/" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@disruptiveincubation-as-a-4308" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.x.com/DeIncubator" rel="noopener">X (Twitter)</a></li>
+          <li><a href="https://www.facebook.com/de.incubator.98" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/deincubator/" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© <span id="year">2026</span> De Incubator Pte. Ltd. All rights reserved. Disruptive Incubation-as-a-Service (DIAAS). <a href="disclaimer.html">Disclaimer</a></p>
+  </div>
+<a class="wa" href="https://wa.me/919900430281" rel="noopener">WhatsApp us</a>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

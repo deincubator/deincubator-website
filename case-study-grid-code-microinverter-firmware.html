@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid-Code Firmware for Microinverters: Case Study | De Incubator</title>
+<meta name="description" content="How we designed and implemented advanced grid functions (Volt-VAr, Watt-PF, LVRT, HVRT, ROCOF, derating) for single- and three-phase grid-tied micro-inverters for EMEA markets.">
+<link rel="canonical" href="https://deincubator.com/case-study-grid-code-microinverter-firmware.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#070A12">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="De Incubator">
+<meta property="og:title" content="Grid-Code Firmware for Microinverters: Case Study | De Incubator">
+<meta property="og:description" content="How we designed and implemented advanced grid functions (Volt-VAr, Watt-PF, LVRT, HVRT, ROCOF, derating) for single- and three-phase grid-tied micro-inverters for EMEA markets.">
+<meta property="og:url" content="https://deincubator.com/case-study-grid-code-microinverter-firmware.html">
+<meta property="og:image" content="https://deincubator.com/images/og-image.png">
+<meta property="og:locale" content="en_SG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DeIncubator">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://deincubator.com/#org", "name": "De Incubator Pte. Ltd.", "alternateName": "De Incubator", "url": "https://deincubator.com/", "logo": "https://deincubator.com/images/logo.png", "image": "https://deincubator.com/images/og-image.png", "description": "Singapore-based engineering and IP incubator. Embedded firmware and hardware engineering from specification to product for battery energy storage (BESS), solar inverters, UPS, EV chargers, HVAC, industrial automation and medical devices, plus patents, IP incubation, technical due diligence and Disruptive Incubation-as-a-Service (DIAAS).", "email": "corporate@deincubator.com", "telephone": "+65-8225-3649", "address": {"@type": "PostalAddress", "streetAddress": "10 Anson Road, #10-11, International Plaza", "addressLocality": "Singapore", "postalCode": "079903", "addressCountry": "SG"}, "areaServed": ["Singapore", "India", "Malaysia", "Belgium", "Worldwide"], "knowsAbout": ["Battery energy storage systems (BESS)", "Embedded firmware", "Embedded hardware design", "Requirements engineering", "Power electronics firmware", "Solar inverters and microinverter grid codes", "Battery management systems", "EV chargers and battery swapping", "UPS firmware", "HVAC controls", "Building automation protocols (BACnet)", "Industrial protocols (HART, PROFINET, Modbus)", "Industrial IoT", "Embedded security", "Secure boot, MCUboot and TF-M", "Arm TrustZone", "Product cybersecurity (IEC 62443, EU Cyber Resilience Act)", "Functional safety up to SIL 4 (IEC 61508, ISO 26262, EN 50128)", "DO-178C and DO-254", "Server management security (DMTF SPDM, Redfish)", "Edge AI", "NAND flash and SSD firmware", "NVMe and PCIe", "UEFI firmware", "Information security management (ISO/IEC 27001 ISMS)", "Patents and IP strategy", "Startup incubation", "Satellite IoT"], "founder": {"@type": "Person", "name": "Dr. Rajiv Ranjan", "jobTitle": "CEO"}, "sameAs": ["https://www.linkedin.com/company/de-incubator-pte-ltd-singapore/", "https://www.facebook.com/de.incubator.98", "https://www.instagram.com/deincubator/", "https://www.x.com/DeIncubator", "https://www.youtube.com/channel/UCD_gukUSoH3kXiBCp1Pxvbw", "https://www.pinterest.com/DeIncubator", "https://www.youtube.com/@disruptiveincubation-as-a-4308"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Advanced grid functions for single- and three-phase micro-inverters in EMEA markets", "author": {"@id": "https://deincubator.com/#org"}, "publisher": {"@id": "https://deincubator.com/#org"}, "datePublished": "2026-12-08", "dateModified": "2026-12-08", "mainEntityOfPage": "https://deincubator.com/case-study-grid-code-microinverter-firmware.html", "image": "https://deincubator.com/images/og-image.png", "description": "How we designed and implemented advanced grid functions (Volt-VAr, Watt-PF, LVRT, HVRT, ROCOF, derating) for single- and three-phase grid-tied micro-inverters for EMEA markets."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deincubator.com/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://deincubator.com/case-studies.html"}, {"@type": "ListItem", "position": 3, "name": "Advanced grid functions for single- and three-phase micro-inverters in EMEA markets", "item": "https://deincubator.com/case-study-grid-code-microinverter-firmware.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="De Incubator home"><img src="images/brand/emblem.webp" alt="De Incubator logo" width="72" height="30"><span><b>De Incubator</b><small>Deep-tech incubator, Singapore</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul><li class="has-sub"><a href="incubation.html">Incubation</a><ul class="sub"><li><a href="engineering-incubation.html"><b>Engineering incubation</b><span>We build your technology</span></a></li><li><a href="ip-incubation.html"><b>IP incubation</b><span>We protect and monetise your invention</span></a></li></ul></li><li class="has-sub"><a href="engineering.html">Engineering</a><ul class="sub"><li><a href="engineering.html"><b>Engineering services</b><span>Embedded, firmware and hardware</span></a></li><li><a href="engineering.html#standards"><b>Standards and protocols</b><span>Safety, aerospace, medical, security, energy</span></a></li><li><a href="secure-commissioning.html"><b>Secure commissioning</b><span>Locked devices, verified installers, automatic warranty</span></a></li><li><a href="training.html"><b>Training</b><span>Secure firmware, TrustZone, MCU boot</span></a></li></ul></li><li><a href="quantum-technologies.html">Quantum</a></li><li><a href="academic-research-support.html">Research</a></li><li><a href="case-studies.html">Case studies</a></li><li><a href="books.html">Books</a></li><li><a href="insights.html">Insights</a></li><li><a href="clients-and-events.html">Clients</a></li><li><a href="about-us.html">About</a></li><li class="has-sub sub-right"><a href="work-with-us.html">Work with us</a><ul class="sub"><li><a href="work-with-us.html"><b>Engagement models</b><span>Projects, teams and incubation</span></a></li><li><a href="board-advisory.html"><b>Board &amp; executive advisory</b><span>Board seats, councils and fractional roles</span></a></li></ul></li><li><a class="btn" href="contact-us.html">Contact us</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="post">
+<header class="page-head"><div class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> / <a href="case-studies.html">Case studies</a></p>
+<p class="ins-topic"><a href="insights-power-electronics-energy.html">Power electronics &amp; energy</a> · Case study</p>
+<h1 class="post-title">Advanced grid functions for single- and three-phase micro-inverters in EMEA markets</h1>
+<p class="post-meta">By <strong>De Incubator engineering team</strong> · <time datetime="2026-12-08">8 December 2026</time> · 3 min read</p>
+</div></header>
+<div class="wrap post-wrap"><div class="prose">
+<p>Grid operators expect distributed solar inverters to support the grid, not only feed it. This case study summarises firmware our engineering team designed and implemented for single-phase and three-phase grid-tied micro-inverters sold in EMEA markets, for solar inverter products.</p>
+<h2>1. Challenge</h2>
+<p>Each market’s grid code sets its own limits for voltage and frequency response, ride-through, power ramps and derating. The firmware had to implement the full set of functions on a power-electronics controller, for both single-phase and three-phase products, and stay certifiable across several regions.</p>
+<h2>2. Scope: the grid functions</h2>
+<div class="tbl"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Watt-PF</td><td>Sets the power factor as a function of active power</td></tr>
+<tr><td>Volt-VAr</td><td>Sets reactive power as a function of grid voltage</td></tr>
+<tr><td>Watt-VAr</td><td>Sets reactive power as a function of active power</td></tr>
+<tr><td>Constant PF</td><td>Holds a fixed power factor</td></tr>
+<tr><td>LVRT and HVRT</td><td>Stays connected through low-voltage and high-voltage events</td></tr>
+<tr><td>Power ramp</td><td>Limits the rate of change of output power</td></tr>
+<tr><td>ROCOF</td><td>Handles rate-of-change-of-frequency events</td></tr>
+<tr><td>Power derating</td><td>Reduces output power when grid or device conditions require it</td></tr>
+</tbody></table></div>
+<h2>3. What we did</h2>
+<ul>
+<li>Acted as technical architect and led the firmware team on the control and communication architecture and design.</li>
+<li>Designed and implemented the grid functions above on TI Piccolo and Delfino controllers and on STM32 controllers.</li>
+<li>Implemented SunSpec-based communication for configuration and monitoring.</li>
+<li>Managed the project, including planning, estimation and releases.</li>
+</ul>
+<h2>4. Certification experience</h2>
+<p>Our engineers have worked with grid-code and safety standards including EN 50549-1, VDE-AR-N 4105, DEWA, AS/NZS 4777, IEC 62109 and NRS 097, so certification evidence builds up as the product does.</p>
+<h2>5. Result</h2>
+<p>A complete implementation of the advanced grid-function set for both single-phase and three-phase micro-inverters, built on the control and communication architecture our team designed. Detailed test evidence is available on request.</p>
+<h2>Tools and platforms</h2>
+<p>C, TI Piccolo and Delfino controllers, STM32 controllers, Eclipse IDE, Python, SunSpec, JIRA, Confluence, Bitbucket and GitHub.</p>
+<p class="post-cta">Need grid-code firmware or certification support for solar, hybrid or storage products? <a href="contact-us.html#engineering-incubation">Send us your problem</a> or see our <a href="power-electronics-firmware.html">power electronics and energy services</a>.</p>
+</div></div>
+</article>
+<section class="section alt"><div class="wrap split"><header><h2>More case studies</h2></header><div><ul class="ins-list"><li><span class="ins-topic">Case study</span><h3><a href="case-study-smart-meter-firmware-platform.html">SmartGrid-X: an advanced smart-meter firmware platform for smart grids</a></h3></li><li><span class="ins-topic">Case study</span><h3><a href="case-study-battery-swapping-station-network.html">D-SAFE NET: a deterministic, secure, autonomous and fail-safe network for EV battery-swapping stations</a></h3></li><li><span class="ins-topic">Case study</span><h3><a href="case-study-sil4-railway-interlocking.html">Design and development of a SIL 4 fail-safe interlocking system for railway signalling</a></h3></li></ul><p><a href="case-studies.html">All case studies</a></p></div></div></section>
+<section class="callout"><div class="wrap">
+<div><h2>Tell us what you’re working on</h2><p>Share your idea, research problem or product brief. We’ll reply with how we can help and what it would take.</p></div>
+<div class="actions" style="margin-top:0"><a class="btn book-call" href="contact-us.html">Book a 30-minute call</a><a class="btn btn-line" href="work-with-us.html">See how we engage</a><a class="btn btn-line" href="https://wa.me/919900430281" rel="noopener">WhatsApp us</a></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>De Incubator Pte. Ltd.</h2>
+        <address>10 Anson Road, #10-11, International Plaza<br>Singapore 079903</address>
+        <p style="margin-top:.75rem"><a href="mailto:corporate@deincubator.com">corporate@deincubator.com</a><br><a href="tel:+6582253649">+65 8225 3649</a></p>
+        <p class="muted">Offices in Singapore, Brussels, Bengaluru, Delhi and Kuala Lumpur.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="why-de-incubator.html">Why De Incubator</a></li>
+          <li><a href="engineering-incubation.html">Engineering incubation</a></li>
+          <li><a href="ip-incubation.html">IP incubation</a></li>
+          <li><a href="board-advisory.html">Board &amp; executive advisory</a></li>
+          <li><a href="academic-research-support.html">Research support</a></li>
+          <li><a href="engineering.html">Engineering services</a></li>
+          <li><a href="engineering.html#standards">Standards and protocols</a></li>
+          <li><a href="secure-commissioning.html">Secure commissioning</a></li>
+          <li><a href="training.html">Embedded security training</a></li>
+          <li><a href="embedded-iot-engineering.html">Embedded &amp; IoT</a></li>
+          <li><a href="embedded-security-edge-ai.html">Embedded security &amp; Edge AI</a></li>
+          <li><a href="power-electronics-firmware.html">Power electronics &amp; energy</a></li>
+          <li><a href="industrial-automation-hvac.html">Industrial automation &amp; HVAC</a></li>
+          <li><a href="storage-uefi-firmware.html">SSD, NVMe &amp; UEFI firmware</a></li>
+          <li><a href="satellite-iot.html">Satellite IoT &amp; CubeSats</a></li>
+          <li><a href="quantum-technologies.html">Quantum technologies</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
+          <li><a href="books.html">Books by Dr. Rajiv Ranjan</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="invention-disclosures.html">Invention disclosures</a></li>
+          <li><a href="work-with-us.html">Work with us</a></li>
+          <li><a href="ip-health-check.html">IP health check</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Follow us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/de-incubator-pte-ltd-singapore/" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@disruptiveincubation-as-a-4308" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.x.com/DeIncubator" rel="noopener">X (Twitter)</a></li>
+          <li><a href="https://www.facebook.com/de.incubator.98" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/deincubator/" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© <span id="year">2026</span> De Incubator Pte. Ltd. All rights reserved. Disruptive Incubation-as-a-Service (DIAAS). <a href="disclaimer.html">Disclaimer</a></p>
+  </div>
+<a class="wa" href="https://wa.me/919900430281" rel="noopener">WhatsApp us</a>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
