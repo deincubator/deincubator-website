@@ -1,3 +1,27 @@
+DE INCUBATOR WEBSITE UPDATE (version 3), 9 December 2026
+Copy every file in this package into the ROOT of the deincubator-website repository (overwrite when asked), then commit and push.
+
+MENU (all pages)
+  Quantum, Research and Books are now one "Research & ventures" dropdown (Invention pipeline, Quantum technologies,
+  Academic research support, Books), placed after Clients. Top-level menu goes from 11 to 9 items, and investors get
+  a menu route to the invention pipeline for the first time.
+
+UPDATED PAGES
+  index.html                    investor block focuses on the venture open for investment; AI data quality, quantum sensing
+                                and Virtual Varsity bullets removed (still on invention-disclosures.html); International
+                                Consortium for Quantum Computing section removed (still on quantum-technologies.html);
+                                Academic research support removed from "Also available" (still in menu and footer)
+  contact-us.html               confidentiality note now links to the online NDA (nda.html)
+  ip-health-check.html          same NDA link beside the form
+  work-with-us.html             "Six ways to engage" corrected to "Seven" (seven models are listed)
+  clients-and-events.html       two outbound links switched to https
+  case-study-*.html (12)        "At a glance" box above section 1 (sector, platform, standards, role, result), using only
+                                facts already stated in each case study
+  assets/css/style.css          .cs-glance styles (desktop, mobile and print)
+
+NOT YET DONE
+  PDFs in pdf/ do not include the new "At a glance" boxes. Re-save the 12 case-study PDFs from Chrome (Ctrl+P) if wanted.
+
 DE INCUBATOR WEBSITE UPDATE (version 2), 9 December 2026
 This package replaces the earlier one. Copy every file in this folder into the ROOT of the deincubator-website repository (overwrite when asked), then commit and push.
 
