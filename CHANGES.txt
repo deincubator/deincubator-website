@@ -145,3 +145,6 @@ Version 10 (10 Dec 2026)
 - New insight: AI-Guided Kernel Optimization Engine (AKOE) requirements and system design, with PDF (pdf/insight-ai-guided-kernel-optimization-engine.pdf), redrawn deployment diagram and social image. Listed on Insights, the embedded hub, sitemap and llms.txt.
 - Engineering page: new section "Why our kernel and silicon work isn't public" with FAQ structured data.
 - Fixed stray "None" text after the topic label on 47 insight pages.
+
+Version 11 (10 Dec 2026)
+- New service page: energy-management-system.html (EMS benchmark: domain list and 6 sample requirements public; full 155-point benchmark sold as paid packages). Added to Engineering menu, footer, contact-form topic (#ems), WhatsApp topic, cross-links, sitemap and llms.txt.
