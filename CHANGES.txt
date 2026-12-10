@@ -1,3 +1,18 @@
+DE INCUBATOR WEBSITE UPDATE (version 6), 10 December 2026
+Copy these files into the ROOT of the repository (overwrite when asked), then commit. Only 9 files: one upload.
+
+SEARCH TUNING (based on Google Search Console data, 29 Nov - 7 Dec 2026)
+  engineering.html     title, description, H1 and intro now target "firmware engineering services" and
+                       "firmware development services" (was position 36-86)
+  index.html           title and description now lead with the brand, so the homepage no longer competes
+                       with engineering.html for the same searches
+  insight-secure-embedded-linux-yocto.html      title/description: secure boot, hardening, OTA (busiest page, 282 impressions)
+  case-study-secure-firmware-architecture.html  title/description: "secure firmware design", STM32 TrustZone
+  case-study-sil4-railway-interlocking.html     title/description: "SIL 4 railway signalling" (already position 8.6)
+  case-studies.html    title/description: "firmware development case studies"
+  incubation.html      title, description and intro: "deep-tech incubator in Singapore and India"
+  sitemap.xml          dates regenerated from GitHub history (replaces the hand-edited dates)
+
 DE INCUBATOR WEBSITE UPDATE (version 5), 10 December 2026
 IMPORTANT: version 4 was only partly uploaded (23 of about 140 files reached GitHub). This package contains EVERY file that
 differs from GitHub, so it completes version 4 and adds version 5. GitHub's web upload accepts at most 100 files at a time:
