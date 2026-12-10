@@ -140,3 +140,8 @@ Version 9 (10 Dec 2026) - claims audit
 - EN 50716 named as successor to EN 50128 (withdrawn 30 Oct 2026), site-wide incl. structured data and llms.txt.
 - Corrections: EN 50271 (gas detection) replaced by IEC 63027 (PV DC arc detection); "UL / IEC 61683" -> IEC 61683; DO-178B shown with DO-178C; Mbed marked legacy (Arm end of life July 2026); SIL spacing; AEC-Q100 spelling.
 - Decisions: TÜV SIL 2 / SIL 3 and Qi kept (evidence held); ISO/IEC 27001 reworded as ISMS implementation for clients.
+
+Version 10 (10 Dec 2026)
+- New insight: AI-Guided Kernel Optimization Engine (AKOE) requirements and system design, with PDF (pdf/insight-ai-guided-kernel-optimization-engine.pdf), redrawn deployment diagram and social image. Listed on Insights, the embedded hub, sitemap and llms.txt.
+- Engineering page: new section "Why our kernel and silicon work isn't public" with FAQ structured data.
+- Fixed stray "None" text after the topic label on 47 insight pages.

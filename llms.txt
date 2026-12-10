@@ -42,6 +42,7 @@ Key facts:
 - [All insights](https://deincubator.com/insights.html)
 - [Power electronics and energy](https://deincubator.com/insights-power-electronics-energy.html): GaN and SiC conversion, battery interfaces, grid-forming control
 - [Embedded systems security](https://deincubator.com/insights-embedded-systems-security.html)
+- [AI-Guided Kernel Optimization Engine (AKOE)](https://deincubator.com/insight-ai-guided-kernel-optimization-engine.html): requirements and system design for closed-loop tuning of Linux DMA, interrupt and memory paths on custom silicon
 - [Patents and IP strategy](https://deincubator.com/insights-patents-ip-strategy.html)
 - [Quantum technologies](https://deincubator.com/insights-quantum-technologies.html)
 

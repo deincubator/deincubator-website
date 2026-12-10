@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="AKOE deployment topology">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0F1E36"/></marker>
+<style>.band{fill:#F3F5F9;stroke:#C9D0DC}.box{fill:#fff;stroke:#0F1E36;stroke-width:1.3}.hw{fill:#0F1E36}.t{font-size:15px;fill:#0F1E36;text-anchor:middle}.tw{font-size:15px;fill:#fff;text-anchor:middle}.h{font-size:13px;font-weight:700;letter-spacing:.06em;fill:#D10A4A}.lab{font-size:12.5px;fill:#4A5568}.ln{stroke:#0F1E36;stroke-width:1.4;fill:none}</style>
+</defs>
+<rect width="900" height="640" fill="#fff"/>
+<!-- cloud -->
+<rect class="band" x="20" y="16" width="640" height="116" rx="10"/>
+<text class="h" x="36" y="40">CLOUD INTELLIGENCE PLANE (KUBERNETES CLUSTER)</text>
+<g><rect class="box" x="36" y="56" width="140" height="56" rx="6"/><text class="t" x="106" y="89">Model training</text>
+<rect class="box" x="192" y="56" width="140" height="56" rx="6"/><text class="t" x="262" y="89">Model registry</text>
+<rect class="box" x="348" y="56" width="140" height="56" rx="6"/><text class="t" x="418" y="89">Fleet manager</text>
+<rect class="box" x="504" y="56" width="140" height="56" rx="6"/><text class="t" x="574" y="80">Telemetry store</text><text class="lab" x="574" y="99" text-anchor="middle">(time-series DB)</text></g>
+<!-- operator -->
+<rect class="band" x="690" y="16" width="190" height="116" rx="10"/>
+<text class="h" x="706" y="40">OPERATOR</text>
+<rect class="box" x="706" y="56" width="158" height="56" rx="6"/><text class="t" x="785" y="80">Control plane</text><text class="lab" x="785" y="99" text-anchor="middle">web UI · CLI · RBAC</text>
+<line class="ln" x1="690" y1="84" x2="664" y2="84" marker-end="url(#a)" marker-start="url(#a)"/>
+<!-- secure channel -->
+<line class="ln" x1="340" y1="134" x2="340" y2="186" marker-end="url(#a)" marker-start="url(#a)"/>
+<text class="lab" x="352" y="158">gRPC / HTTPS, mutual TLS</text>
+<text class="lab" x="352" y="174">signed models down · encrypted telemetry up</text>
+<!-- node -->
+<rect class="band" x="20" y="190" width="640" height="430" rx="10"/>
+<text class="h" x="36" y="214">TARGET HOST (LINUX NODE)</text>
+<text class="lab" x="36" y="240">Userspace (systemd services)</text>
+<rect class="box" x="36" y="250" width="190" height="56" rx="6"/><text class="t" x="131" y="275">Optimization</text><text class="t" x="131" y="294">daemon</text>
+<rect class="box" x="242" y="250" width="190" height="56" rx="6"/><text class="t" x="337" y="283">ML inference runtime</text>
+<rect class="box" x="448" y="250" width="196" height="56" rx="6"/><text class="t" x="546" y="283">Metrics collector</text>
+<line x1="36" y1="342" x2="644" y2="342" stroke="#D10A4A" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text class="lab" x="36" y="334" fill="#D10A4A">user / kernel boundary</text>
+<line class="ln" x1="340" y1="308" x2="340" y2="376" marker-end="url(#a)" marker-start="url(#a)"/>
+<text class="lab" x="352" y="364">netlink · sysfs · BPF maps</text>
+<text class="lab" x="36" y="398">Kernel</text>
+<rect class="box" x="36" y="408" width="190" height="56" rx="6"/><text class="t" x="131" y="441">eBPF programs</text>
+<rect class="box" x="242" y="408" width="190" height="56" rx="6"/><text class="t" x="337" y="433">Optional</text><text class="t" x="337" y="452">kernel module</text>
+<rect class="box" x="448" y="408" width="196" height="56" rx="6"/><text class="t" x="546" y="441">sysfs / debugfs</text>
+<line class="ln" x1="340" y1="466" x2="340" y2="530" marker-end="url(#a)" marker-start="url(#a)"/>
+<text class="lab" x="352" y="502">DMA · MSI / MSI-X · MMIO</text>
+<rect class="hw" x="36" y="534" width="608" height="64" rx="6"/>
+<text class="tw" x="340" y="562">Custom hardware</text>
+<text x="340" y="584" text-anchor="middle" font-size="13" fill="#C9D0DC">PCIe endpoint · SoC · AI accelerator · storage controller</text>
+<!-- legend right -->
+<text class="h" x="690" y="214">FEEDBACK LOOP</text>
+<g font-size="14" fill="#0F1E36"><text x="690" y="244">1  Observe</text><text x="690" y="270">2  Analyze</text><text x="690" y="296">3  Decide</text><text x="690" y="322">4  Actuate</text><text x="690" y="348">5  Validate</text></g>
+<text class="lab" x="690" y="378">Failed validation rolls</text><text class="lab" x="690" y="395">back to the last good</text><text class="lab" x="690" y="412">baseline.</text>
+</svg>
