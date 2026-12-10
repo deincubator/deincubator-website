@@ -14,6 +14,7 @@ Key facts:
 - [Embedded product development](https://deincubator.com/engineering.html): end-to-end product development for BESS, EV chargers, solar inverters, UPS and HVAC
 - [Power electronics firmware](https://deincubator.com/power-electronics-firmware.html): control firmware for inverters, converters, chargers and BMS
 - [Grid-code and grid-forming firmware](https://deincubator.com/grid-code-grid-forming-firmware.html): advanced grid functions, certification support and gap analysis
+- [Functional safety consulting](https://deincubator.com/functional-safety.html): ISO 26262, IEC 61508, EN 50128/50129 up to SIL 4, IEC 60730, MIL-STD-882E; safety concept, firmware and assessor-ready evidence
 - [EU Cyber Resilience Act firmware readiness](https://deincubator.com/cyber-resilience-act-firmware.html): secure boot, signed updates, device identity and vulnerability handling
 - [Embedded security and edge AI](https://deincubator.com/embedded-security-edge-ai.html)
 - [Embedded and IoT engineering](https://deincubator.com/embedded-iot-engineering.html)

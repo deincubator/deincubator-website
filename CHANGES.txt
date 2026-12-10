@@ -1,3 +1,16 @@
+DE INCUBATOR WEBSITE UPDATE (version 7), 10 December 2026
+Copy these files into the ROOT of the repository (overwrite when asked), then commit. Includes version 6 if not yet uploaded.
+
+NEW PAGE (for review before publishing)
+  functional-safety.html   Functional safety consulting: ISO 26262, IEC 61508, EN 50128/50129 up to SIL 4, IEC 61511,
+                           IEC 60730, IEC 60079-11, MIL-STD-882E, MISRA C. What we do, case studies, how we start,
+                           FAQ (incl. "ISO 26262 vs Automotive SPICE"). Targets "ISO 26262 consultant" searches.
+                           Uses only claims already made elsewhere on the site.
+  engineering.html         Functional safety block links to the new page
+  sitemap.xml              new page added (136 pages)
+  llms.txt                 new page added
+  Not yet in the top menu: add under Engineering once the page is approved.
+
 DE INCUBATOR WEBSITE UPDATE (version 6), 10 December 2026
 Copy these files into the ROOT of the repository (overwrite when asked), then commit. Only 9 files: one upload.
 
