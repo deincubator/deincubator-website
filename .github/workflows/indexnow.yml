@@ -1,0 +1,40 @@
+# Tells Bing (and other IndexNow search engines) about every page in sitemap.xml
+# each time the site is pushed. Bing's index also feeds ChatGPT search, Copilot,
+# DuckDuckGo and Yahoo. Free; no account or secret needed.
+name: Notify search engines (IndexNow)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for GitHub Pages to publish
+        run: sleep 120
+      - name: Submit sitemap URLs to IndexNow
+        run: |
+          KEY=8d7077e2ff1eabea1cb82cc37b3a82fe
+          python3 - "$KEY" <<'EOF'
+          import json, re, sys, urllib.request
+          key = sys.argv[1]
+          urls = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml", encoding="utf-8").read())
+          body = json.dumps({
+              "host": "deincubator.com",
+              "key": key,
+              "keyLocation": f"https://deincubator.com/{key}.txt",
+              "urlList": urls,
+          }).encode()
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow", data=body,
+              headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  print("IndexNow response:", r.status, "for", len(urls), "URLs")
+          except urllib.error.HTTPError as e:
+              print("IndexNow response:", e.code, e.read()[:300])
+              sys.exit(0 if e.code in (200, 202) else 1)
+          EOF
