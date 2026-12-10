@@ -1,3 +1,19 @@
+DE INCUBATOR WEBSITE UPDATE (version 5), 10 December 2026
+IMPORTANT: version 4 was only partly uploaded (23 of about 140 files reached GitHub). This package contains EVERY file that
+differs from GitHub, so it completes version 4 and adds version 5. GitHub's web upload accepts at most 100 files at a time:
+upload in two batches, or use GitHub Desktop (free) to copy the whole folder in one commit.
+
+SEARCH VISIBILITY
+  llms.txt                          new: plain-language company summary and key page links for AI search tools
+                                    (ChatGPT, Perplexity, Claude, Gemini)
+  8d7077e2ff1eabea1cb82cc37b3a82fe.txt   new: IndexNow key file (must stay in the site root)
+  .github/workflows/indexnow.yml    new: after each push, tells Bing and other IndexNow engines about every page
+                                    in sitemap.xml (Bing also feeds ChatGPT search, Copilot, DuckDuckGo, Yahoo)
+  all pages                         structured data now lists name variants: De Incubator, DeIncubator, DE Incubator,
+                                    De-Incubator, Disruptive Incubation-As-A-Service
+
+PLUS everything in version 4 below (Build-with-training, MIL-STD claims, menu, training page).
+
 DE INCUBATOR WEBSITE UPDATE (version 4), 9 December 2026
 Copy every file in this package into the ROOT of the deincubator-website repository (overwrite when asked), then commit and push.
 

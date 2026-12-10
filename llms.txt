@@ -1,0 +1,48 @@
+# De Incubator
+
+> De Incubator Pte. Ltd. (also written DeIncubator) is a Singapore-headquartered embedded product development and intellectual-property firm, founded in 2018 by Dr. Rajiv Ranjan (Rajiv Ranjan Singh Sengar). It designs, builds, validates and certifies complete embedded products (firmware, hardware, mechanical, software, compliance and production readiness) for energy, EV, HVAC and industrial OEMs, and protects and commercialises the inventions created along the way. Offices: Singapore, Bengaluru, Delhi, Brussels and Kuala Lumpur.
+
+What makes it different: engineering and IP under one roof. Requirements are written with the rigour of a patent specification, products are designed for certification from day one, and new inventions are protected as the product takes shape.
+
+Key facts:
+- Domains: solar and hybrid inverters (including GaN and SiC power conversion), battery energy storage and BMS, EV chargers, UPS, HVAC and building automation, industrial automation, storage firmware, embedded security, edge AI, satellite IoT.
+- Standards: functional safety up to SIL 4 (IEC 61508, ISO 26262, EN 50128/50129, MIL-STD-882E); grid codes (IEEE 1547, UL 1741, EN 50549, VDE-AR-N 4105); cybersecurity (IEC 62443, EU Cyber Resilience Act, ETSI EN 303 645); defence qualification (MIL-STD-810H, MIL-STD-461H).
+- Engagement models: 2-3 week Requirements and Feasibility Sprint, fixed-scope projects, dedicated teams, Build-with-training programmes, senior expert engagements, patent and IP services, engineering and IP incubation (Disruptive Incubation-As-A-Service, DIAAS), technical due diligence and board advisory.
+- Contact: corporate@deincubator.com, +65 8225 3649.
+
+## Engineering services
+- [Embedded product development](https://deincubator.com/engineering.html): end-to-end product development for BESS, EV chargers, solar inverters, UPS and HVAC
+- [Power electronics firmware](https://deincubator.com/power-electronics-firmware.html): control firmware for inverters, converters, chargers and BMS
+- [Grid-code and grid-forming firmware](https://deincubator.com/grid-code-grid-forming-firmware.html): advanced grid functions, certification support and gap analysis
+- [EU Cyber Resilience Act firmware readiness](https://deincubator.com/cyber-resilience-act-firmware.html): secure boot, signed updates, device identity and vulnerability handling
+- [Embedded security and edge AI](https://deincubator.com/embedded-security-edge-ai.html)
+- [Embedded and IoT engineering](https://deincubator.com/embedded-iot-engineering.html)
+- [Industrial automation and HVAC](https://deincubator.com/industrial-automation-hvac.html)
+- [Matter protocol engineering](https://deincubator.com/matter-protocol-engineering.html)
+- [Storage and UEFI firmware](https://deincubator.com/storage-uefi-firmware.html)
+- [Satellite IoT](https://deincubator.com/satellite-iot.html)
+- [Build-with-training programmes](https://deincubator.com/training.html): courses on functional safety, EU CRA, EMC for power electronics, battery state estimation, edge AI for defence and MIL-STD qualification, followed by co-development on the client's product
+
+## Incubation and IP
+- [Incubation overview](https://deincubator.com/incubation.html): engineering incubation and IP incubation compared
+- [Engineering incubation](https://deincubator.com/engineering-incubation.html): from idea to working prototype and certifiable product
+- [IP incubation](https://deincubator.com/ip-incubation.html): patentability, drafting, filing, portfolio strategy, licensing and technology transfer
+- [IP health check](https://deincubator.com/ip-health-check.html)
+- [Invention pipeline](https://deincubator.com/invention-disclosures.html): ventures and research directions open to investors and partners
+
+## Proof and people
+- [Case studies](https://deincubator.com/case-studies.html): redacted engineering case studies (grid-code micro-inverter firmware, SIL 4 railway interlocking, NAND flash optimisation, secure TrustZone firmware and more)
+- [About and leadership](https://deincubator.com/about-us.html)
+- [Why De Incubator](https://deincubator.com/why-de-incubator.html)
+- [How to engage](https://deincubator.com/work-with-us.html)
+- [Contact](https://deincubator.com/contact-us.html)
+
+## Insights
+- [All insights](https://deincubator.com/insights.html)
+- [Power electronics and energy](https://deincubator.com/insights-power-electronics-energy.html): GaN and SiC conversion, battery interfaces, grid-forming control
+- [Embedded systems security](https://deincubator.com/insights-embedded-systems-security.html)
+- [Patents and IP strategy](https://deincubator.com/insights-patents-ip-strategy.html)
+- [Quantum technologies](https://deincubator.com/insights-quantum-technologies.html)
+
+## Optional
+- [Full sitemap](https://deincubator.com/sitemap.xml)
