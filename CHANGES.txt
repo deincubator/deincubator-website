@@ -1,3 +1,14 @@
+DE INCUBATOR WEBSITE UPDATE (version 8), 10 December 2026
+140 files: upload PART 1 and PART 2 separately (GitHub web upload takes at most 100 files at a time).
+
+  All pages        Engineering menu and footer: new "Functional safety" item linking to functional-safety.html
+  functional-safety.html   removed IEC 61511, IEC 60079-11 and the hazard-analysis service (also from the FAQ)
+  engineering.html         standards table: removed IEC 61511 and IEC 60079-11;
+                           protocols table: removed FlashScan (written "FlashCan"), NOTIFIER/Honeywell's proprietary,
+                           patented fire-panel protocol. Now reads "CLIP fire-panel protocol".
+  embedded-iot-engineering.html   removed "IEC 60079-11 intrinsic safety" tag
+  sitemap.xml      regenerated
+
 DE INCUBATOR WEBSITE UPDATE (version 7), 10 December 2026
 Copy these files into the ROOT of the repository (overwrite when asked), then commit. Includes version 6 if not yet uploaded.
 
@@ -122,3 +133,10 @@ UPDATED PAGES
   about-us.html                 wording only; no individual added
   insights.html, insights-embedded-systems-security.html, insights-power-electronics-energy.html   new case studies listed
   sitemap.xml                   new URLs; dates refreshed
+
+Version 9 (10 Dec 2026) - claims audit
+- CLIP fire-panel protocol replaced with generic "addressable fire-panel loop protocols".
+- Standards brought to current editions: VDE-AR-N 4105:2026-03, EN 50549-1:2019+A1:2023, UL 1741 SB, IEEE 1547-2018, AS/NZS 4777.2:2020 Amd 2:2024, NRS 097-2-1:2024, OCPP 2.1, ISO 15118-2/-20, MISRA C:2025, Automotive SPICE 4.0, ISO 14001:2026, ISO 9001 2026 edition, ISO/IEC 27001:2022.
+- EN 50716 named as successor to EN 50128 (withdrawn 30 Oct 2026), site-wide incl. structured data and llms.txt.
+- Corrections: EN 50271 (gas detection) replaced by IEC 63027 (PV DC arc detection); "UL / IEC 61683" -> IEC 61683; DO-178B shown with DO-178C; Mbed marked legacy (Arm end of life July 2026); SIL spacing; AEC-Q100 spelling.
+- Decisions: TÜV SIL 2 / SIL 3 and Qi kept (evidence held); ISO/IEC 27001 reworded as ISMS implementation for clients.
