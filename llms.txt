@@ -14,6 +14,7 @@ Key facts:
 - [Embedded product development](https://deincubator.com/engineering.html): end-to-end product development for BESS, EV chargers, solar inverters, UPS and HVAC
 - [Power electronics firmware](https://deincubator.com/power-electronics-firmware.html): control firmware for inverters, converters, chargers and BMS
 - [Grid-code and grid-forming firmware](https://deincubator.com/grid-code-grid-forming-firmware.html): advanced grid functions, certification support and gap analysis
+- [Industries](https://deincubator.com/industries.html): railway, automotive, energy, medical, aerospace, space, telecoms, industrial automation and defence, with the standards for each
 - [Functional safety consulting](https://deincubator.com/functional-safety.html): ISO 26262, IEC 61508, EN 50716 / EN 50128 and EN 50129 up to SIL 4, IEC 60730, MIL-STD-882E; safety concept, firmware and assessor-ready evidence
 - [Energy management system (EMS) benchmark](https://deincubator.com/energy-management-system.html): vendor-neutral 155-requirement benchmark against tier-1 enterprise EMS platforms, gap report, and paid build and support packages
 - [EU Cyber Resilience Act firmware readiness](https://deincubator.com/cyber-resilience-act-firmware.html): secure boot, signed updates, device identity and vulnerability handling
@@ -44,6 +45,9 @@ Key facts:
 - [Power electronics and energy](https://deincubator.com/insights-power-electronics-energy.html): GaN and SiC conversion, battery interfaces, grid-forming control
 - [Embedded systems security](https://deincubator.com/insights-embedded-systems-security.html)
 - [AI-Guided Kernel Optimization Engine (AKOE)](https://deincubator.com/insight-ai-guided-kernel-optimization-engine.html): requirements and system design for closed-loop tuning of Linux DMA, interrupt and memory paths on custom silicon
+- [Engineering carrier-grade NAT on vector packet processing (VPP): a scalable data path for broadband networks](https://deincubator.com/insight-vpp-cgnat-data-path.html)
+- [Edge AI and robotics in industrial automation: a phased path from pilot to factory](https://deincubator.com/insight-edge-ai-robotics-industrial-automation.html)
+- [From requirements to production in 32 weeks: an embedded Linux product roadmap with Yocto](https://deincubator.com/insight-yocto-embedded-linux-product-roadmap.html)
 - [Patents and IP strategy](https://deincubator.com/insights-patents-ip-strategy.html)
 - [Quantum technologies](https://deincubator.com/insights-quantum-technologies.html)
 
