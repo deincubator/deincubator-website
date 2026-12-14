@@ -158,3 +158,6 @@ Version 13 (14 Dec 2026)
 
 Version 14 (14 Dec 2026)
 - About page: corrected Prof. T. Viswanathan spelling and role (former Director, CSIR INSDOC; IISc professor; author of Telecommunication Switching Systems and Networks).
+
+Version 51 (14 Dec 2026)
+- Removed Brussels and Kuala Lumpur offices from footer, FAQs and structured data (offices now Singapore, Bengaluru and Delhi).
