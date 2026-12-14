@@ -182,3 +182,7 @@ Version 55 (15 Dec 2026)
 - Lab photos added (images/lab): photo strip under "What we have delivered" on the homepage; bench photo on R&D lab setup (also its social-share image); inverter prototypes on Power electronics; control board on Engineering services.
 - R&D lab setup: added "Thermal and EMI" and "Reliability and environmental testing" lab types.
 - Mobile header: menu button no longer runs off small screens.
+
+Version 56 (15 Dec 2026)
+- About us: new "Working with research laboratories" section with three photos from the October 2026 working session at IISc, Bengaluru.
+- Research support: IISc converter bench photo.
