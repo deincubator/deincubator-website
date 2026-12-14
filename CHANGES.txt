@@ -164,3 +164,7 @@ Version 51 (14 Dec 2026)
 
 Version 52 (14 Dec 2026)
 - New service page lab-setup.html (R&D and test lab setup) and anonymised case study case-study-power-electronics-rnd-lab.html. Added to Engineering menu, case studies, Industries (Energy), Engineering and Power electronics pages, contact topic (#lab), WhatsApp topic, sitemap and llms.txt.
+
+Version 53 (14 Dec 2026)
+- Removed India Accelerator everywhere (client logo and image, About us, Why De Incubator, Board advisory).
+- Added BOM analysis and optimisation: Engineering services (Lifecycle and compliance), Engineering incubation (deliverable and FAQ with JSON-LD), Industries (Industrial automation).
