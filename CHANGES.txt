@@ -155,3 +155,6 @@ Version 12 (14 Dec 2026)
 Version 13 (14 Dec 2026)
 - Three new insights: VPP and carrier-grade NAT; edge AI and robotics in industrial automation; Yocto embedded Linux product roadmap (with PDFs and social images), linked from Insights, the embedded hub and the Industries page.
 - Removed unsourced percentage claims from three insights (semiconductor program management, automotive compute, secure boot) and regenerated their PDFs.
+
+Version 14 (14 Dec 2026)
+- About page: corrected Prof. T. Viswanathan spelling and role (former Director, CSIR INSDOC; IISc professor; author of Telecommunication Switching Systems and Networks).
