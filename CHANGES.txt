@@ -168,3 +168,12 @@ Version 52 (14 Dec 2026)
 Version 53 (14 Dec 2026)
 - Removed India Accelerator everywhere (client logo and image, About us, Why De Incubator, Board advisory).
 - Added BOM analysis and optimisation: Engineering services (Lifecycle and compliance), Engineering incubation (deliverable and FAQ with JSON-LD), Industries (Industrial automation).
+
+Version 54 (15 Dec 2026)
+- Fixed remaining Brussels and Kuala Lumpur mentions (homepage stat now 3 offices, homepage and contact descriptions, contact page, Work with us, llms.txt).
+- Header tagline changed to "Product engineering and IP, Singapore" on all pages.
+- New privacy notice (privacy.html) with DPO Dr. Rajiv Ranjan; privacy line under contact and IP health check forms; Privacy notice and Cookie settings links in every footer; consent banner links to the notice and can be reopened.
+- UEN 201927027H in every footer and in Organisation structured data.
+- Mobile: smaller hero text so buttons show on the first screen; WhatsApp button hidden while the cookie banner is open.
+- Contact topics grouped (Engineering first, then Incubation, IP and advisory).
+- Accessibility: Industries and one insight heading order, NDA text box keyboard-reachable, descriptive incubation links, logo link name, larger footer tap targets.

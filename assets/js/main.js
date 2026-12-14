@@ -115,16 +115,23 @@ document.documentElement.classList.add('js');
     window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments);};
     gtag('js',new Date()); gtag('config',GA4_ID,{anonymize_ip:true});
   }
+  function showConsent(){
+    if(document.querySelector('.consent')) return;
+    var bar=document.createElement('div'); bar.className='consent'; bar.setAttribute('role','dialog'); bar.setAttribute('aria-label','Cookie consent');
+    bar.innerHTML='<p>We use analytics cookies to understand which pages help visitors. No advertising cookies. <a href="privacy.html">Privacy notice</a></p><div><button type="button" class="btn" data-c="yes">Accept</button><button type="button" class="btn btn-line" data-c="no">Decline</button></div>';
+    document.body.appendChild(bar); document.body.classList.add('consent-open');
+    bar.addEventListener('click',function(e){var v=e.target.getAttribute('data-c'); if(!v) return; var was=null; try{was=localStorage.getItem('di-consent');localStorage.setItem('di-consent',v);}catch(x){} bar.remove(); document.body.classList.remove('consent-open'); if(v==='yes') loadGA(); else if(was==='yes') location.reload();});
+  }
   if(GA4_ID){
     var c=null; try{c=localStorage.getItem('di-consent');}catch(e){}
     if(c==='yes') loadGA();
-    else if(c!=='no'){
-      var bar=document.createElement('div'); bar.className='consent'; bar.setAttribute('role','dialog'); bar.setAttribute('aria-label','Cookie consent');
-      bar.innerHTML='<p>We use analytics cookies to understand which pages help visitors. No advertising cookies.</p><div><button type="button" class="btn" data-c="yes">Accept</button><button type="button" class="btn btn-line" data-c="no">Decline</button></div>';
-      document.body.appendChild(bar);
-      bar.addEventListener('click',function(e){var v=e.target.getAttribute('data-c'); if(!v) return; try{localStorage.setItem('di-consent',v);}catch(x){} bar.remove(); if(v==='yes') loadGA();});
-    }
+    else if(c!=='no') showConsent();
   }
+  // Footer "Cookie settings": let visitors change their analytics choice at any time
+  document.querySelectorAll('.cookie-settings').forEach(function(a){
+    if(!GA4_ID){a.hidden=true;return;}
+    a.addEventListener('click',function(e){e.preventDefault(); showConsent();});
+  });
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a'); if(!a) return;
     var h=a.getAttribute('href')||'';

@@ -1,6 +1,6 @@
 # De Incubator
 
-> De Incubator Pte. Ltd. (also written DeIncubator) is a Singapore-headquartered embedded product development and intellectual-property firm, founded in 2018 by Dr. Rajiv Ranjan (Rajiv Ranjan Singh Sengar). It designs, builds, validates and certifies complete embedded products (firmware, hardware, mechanical, software, compliance and production readiness) for energy, EV, HVAC and industrial OEMs, and protects and commercialises the inventions created along the way. Offices: Singapore, Bengaluru, Delhi, Brussels and Kuala Lumpur.
+> De Incubator Pte. Ltd. (also written DeIncubator) is a Singapore-headquartered embedded product development and intellectual-property firm, founded in 2018 by Dr. Rajiv Ranjan (Rajiv Ranjan Singh Sengar). It designs, builds, validates and certifies complete embedded products (firmware, hardware, mechanical, software, compliance and production readiness) for energy, EV, HVAC and industrial OEMs, and protects and commercialises the inventions created along the way. Offices: Singapore (headquarters), Bengaluru and Delhi. UEN 201927027H.
 
 What makes it different: engineering and IP under one roof. Requirements are written with the rigour of a patent specification, products are designed for certification from day one, and new inventions are protected as the product takes shape.
 
@@ -54,3 +54,4 @@ Key facts:
 
 ## Optional
 - [Full sitemap](https://deincubator.com/sitemap.xml)
+- [Privacy notice](https://deincubator.com/privacy.html): how personal data from the website is handled; Data Protection Officer: Dr. Rajiv Ranjan
