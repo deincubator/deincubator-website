@@ -177,3 +177,8 @@ Version 54 (15 Dec 2026)
 - Mobile: smaller hero text so buttons show on the first screen; WhatsApp button hidden while the cookie banner is open.
 - Contact topics grouped (Engineering first, then Incubation, IP and advisory).
 - Accessibility: Industries and one insight heading order, NDA text box keyboard-reachable, descriptive incubation links, logo link name, larger footer tap targets.
+
+Version 55 (15 Dec 2026)
+- Lab photos added (images/lab): photo strip under "What we have delivered" on the homepage; bench photo on R&D lab setup (also its social-share image); inverter prototypes on Power electronics; control board on Engineering services.
+- R&D lab setup: added "Thermal and EMI" and "Reliability and environmental testing" lab types.
+- Mobile header: menu button no longer runs off small screens.
