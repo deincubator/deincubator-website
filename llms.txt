@@ -12,7 +12,7 @@ Key facts:
 
 ## Engineering services
 - [Embedded product development](https://deincubator.com/engineering.html): end-to-end product development for BESS, EV chargers, solar inverters, UPS and HVAC
-- [Power electronics firmware](https://deincubator.com/power-electronics-firmware.html): control firmware for inverters, converters, chargers and BMS
+- [Power electronics firmware](https://deincubator.com/power-electronics-firmware.html): control firmware for inverters, converters, solid-state transformers (SST), chargers and BMS
 - [Grid-code and grid-forming firmware](https://deincubator.com/grid-code-grid-forming-firmware.html): advanced grid functions, certification support and gap analysis
 - [Industries](https://deincubator.com/industries.html): railway, automotive, energy, medical, aerospace, space, telecoms, industrial automation and defence, with the standards for each
 - [R&D and test lab setup](https://deincubator.com/lab-setup.html): design, equipment planning, safety zoning and commissioning of power electronics, battery and HV DC labs

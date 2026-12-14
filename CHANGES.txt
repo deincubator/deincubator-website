@@ -186,3 +186,6 @@ Version 55 (15 Dec 2026)
 Version 56 (15 Dec 2026)
 - About us: new "Working with research laboratories" section with three photos from the October 2026 working session at IISc, Bengaluru.
 - Research support: IISc converter bench photo.
+
+Version 57 (15 Dec 2026)
+- Solid-state transformers (SST) added: Power electronics (What we build and Service data), homepage GaN and SiC problem line, Industries (Energy), Engineering services, R&D lab setup lab types, llms.txt.
