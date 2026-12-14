@@ -53,7 +53,7 @@ document.documentElement.classList.add('js');
   });
   var ef=document.getElementById('enquiry');
   // Contact form: pre-select the topic from the link the visitor followed (e.g. contact-us.html#ip-incubation)
-  var HASH_TOPICS={'#invest':/Investment/,'#engineering-incubation':/^Engineering incubation/,'#ip-incubation':/^IP incubation/,'#incubation':/Not sure which incubation/,'#board':/^Board, advisory/,'#ems':/^Energy management system/};
+  var HASH_TOPICS={'#invest':/Investment/,'#engineering-incubation':/^Engineering incubation/,'#ip-incubation':/^IP incubation/,'#incubation':/Not sure which incubation/,'#board':/^Board, advisory/,'#ems':/^Energy management system/,'#lab':/^R&D or test lab setup/};
   if(ef&&HASH_TOPICS[location.hash]){var s=ef.elements['interest'];for(var k=0;k<s.options.length;k++){if(HASH_TOPICS[location.hash].test(s.options[k].text)){s.selectedIndex=k;break;}}
     var ml=ef.querySelector('#name'); if(ml) setTimeout(function(){ef.scrollIntoView({block:'start'});},50);}
 
@@ -82,6 +82,7 @@ document.documentElement.classList.add('js');
       'embedded-security-edge-ai':'Engineering services: embedded security & Edge AI',
       'power-electronics-firmware':'Engineering services: power electronics & energy',
       'energy-management-system':'EMS benchmark and support',
+      'lab-setup':'R&D lab setup',
       'industrial-automation-hvac':'Engineering services: industrial automation & HVAC',
       'storage-uefi-firmware':'Engineering services: SSD, NVMe & UEFI firmware',
       'quantum-technologies':'Deep-tech due diligence & quantum','academic-research-support':'Academic research support',
@@ -95,7 +96,7 @@ document.documentElement.classList.add('js');
       else if(/^case-study-/.test(file)) topic='A project like this case study';
       else topic='General enquiry';
     }
-    if(file==='contact-us'){var ht={'#invest':'Investment','#engineering-incubation':'Engineering incubation','#ip-incubation':'IP incubation','#incubation':'Incubation (not sure which track)','#board':'Board & executive advisory','#ems':'EMS benchmark and support'}[location.hash]; if(ht) topic=ht;}
+    if(file==='contact-us'){var ht={'#invest':'Investment','#engineering-incubation':'Engineering incubation','#ip-incubation':'IP incubation','#incubation':'Incubation (not sure which track)','#board':'Board & executive advisory','#ems':'EMS benchmark and support','#lab':'R&D lab setup'}[location.hash]; if(ht) topic=ht;}
     var canon=document.querySelector('link[rel="canonical"]');
     var url=canon?canon.href:location.href.split('#')[0];
     var msg='Hello Dr. Rajiv, CEO, De Incubator, I found you on your website.\n\n'+

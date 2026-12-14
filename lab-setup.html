@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R&amp;D and Test Lab Setup for Power Electronics and Battery | De Incubator</title>
+<meta name="description" content="We design, equip and commission power electronics, battery and high-voltage DC R&amp;D labs: architecture, safety zoning, optimised equipment lists and training.">
+<link rel="canonical" href="https://deincubator.com/lab-setup.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#070A12">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="De Incubator">
+<meta property="og:title" content="R&amp;D and Test Lab Setup for Power Electronics and Battery | De Incubator">
+<meta property="og:description" content="We design, equip and commission power electronics, battery and high-voltage DC R&amp;D labs: architecture, safety zoning, optimised equipment lists and training.">
+<meta property="og:url" content="https://deincubator.com/lab-setup.html">
+<meta property="og:image" content="https://deincubator.com/images/og-image.png">
+<meta property="og:locale" content="en_SG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DeIncubator">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://deincubator.com/#org", "name": "De Incubator Pte. Ltd.", "alternateName": ["De Incubator", "DeIncubator", "DE Incubator", "De-Incubator", "Disruptive Incubation-As-A-Service"], "url": "https://deincubator.com/", "logo": "https://deincubator.com/images/logo.png", "image": "https://deincubator.com/images/og-image.png", "description": "Singapore-based engineering and IP incubator. Embedded firmware and hardware engineering from specification to product for battery energy storage (BESS), solar inverters, UPS, EV chargers, HVAC, industrial automation and medical devices, plus patents, IP incubation, technical due diligence and Disruptive Incubation-as-a-Service (DIAAS).", "email": "corporate@deincubator.com", "telephone": "+65-8225-3649", "address": {"@type": "PostalAddress", "streetAddress": "10 Anson Road, #10-11, International Plaza", "addressLocality": "Singapore", "postalCode": "079903", "addressCountry": "SG"}, "areaServed": ["Singapore", "India", "Worldwide"], "knowsAbout": ["Battery energy storage systems (BESS)", "Embedded firmware", "Embedded hardware design", "Requirements engineering", "Power electronics firmware", "Solar inverters and microinverter grid codes", "Battery management systems", "EV chargers and battery swapping", "UPS firmware", "HVAC controls", "Building automation protocols (BACnet)", "Industrial protocols (HART, PROFINET, Modbus)", "Industrial IoT", "Embedded security", "Secure boot, MCUboot and TF-M", "Arm TrustZone", "Product cybersecurity (IEC 62443, EU Cyber Resilience Act)", "Functional safety up to SIL 4 (IEC 61508, ISO 26262, EN 50716 / EN 50128, MIL-STD-882E)", "Defence environmental and EMC qualification (MIL-STD-810H, MIL-STD-461H)", "DO-178C and DO-254", "Server management security (DMTF SPDM, Redfish)", "Edge AI", "NAND flash and SSD firmware", "NVMe and PCIe", "UEFI firmware", "Information security management (ISO/IEC 27001:2022 ISMS)", "Patents and IP strategy", "Startup incubation", "Satellite IoT"], "founder": {"@type": "Person", "name": "Dr. Rajiv Ranjan", "jobTitle": "CEO"}, "sameAs": ["https://www.linkedin.com/company/de-incubator-pte-ltd-singapore/", "https://www.facebook.com/de.incubator.98", "https://www.instagram.com/deincubator/", "https://www.x.com/DeIncubator", "https://www.youtube.com/channel/UCD_gukUSoH3kXiBCp1Pxvbw", "https://www.pinterest.com/DeIncubator", "https://www.youtube.com/@disruptiveincubation-as-a-4308"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "R&D and test lab setup", "serviceType": "Engineering laboratory design and commissioning", "description": "We design, equip and commission power electronics, battery and high-voltage DC R&D labs: architecture, safety zoning, optimised equipment lists and training.", "provider": {"@id": "https://deincubator.com/#org"}, "url": "https://deincubator.com/lab-setup.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deincubator.com/"}, {"@type": "ListItem", "position": 2, "name": "Engineering", "item": "https://deincubator.com/engineering.html"}, {"@type": "ListItem", "position": 3, "name": "R&D lab setup", "item": "https://deincubator.com/lab-setup.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you sell the equipment?", "acceptedAnswer": {"@type": "Answer", "text": "No. We are vendor-neutral. We specify, compare and recommend; you buy directly or through your preferred vendors."}}, {"@type": "Question", "name": "Can you work within a startup budget?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We phase the bill of materials: what you need for the first prototypes now, and what to add as the product moves toward certification."}}, {"@type": "Question", "name": "Can you help with an existing lab?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We review existing labs for safety gaps and missing test capability, and plan upgrades."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="De Incubator home"><img src="images/brand/emblem.webp" alt="De Incubator logo" width="72" height="30"><span><b>De Incubator</b><small>Deep-tech incubator, Singapore</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul><li class="has-sub"><a href="incubation.html">Incubation</a><ul class="sub"><li><a href="engineering-incubation.html"><b>Engineering incubation</b><span>We build your technology</span></a></li><li><a href="ip-incubation.html"><b>IP incubation</b><span>We protect and monetise your invention</span></a></li></ul></li><li class="has-sub"><a href="engineering.html">Engineering</a><ul class="sub"><li><a href="engineering.html"><b>Engineering services</b><span>Embedded, firmware and hardware</span></a></li><li><a href="industries.html"><b>Industries</b><span>Railway, automotive, energy, medical, defence</span></a></li><li><a href="lab-setup.html" aria-current="page"><b>R&amp;D lab setup</b><span>Power electronics, battery and HV DC labs</span></a></li><li><a href="engineering.html#standards"><b>Standards and protocols</b><span>Safety, aerospace, medical, security, energy</span></a></li><li><a href="functional-safety.html"><b>Functional safety</b><span>ISO 26262, IEC 61508, SIL 4</span></a></li><li><a href="energy-management-system.html"><b>Energy management (EMS)</b><span>Benchmark, build and support</span></a></li><li><a href="secure-commissioning.html"><b>Secure commissioning</b><span>Locked devices, verified installers, automatic warranty</span></a></li><li><a href="training.html"><b>Build-with-training</b><span>Solve the problem, grow your team</span></a></li></ul></li><li><a href="case-studies.html">Case studies</a></li><li><a href="insights.html">Insights</a></li><li><a href="clients-and-events.html">Clients</a></li><li class="has-sub sub-right"><a href="invention-disclosures.html">Research &amp; ventures</a><ul class="sub"><li><a href="invention-disclosures.html"><b>Invention pipeline</b><span>Ventures open to investors and partners</span></a></li><li><a href="quantum-technologies.html"><b>Quantum technologies</b><span>Consortium, due diligence and research</span></a></li><li><a href="academic-research-support.html"><b>Academic research support</b><span>Simulation and publication support</span></a></li><li><a href="books.html"><b>Books</b><span>Titles by our team</span></a></li></ul></li><li><a href="about-us.html">About</a></li><li class="has-sub sub-right"><a href="work-with-us.html">Work with us</a><ul class="sub"><li><a href="work-with-us.html"><b>Engagement models</b><span>Projects, teams and incubation</span></a></li><li><a href="board-advisory.html"><b>Board &amp; executive advisory</b><span>Board seats, councils and fractional roles</span></a></li></ul></li><li><a class="btn" href="contact-us.html">Contact us</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head"><div class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> / <a href="engineering.html">Engineering</a> / R&amp;D lab setup</p>
+<h1>R&amp;D and test lab setup</h1>
+<p class="lede">We design, equip and commission engineering labs for power electronics, battery and high-voltage DC development: the right equipment for your products and budget, safe 400 V work from day one, and a lab your team can use to build its first product.</p>
+<div class="actions"><a class="btn book-call" href="contact-us.html#lab">Plan your lab with us</a><a class="btn btn-line" href="case-study-power-electronics-rnd-lab.html">See a lab we set up</a></div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+<header><h2>Who it is for</h2></header>
+<div><ul class="ticks one">
+<li><strong>EV, battery storage and solar startups</strong> building their first inverter, charger or battery system.</li>
+<li><strong>OEMs moving into power electronics</strong> that need an in-house development and validation lab.</li>
+<li><strong>Universities and centres of excellence</strong> setting up teaching and research labs.</li>
+<li><strong>Government R&amp;D labs and incubators</strong> creating shared test facilities.</li>
+</ul></div>
+</div></section>
+
+<section class="section alt"><div class="wrap">
+<h2>How we set up a lab</h2>
+<ol class="steps" style="grid-template-columns:repeat(auto-fit,minmax(20rem,1fr))">
+<li><h3>Requirements</h3><p>What the lab must develop and test: voltage and power range, technologies such as GaN and SiC, target technology readiness level, and budget.</p></li>
+<li><h3>Architecture</h3><p>Grid-interactive and bidirectional power distribution, isolation, earthing, protection, and safety zoning for low-voltage, measurement and high-voltage work.</p></li>
+<li><h3>Optimised bill of materials</h3><p>Sources, loads, instruments, development hardware, magnetics, PCB tools, safety and software, selected against your budget, with vendors compared and a gap analysis of what to buy now and later.</p></li>
+<li><h3>Procurement and commissioning</h3><p>Support with quotes and vendors, installation, and commissioning of every power path and protection function.</p></li>
+<li><h3>Safety and SOPs</h3><p>Lockout and discharge procedures, PPE, emergency stop design, and training before anyone works on a live high-voltage bus.</p></li>
+<li><h3>First product in the lab</h3><p>We build the first converter or inverter with your engineers in the new lab, so the team learns on real hardware.</p></li>
+</ol>
+</div></section>
+
+<section class="section"><div class="wrap split">
+<header><h2>Labs we set up</h2></header>
+<div>
+<ul class="tags"><li>Power electronics and GaN/SiC</li><li>High-voltage DC bus (400 V class)</li><li>Battery and BMS</li><li>Grid-interactive and hybrid inverters</li><li>EV charging</li><li>Embedded and IoT</li><li>EMC pre-compliance</li><li>Hardware-in-the-loop</li></ul>
+<p>Each lab is planned around the products it will develop, with the tests that matter for them: double-pulse testing of power devices, efficiency and power-quality measurement, control-loop analysis, magnetics characterisation, thermal and EMI testing, and grid synchronisation.</p>
+</div>
+</div></section>
+
+<section class="section alt"><div class="wrap split">
+<header><h2>Why De Incubator</h2></header>
+<div>
+<p>We are product engineers, not equipment resellers. We specify a lab from the products it must build, because we build those products ourselves: <a href="power-electronics-firmware.html">solar inverters, BESS, UPS and EV chargers</a>, <a href="grid-code-grid-forming-firmware.html">grid-code firmware</a> and <a href="functional-safety.html">safety-critical systems</a>.</p>
+<p>That means no idle instruments bought too early, no missing equipment discovered at the first double-pulse test, and a safety design that reflects how high-voltage work is really done.</p>
+</div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+<header><h2>Common questions</h2></header>
+<div>
+<h3>Do you sell the equipment?</h3>
+<p>No. We are vendor-neutral. We specify, compare and recommend; you buy directly or through your preferred vendors.</p>
+<h3>Can you work within a startup budget?</h3>
+<p>Yes. We phase the bill of materials: what you need for the first prototypes now, and what to add as the product moves toward certification.</p>
+<h3>Can you help with an existing lab?</h3>
+<p>Yes. We review existing labs for safety gaps and missing test capability, and plan upgrades.</p>
+</div>
+</div></section>
+<section class="callout"><div class="wrap">
+<div><h2>Planning a lab?</h2><p>Tell us what you want to develop and your budget range. We&rsquo;ll reply with how we would approach it.</p></div>
+<div class="actions" style="margin-top:0"><a class="btn book-call" href="contact-us.html#lab">Plan your lab with us</a><a class="btn btn-line" href="contact-us.html">Book a 30-minute call</a></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>De Incubator Pte. Ltd.</h2>
+        <address>10 Anson Road, #10-11, International Plaza<br>Singapore 079903</address>
+        <p style="margin-top:.75rem"><a href="mailto:corporate@deincubator.com">corporate@deincubator.com</a><br><a href="tel:+6582253649">+65 8225 3649</a></p>
+        <p class="muted">Offices in Singapore, Bengaluru and Delhi.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="why-de-incubator.html">Why De Incubator</a></li>
+          <li><a href="engineering-incubation.html">Engineering incubation</a></li>
+          <li><a href="ip-incubation.html">IP incubation</a></li>
+          <li><a href="board-advisory.html">Board &amp; executive advisory</a></li>
+          <li><a href="academic-research-support.html">Research support</a></li>
+          <li><a href="engineering.html">Engineering services</a></li>
+          <li><a href="industries.html">Industries</a></li><li><a href="engineering.html#standards">Standards and protocols</a></li><li><a href="functional-safety.html">Functional safety</a></li><li><a href="energy-management-system.html">Energy management (EMS)</a></li>
+          <li><a href="secure-commissioning.html">Secure commissioning</a></li>
+          <li><a href="training.html">Build-with-training</a></li>
+          <li><a href="embedded-iot-engineering.html">Embedded &amp; IoT</a></li>
+          <li><a href="embedded-security-edge-ai.html">Embedded security &amp; Edge AI</a></li>
+          <li><a href="power-electronics-firmware.html">Power electronics &amp; energy</a></li>
+          <li><a href="industrial-automation-hvac.html">Industrial automation &amp; HVAC</a></li>
+          <li><a href="storage-uefi-firmware.html">SSD, NVMe &amp; UEFI firmware</a></li>
+          <li><a href="satellite-iot.html">Satellite IoT &amp; CubeSats</a></li>
+          <li><a href="quantum-technologies.html">Quantum technologies</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
+          <li><a href="books.html">Books by Dr. Rajiv Ranjan</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="invention-disclosures.html">Invention disclosures</a></li>
+          <li><a href="work-with-us.html">Work with us</a></li>
+          <li><a href="ip-health-check.html">IP health check</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Follow us</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/de-incubator-pte-ltd-singapore/" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@disruptiveincubation-as-a-4308" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.x.com/DeIncubator" rel="noopener">X (Twitter)</a></li>
+          <li><a href="https://www.facebook.com/de.incubator.98" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/deincubator/" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© <span id="year">2026</span> De Incubator Pte. Ltd. All rights reserved. Disruptive Incubation-as-a-Service (DIAAS). <a href="disclaimer.html">Disclaimer</a></p>
+  </div>
+<a class="wa" href="https://wa.me/919900430281" rel="noopener">WhatsApp us</a>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

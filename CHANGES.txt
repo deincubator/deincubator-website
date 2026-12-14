@@ -161,3 +161,6 @@ Version 14 (14 Dec 2026)
 
 Version 51 (14 Dec 2026)
 - Removed Brussels and Kuala Lumpur offices from footer, FAQs and structured data (offices now Singapore, Bengaluru and Delhi).
+
+Version 52 (14 Dec 2026)
+- New service page lab-setup.html (R&D and test lab setup) and anonymised case study case-study-power-electronics-rnd-lab.html. Added to Engineering menu, case studies, Industries (Energy), Engineering and Power electronics pages, contact topic (#lab), WhatsApp topic, sitemap and llms.txt.
