@@ -192,3 +192,8 @@ Version 57 (15 Dec 2026)
 
 Version 58 (15 Dec 2026)
 - EMS page: solid-state transformer (SST) integration in EMS build and support, SST in "Why De Incubator", new FAQ (with structured data) on using SSTs with an EMS.
+
+Version 59 (15 Dec 2026)
+- "Do as you document, and document as you do" added as a working rule (Why De Incubator, Engineering incubation).
+- R&D lab setup: quote from Dr. Rajiv Ranjan on in-house labs.
+- Incubation: reskilling for experienced professionals; four candidate checks; "hand-holding at every stage" (also on Engineering incubation).
