@@ -1140,3 +1140,9 @@ body.consent-open .wa{display:none}
 .photo-strip figcaption,.photo-wide figcaption{font-size:.85rem;color:var(--ink-2);margin-top:.45rem;line-height:1.4}
 @media (max-width:760px){.photo-strip{grid-template-columns:1fr}}
 @media (max-width:440px){.brand small{font-size:.62rem;letter-spacing:0}.brand img{width:56px;height:auto}.nav-toggle{padding-left:.7rem;padding-right:.7rem}}
+/* v60: mobile menu scrolls inside the screen (it sits under the sticky header) */
+@media (max-width:1230px){
+  .nav.open{max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  body.nav-locked{overflow:hidden}
+}
+body.nav-locked .wa{display:none}

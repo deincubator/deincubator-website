@@ -7,7 +7,12 @@ document.documentElement.classList.add('js');
 (function(){
   // Mobile menu
   var b=document.querySelector('.nav-toggle'), n=document.getElementById('site-nav');
-  if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';});}
+  if(b&&n){
+    var fit=function(){ if(!n.classList.contains('open')) return; var h=document.querySelector('.site-header'); var top=h?h.getBoundingClientRect().bottom:0; n.style.maxHeight=Math.max(200,window.innerHeight-top)+'px'; };
+    b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';document.body.classList.toggle('nav-locked',o);if(o){fit();n.scrollTop=0;}else{n.style.maxHeight='';}});
+    window.addEventListener('resize',fit);
+    n.addEventListener('click',function(e){ if(e.target.closest('a')){n.classList.remove('open');b.setAttribute('aria-expanded',false);b.textContent='Menu';document.body.classList.remove('nav-locked');n.style.maxHeight='';} });
+  }
   var y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
 
   // Booking links: any element with class "book-call" opens the booking page once BOOKING_URL is set

@@ -197,3 +197,6 @@ Version 59 (15 Dec 2026)
 - "Do as you document, and document as you do" added as a working rule (Why De Incubator, Engineering incubation).
 - R&D lab setup: quote from Dr. Rajiv Ranjan on in-house labs.
 - Incubation: reskilling for experienced professionals; four candidate checks; "hand-holding at every stage" (also on Engineering incubation).
+
+Version 60 (15 Dec 2026)
+- Mobile menu fix: the open menu now scrolls inside the screen, so all items (About, Work with us, Contact) are reachable on phones; page behind is locked while the menu is open; menu closes after a tap; WhatsApp button hidden while the menu is open.
