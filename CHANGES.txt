@@ -200,3 +200,8 @@ Version 59 (15 Dec 2026)
 
 Version 60 (15 Dec 2026)
 - Mobile menu fix: the open menu now scrolls inside the screen, so all items (About, Work with us, Contact) are reachable on phones; page behind is locked while the menu is open; menu closes after a tap; WhatsApp button hidden while the menu is open.
+
+Version 61
+- Lab photos refreshed: sharper inverter control board close-up (images/lab/control-board-closeup.webp) and a new front-facing photo of Dr. Rajiv Ranjan at the power electronics bench (images/lab/engineer-at-bench.webp). Same file names, so homepage and engineering page pick them up automatically.
+- lab-setup.html: added a firmware bring-up photo (images/lab/firmware-bring-up.webp) below the test bench photo.
+- index.html: updated alt text for the bench photo.
