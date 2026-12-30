@@ -1,3 +1,23 @@
+DE INCUBATOR WEBSITE UPDATE (version 62), 31 December 2026
+Copy every file in this package into the ROOT of the deincubator-website repository (overwrite when asked), then commit
+in GitHub Desktop as "V62-Dedicated-Engineering-Centre" and push. 153 files (the menu link is on every page).
+
+NEW PAGE
+  dedicated-engineering-centre.html   Dedicated engineering centre (ODC): who it is for, three models (3-6 month pilot,
+                                      managed dedicated team, build-operate-transfer), how it works, what the team works on,
+                                      IP and data protection, one accountable partner, track record (STMicroelectronics ODC
+                                      via Capgemini, ISO 27001 first-time pass, 500 kVA utility approval, ARAI, 8+ grid codes),
+                                      FAQ with structured data, "Plan a pilot" call to action (contact-us.html#odc)
+ALL PAGES      Engineering menu: new item "Dedicated engineering centre"; footer: "Dedicated engineering centre (ODC)"
+why-de-incubator.html   new section "From design to approval to market" with the proof points
+engineering.html        standards: Taiwan grid-connection requirements added; new "Wireless charging" row (Qi)
+index.html              "Also available": Dedicated engineering centre (ODC)
+work-with-us.html       dedicated team model links to the new page
+contact-us.html         new topic "Dedicated engineering centre (ODC, build-operate-transfer)"
+assets/js/main.js       #odc preselects the new topic; WhatsApp topic for the new page
+sitemap.xml, llms.txt   new page added
+AFTER UPLOAD   Search Console: request indexing for dedicated-engineering-centre.html
+
 DE INCUBATOR WEBSITE UPDATE (version 8), 10 December 2026
 140 files: upload PART 1 and PART 2 separately (GitHub web upload takes at most 100 files at a time).
 
