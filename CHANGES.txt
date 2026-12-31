@@ -1,3 +1,20 @@
+DE INCUBATOR WEBSITE UPDATE (version 63), 31 December 2026
+Copy into the ROOT of the repository (overwrite when asked), commit as "V63-EdgeAI-Inverter-Insight" and push. 7 files.
+
+NEW ARTICLE
+  insight-edge-ai-gan-solar-hybrid-inverter.html   "Edge AI inside a GaN solar hybrid inverter: what it should do, and how
+                                                   to keep it safe" (Dr. Rajiv Ranjan, 31 Dec 2026). Public, outcome-level
+                                                   version of the internal edge AI feature catalogue: six areas, what AI must
+                                                   never do, eight safety principles, forecasting first. No feature IDs,
+                                                   project name, inputs/limits, priorities, roadmap or C4+C1 strategy.
+  pdf/insight-edge-ai-gan-solar-hybrid-inverter.pdf             PDF download
+  images/og/insight-edge-ai-gan-solar-hybrid-inverter.png       share image
+insights.html                        added to All articles (count 104; Power electronics 11) and structured data
+insights-power-electronics-energy.html   added (All 9 articles)
+index.html                           Latest insights: new article first
+sitemap.xml                          new article added
+AFTER UPLOAD   Search Console: request indexing for the new article; share on LinkedIn from Dr. Rajiv's profile.
+
 DE INCUBATOR WEBSITE UPDATE (version 62), 31 December 2026
 Copy every file in this package into the ROOT of the deincubator-website repository (overwrite when asked), then commit
 in GitHub Desktop as "V62-Dedicated-Engineering-Centre" and push. 153 files (the menu link is on every page).
