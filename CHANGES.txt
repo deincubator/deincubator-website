@@ -1,17 +1,14 @@
-DE INCUBATOR WEBSITE UPDATE (version 65), 1 January 2027
-Copy into the ROOT of the repository (overwrite when asked), commit as "V65-Remove-Dr-Title" and push.
+DE INCUBATOR WEBSITE UPDATE (version 66), 1 January 2027
+Copy into the ROOT of the repository (overwrite when asked), commit as "V66-Title-Events-Standards" and push.
+No links to stemxdeeptech.com (the two sites stay separate).
 
-"Dr." REMOVED BEFORE RAJIV RANJAN (approved by Rajiv Ranjan)
-  All HTML pages        ~1,690 mentions: bylines, author boxes, About us, Books, footer link "Books by Rajiv Ranjan",
-                        meta descriptions, alt text and structured data. Person schema: "honorificPrefix" removed;
-                        name "Rajiv Ranjan", alternateName "Rajiv Ranjan Singh Sengar".
-  pdf/*.pdf             all 103 article and case-study PDFs regenerated from the updated pages (same A4 layout,
-                        footer "De Incubator Pte. Ltd., Singapore · deincubator.com/<page> · Page X of Y").
-  images/og/*.png       share images: byline now "Rajiv Ranjan | De Incubator, Singapore" (103 images).
-  llms.txt and other text files updated.
-  Not changed: other people's titles (Dr. Himanshu Kumar, Dr. Mir Faizal, and others).
-
-AFTER UPLOAD
-  No indexing request needed; Google refreshes titles and snippets over the next weeks.
-  LinkedIn/WhatsApp link previews may show the old image until their caches refresh
-  (LinkedIn Post Inspector can refresh a specific URL).
+TITLE
+  Dr. Himanshu Kumar: "Chief Scientific Advisor" (was CTO) on about-us.html (incl. structured data), insights.html,
+  quantum-technologies.html, insight-phononic-side-channel-sensing.html and its PDF.
+ABOUT US
+  Dr. Himanshu Kumar: Adjunct Professor of Cosmology and Astrophysics, Delhi Technological University; author,
+  Applied Physics (JBC Press).
+EVENTS
+  clients-and-events.html: IMTMA workshop, December 2026 (advanced manufacturing and automation for young engineers).
+STANDARDS
+  engineering.html: EU Batteries Regulation (EU) 2023/1542 readiness.
