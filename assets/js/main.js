@@ -105,7 +105,7 @@ document.documentElement.classList.add('js');
     if(file==='contact-us'){var ht={'#invest':'Investment','#engineering-incubation':'Engineering incubation','#ip-incubation':'IP incubation','#incubation':'Incubation (not sure which track)','#board':'Board & executive advisory','#ems':'EMS benchmark and support','#lab':'R&D lab setup','#odc':'Dedicated engineering centre (ODC)','#test':'Production test and HIL','#space':'Space electronics','#deeptech':'Deep-tech engineering'}[location.hash]; if(ht) topic=ht;}
     var canon=document.querySelector('link[rel="canonical"]');
     var url=canon?canon.href:location.href.split('#')[0];
-    var msg='Hello Dr. Rajiv, CEO, De Incubator, I found you on your website.\n\n'+
+    var msg='Hello Rajiv Ranjan, CEO, De Incubator, I found you on your website.\n\n'+
       'Topic: '+topic+'\n'+
       'Page: '+pageTitle+'\n'+
       'Link: '+url+'\n\n'+

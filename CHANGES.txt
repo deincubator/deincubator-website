@@ -1,32 +1,17 @@
-DE INCUBATOR WEBSITE UPDATE (version 64), 1 January 2027
-Copy into the ROOT of the repository (overwrite when asked), commit as "V64-Test-Space-DeepTech-Pages" and push.
+DE INCUBATOR WEBSITE UPDATE (version 65), 1 January 2027
+Copy into the ROOT of the repository (overwrite when asked), commit as "V65-Remove-Dr-Title" and push.
 
-NEW PAGES
-  production-test-automation.html   Production test, HIL and end-of-line automation (who it is for, what we build,
-                                    how it works, standards, track record, FAQ, contact topic #test)
-  space-electronics.html            Space electronics: power, payload and test (EPS/PCDU, payload electronics,
-                                    on-board processing, firmware, EGSE, component resilience; no flight-heritage
-                                    claim; export-controlled work stays out of India; FAQ; contact topic #space)
-  deep-tech-engineering.html        Engineering for deep tech: fusion, quantum and photonics ("your scientists own
-                                    the physics; we engineer the rest"; power, control, safety, test, approvals, IP;
-                                    FAQ; contact topic #deeptech)
-
-SITE-WIDE
-  All pages: Engineering menu and footer Services list now include the three new pages.
-  contact-us.html + assets/js/main.js: three new contact topics and #test, #space, #deeptech links.
-
-INTERNAL LINKS
-  engineering.html                  three new rows in "What we engineer"
-  power-electronics-firmware.html   edge AI inverter article in Related insights; links to production test and ODC
-  embedded-security-edge-ai.html    edge AI inverter article in Related insights
-  satellite-iot.html                link to space electronics
-  quantum-technologies.html         link to deep-tech engineering
-  lab-setup.html                    link to production test
-  case-study-ssa-context-adaptive-payload.html   link to space electronics
-  dedicated-engineering-centre.html link to production test
-  sitemap.xml, llms.txt             new pages added
+"Dr." REMOVED BEFORE RAJIV RANJAN (approved by Rajiv Ranjan)
+  All HTML pages        ~1,690 mentions: bylines, author boxes, About us, Books, footer link "Books by Rajiv Ranjan",
+                        meta descriptions, alt text and structured data. Person schema: "honorificPrefix" removed;
+                        name "Rajiv Ranjan", alternateName "Rajiv Ranjan Singh Sengar".
+  pdf/*.pdf             all 103 article and case-study PDFs regenerated from the updated pages (same A4 layout,
+                        footer "De Incubator Pte. Ltd., Singapore · deincubator.com/<page> · Page X of Y").
+  images/og/*.png       share images: byline now "Rajiv Ranjan | De Incubator, Singapore" (103 images).
+  llms.txt and other text files updated.
+  Not changed: other people's titles (Dr. Himanshu Kumar, Dr. Mir Faizal, and others).
 
 AFTER UPLOAD
-  Search Console: request indexing for the three new pages.
-  Analytics: GA4 (G-21TFYM85FC) already records utm_campaign=leadN from outreach emails for visitors who accept
-  cookies (GA4 > Reports > Acquisition > Traffic acquisition > Session campaign).
+  No indexing request needed; Google refreshes titles and snippets over the next weeks.
+  LinkedIn/WhatsApp link previews may show the old image until their caches refresh
+  (LinkedIn Post Inspector can refresh a specific URL).

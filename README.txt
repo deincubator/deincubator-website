@@ -68,7 +68,7 @@ INSIGHTS, PDFs AND INVENTION DISCLOSURES
     banner automatically).
   - case-study-*.html are full, redacted case studies; they are linked from
     case-studies.html and also listed on insights.html.
-  - All articles are authored by Dr. Rajiv Ranjan, with his photo and LinkedIn
+  - All articles are authored by Rajiv Ranjan, with his photo and LinkedIn
     profile (https://www.linkedin.com/in/rajiv-ranjan-singh-sengar/).
   - insight-*.html pages marked "2021 archive" come from the earlier LinkedIn
     account. invention-disclosures.html is the investor-facing page;
