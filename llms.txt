@@ -17,6 +17,9 @@ Key facts:
 - [Industries](https://deincubator.com/industries.html): railway, automotive, energy, medical, aerospace, space, telecoms, industrial automation and defence, with the standards for each
 - [R&D and test lab setup](https://deincubator.com/lab-setup.html): design, equipment planning, safety zoning and commissioning of power electronics, battery and HV DC labs
 - [Dedicated engineering centre (ODC)](https://deincubator.com/dedicated-engineering-centre.html): dedicated power electronics, firmware, EMS and test teams in Bengaluru or Delhi, contracted in Singapore; pilot, managed team or build-operate-transfer
+- [Production test, HIL and end-of-line automation](https://deincubator.com/production-test-automation.html): HIL rigs, end-of-line stations, regression benches, EGSE and test traceability for power electronics, energy, space and deep-tech products
+- [Space electronics](https://deincubator.com/space-electronics.html): EPS/PCDU power, payload electronics, on-board processing, firmware, production test and EGSE for satellite and payload makers
+- [Engineering for deep tech](https://deincubator.com/deep-tech-engineering.html): power supplies, control and timing, safety interlocks, test, approvals and IP around fusion, quantum and photonic systems
 - [Functional safety consulting](https://deincubator.com/functional-safety.html): ISO 26262, IEC 61508, EN 50716 / EN 50128 and EN 50129 up to SIL 4, IEC 60730, MIL-STD-882E; safety concept, firmware and assessor-ready evidence
 - [Energy management system (EMS) benchmark](https://deincubator.com/energy-management-system.html): vendor-neutral 155-requirement benchmark against tier-1 enterprise EMS platforms, gap report, and paid build and support packages
 - [EU Cyber Resilience Act firmware readiness](https://deincubator.com/cyber-resilience-act-firmware.html): secure boot, signed updates, device identity and vulnerability handling

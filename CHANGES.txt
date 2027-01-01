@@ -1,244 +1,32 @@
-DE INCUBATOR WEBSITE UPDATE (version 63), 31 December 2026
-Copy into the ROOT of the repository (overwrite when asked), commit as "V63-EdgeAI-Inverter-Insight" and push. 7 files.
+DE INCUBATOR WEBSITE UPDATE (version 64), 1 January 2027
+Copy into the ROOT of the repository (overwrite when asked), commit as "V64-Test-Space-DeepTech-Pages" and push.
 
-NEW ARTICLE
-  insight-edge-ai-gan-solar-hybrid-inverter.html   "Edge AI inside a GaN solar hybrid inverter: what it should do, and how
-                                                   to keep it safe" (Dr. Rajiv Ranjan, 31 Dec 2026). Public, outcome-level
-                                                   version of the internal edge AI feature catalogue: six areas, what AI must
-                                                   never do, eight safety principles, forecasting first. No feature IDs,
-                                                   project name, inputs/limits, priorities, roadmap or C4+C1 strategy.
-  pdf/insight-edge-ai-gan-solar-hybrid-inverter.pdf             PDF download
-  images/og/insight-edge-ai-gan-solar-hybrid-inverter.png       share image
-insights.html                        added to All articles (count 104; Power electronics 11) and structured data
-insights-power-electronics-energy.html   added (All 9 articles)
-index.html                           Latest insights: new article first
-sitemap.xml                          new article added
-AFTER UPLOAD   Search Console: request indexing for the new article; share on LinkedIn from Dr. Rajiv's profile.
+NEW PAGES
+  production-test-automation.html   Production test, HIL and end-of-line automation (who it is for, what we build,
+                                    how it works, standards, track record, FAQ, contact topic #test)
+  space-electronics.html            Space electronics: power, payload and test (EPS/PCDU, payload electronics,
+                                    on-board processing, firmware, EGSE, component resilience; no flight-heritage
+                                    claim; export-controlled work stays out of India; FAQ; contact topic #space)
+  deep-tech-engineering.html        Engineering for deep tech: fusion, quantum and photonics ("your scientists own
+                                    the physics; we engineer the rest"; power, control, safety, test, approvals, IP;
+                                    FAQ; contact topic #deeptech)
 
-DE INCUBATOR WEBSITE UPDATE (version 62), 31 December 2026
-Copy every file in this package into the ROOT of the deincubator-website repository (overwrite when asked), then commit
-in GitHub Desktop as "V62-Dedicated-Engineering-Centre" and push. 153 files (the menu link is on every page).
+SITE-WIDE
+  All pages: Engineering menu and footer Services list now include the three new pages.
+  contact-us.html + assets/js/main.js: three new contact topics and #test, #space, #deeptech links.
 
-NEW PAGE
-  dedicated-engineering-centre.html   Dedicated engineering centre (ODC): who it is for, three models (3-6 month pilot,
-                                      managed dedicated team, build-operate-transfer), how it works, what the team works on,
-                                      IP and data protection, one accountable partner, track record (STMicroelectronics ODC
-                                      via Capgemini, ISO 27001 first-time pass, 500 kVA utility approval, ARAI, 8+ grid codes),
-                                      FAQ with structured data, "Plan a pilot" call to action (contact-us.html#odc)
-ALL PAGES      Engineering menu: new item "Dedicated engineering centre"; footer: "Dedicated engineering centre (ODC)"
-why-de-incubator.html   new section "From design to approval to market" with the proof points
-engineering.html        standards: Taiwan grid-connection requirements added; new "Wireless charging" row (Qi)
-index.html              "Also available": Dedicated engineering centre (ODC)
-work-with-us.html       dedicated team model links to the new page
-contact-us.html         new topic "Dedicated engineering centre (ODC, build-operate-transfer)"
-assets/js/main.js       #odc preselects the new topic; WhatsApp topic for the new page
-sitemap.xml, llms.txt   new page added
-AFTER UPLOAD   Search Console: request indexing for dedicated-engineering-centre.html
+INTERNAL LINKS
+  engineering.html                  three new rows in "What we engineer"
+  power-electronics-firmware.html   edge AI inverter article in Related insights; links to production test and ODC
+  embedded-security-edge-ai.html    edge AI inverter article in Related insights
+  satellite-iot.html                link to space electronics
+  quantum-technologies.html         link to deep-tech engineering
+  lab-setup.html                    link to production test
+  case-study-ssa-context-adaptive-payload.html   link to space electronics
+  dedicated-engineering-centre.html link to production test
+  sitemap.xml, llms.txt             new pages added
 
-DE INCUBATOR WEBSITE UPDATE (version 8), 10 December 2026
-140 files: upload PART 1 and PART 2 separately (GitHub web upload takes at most 100 files at a time).
-
-  All pages        Engineering menu and footer: new "Functional safety" item linking to functional-safety.html
-  functional-safety.html   removed IEC 61511, IEC 60079-11 and the hazard-analysis service (also from the FAQ)
-  engineering.html         standards table: removed IEC 61511 and IEC 60079-11;
-                           protocols table: removed FlashScan (written "FlashCan"), NOTIFIER/Honeywell's proprietary,
-                           patented fire-panel protocol. Now reads "CLIP fire-panel protocol".
-  embedded-iot-engineering.html   removed "IEC 60079-11 intrinsic safety" tag
-  sitemap.xml      regenerated
-
-DE INCUBATOR WEBSITE UPDATE (version 7), 10 December 2026
-Copy these files into the ROOT of the repository (overwrite when asked), then commit. Includes version 6 if not yet uploaded.
-
-NEW PAGE (for review before publishing)
-  functional-safety.html   Functional safety consulting: ISO 26262, IEC 61508, EN 50128/50129 up to SIL 4, IEC 61511,
-                           IEC 60730, IEC 60079-11, MIL-STD-882E, MISRA C. What we do, case studies, how we start,
-                           FAQ (incl. "ISO 26262 vs Automotive SPICE"). Targets "ISO 26262 consultant" searches.
-                           Uses only claims already made elsewhere on the site.
-  engineering.html         Functional safety block links to the new page
-  sitemap.xml              new page added (136 pages)
-  llms.txt                 new page added
-  Not yet in the top menu: add under Engineering once the page is approved.
-
-DE INCUBATOR WEBSITE UPDATE (version 6), 10 December 2026
-Copy these files into the ROOT of the repository (overwrite when asked), then commit. Only 9 files: one upload.
-
-SEARCH TUNING (based on Google Search Console data, 29 Nov - 7 Dec 2026)
-  engineering.html     title, description, H1 and intro now target "firmware engineering services" and
-                       "firmware development services" (was position 36-86)
-  index.html           title and description now lead with the brand, so the homepage no longer competes
-                       with engineering.html for the same searches
-  insight-secure-embedded-linux-yocto.html      title/description: secure boot, hardening, OTA (busiest page, 282 impressions)
-  case-study-secure-firmware-architecture.html  title/description: "secure firmware design", STM32 TrustZone
-  case-study-sil4-railway-interlocking.html     title/description: "SIL 4 railway signalling" (already position 8.6)
-  case-studies.html    title/description: "firmware development case studies"
-  incubation.html      title, description and intro: "deep-tech incubator in Singapore and India"
-  sitemap.xml          dates regenerated from GitHub history (replaces the hand-edited dates)
-
-DE INCUBATOR WEBSITE UPDATE (version 5), 10 December 2026
-IMPORTANT: version 4 was only partly uploaded (23 of about 140 files reached GitHub). This package contains EVERY file that
-differs from GitHub, so it completes version 4 and adds version 5. GitHub's web upload accepts at most 100 files at a time:
-upload in two batches, or use GitHub Desktop (free) to copy the whole folder in one commit.
-
-SEARCH VISIBILITY
-  llms.txt                          new: plain-language company summary and key page links for AI search tools
-                                    (ChatGPT, Perplexity, Claude, Gemini)
-  8d7077e2ff1eabea1cb82cc37b3a82fe.txt   new: IndexNow key file (must stay in the site root)
-  .github/workflows/indexnow.yml    new: after each push, tells Bing and other IndexNow engines about every page
-                                    in sitemap.xml (Bing also feeds ChatGPT search, Copilot, DuckDuckGo, Yahoo)
-  all pages                         structured data now lists name variants: De Incubator, DeIncubator, DE Incubator,
-                                    De-Incubator, Disruptive Incubation-As-A-Service
-
-PLUS everything in version 4 below (Build-with-training, MIL-STD claims, menu, training page).
-
-DE INCUBATOR WEBSITE UPDATE (version 4), 9 December 2026
-Copy every file in this package into the ROOT of the deincubator-website repository (overwrite when asked), then commit and push.
-
-NEW ENGAGEMENT MODEL: BUILD-WITH-TRAINING
-  work-with-us.html     8th engagement model "Build-with-training programme": workshop on the client's own product,
-                        co-development with their engineers, structured handover; priced per milestone. "Seven" -> "Eight".
-  training.html         rebuilt as Build-with-training programmes: how a programme runs (workshop on your product ->
-                        co-develop -> hand over), workshop-only vs programme, and 11 programmes in four tracks, each
-                        with a workshop lab and "What we build together":
-                          Safety, security and compliance: Functional safety for firmware teams (IEC 61508, ISO 26262,
-                            EN 50716/50128, MIL-STD-882E); EU Cyber Resilience Act; three secure-firmware workshops
-                          Power electronics and energy: EMC design for power electronics; Battery state estimation
-                          Defence and aerospace: Edge AI on microcontrollers and ASICs for defence and security;
-                            Designing electronics for MIL-STD-810H and MIL-STD-461H (export-control note)
-                          Engineering method and IP: Requirements engineering to patent-level rigour; Patents for R&D engineers
-                        Each has its own link, e.g. training.html#edge-ai-defence. New title, description, structured data.
-  Menu (all pages)      Engineering > "Build-with-training: Solve the problem, grow your team"; footer link renamed.
-  index.html            "Also available" gains a Build-with-training card.
-  engineering.html      link renamed "Build-with-training programmes for your team".
-  contact-us.html       new topic "Build-with-training programme or workshop".
-
-MIL-STD CLAIMS added wherever IEC 61508 / ISO 26262 / SIL 4 are claimed
-  MIL-STD-882E (system safety, the defence counterpart of IEC 61508 / ISO 26262),
-  MIL-STD-810H with Change 1 (environmental), MIL-STD-461H (EMC, released April 2026; supersedes 461G)
-  index.html, engineering.html (461G -> 461H and 461G), engineering-incubation.html, embedded-iot-engineering.html,
-  work-with-us.html, insights-embedded-systems-security.html, and the structured data on every page.
-
-ALSO
-  assets/css/style.css   programme card styles
-  sitemap.xml            lastmod updated for changed pages
-
-DE INCUBATOR WEBSITE UPDATE (version 3), 9 December 2026
-Copy every file in this package into the ROOT of the deincubator-website repository (overwrite when asked), then commit and push.
-
-MENU (all pages)
-  Quantum, Research and Books are now one "Research & ventures" dropdown (Invention pipeline, Quantum technologies,
-  Academic research support, Books), placed after Clients. Top-level menu goes from 11 to 9 items, and investors get
-  a menu route to the invention pipeline for the first time.
-
-UPDATED PAGES
-  index.html                    investor block focuses on the venture open for investment; AI data quality, quantum sensing
-                                and Virtual Varsity bullets removed (still on invention-disclosures.html); International
-                                Consortium for Quantum Computing section removed (still on quantum-technologies.html);
-                                Academic research support removed from "Also available" (still in menu and footer)
-  contact-us.html               confidentiality note now links to the online NDA (nda.html)
-  ip-health-check.html          same NDA link beside the form
-  work-with-us.html             "Six ways to engage" corrected to "Seven" (seven models are listed)
-  clients-and-events.html       two outbound links switched to https
-  case-study-*.html (12)        "At a glance" box above section 1 (sector, platform, standards, role, result), using only
-                                facts already stated in each case study
-  assets/css/style.css          .cs-glance styles (desktop, mobile and print)
-
-NOT YET DONE
-  PDFs in pdf/ do not include the new "At a glance" boxes. Re-save the 12 case-study PDFs from Chrome (Ctrl+P) if wanted.
-
-DE INCUBATOR WEBSITE UPDATE (version 2), 9 December 2026
-This package replaces the earlier one. Copy every file in this folder into the ROOT of the deincubator-website repository (overwrite when asked), then commit and push.
-
-NEW PAGES (7)
-  matter-protocol-engineering.html            Matter implementation, testing and certification support
-  cyber-resilience-act-firmware.html          EU Cyber Resilience Act readiness for embedded products
-  grid-code-grid-forming-firmware.html        Grid-code and grid-forming inverter firmware
-  case-study-grid-code-microinverter-firmware.html
-  case-study-nand-onfi-toggle-ddr-optimisation.html
-  case-study-hvac-system-management-protocols.html
-  case-study-edge-ai-driver-monitoring-asic.html
-
-UPDATED PAGES
-  index.html                    headline now "Complete embedded product development" (firmware, hardware, mechanical, software, compliance, production readiness); delivered rows and problems list rewritten with no client or project names; Matter, 64 Edge AI features, SIL 4 grouping, HART 5/6/7; Honeywell removed
-  clients-and-events.html       Honeywell logo and text removed (this page and the homepage clients block are the only places that name clients)
-  case-studies.html             client lines removed from all entries; four existing entries now link to full case studies (no duplicates added)
-  why-de-incubator.html, engineering-incubation.html, work-with-us.html   client names removed from proof lines
-  engineering.html              retitled "Embedded product development services"; Recent delivered work section; Matter row in the standards table
-  embedded-iot-engineering.html Matter card
-  embedded-security-edge-ai.html 64 Edge AI features line
-  industrial-automation-hvac.html HART 5, 6 and 7
-  contact-us.html               new topics (cyber compliance, grid-code, Matter, Edge AI / storage) and a hint on what to include
-  about-us.html                 wording only; no individual added
-  insights.html, insights-embedded-systems-security.html, insights-power-electronics-energy.html   new case studies listed
-  sitemap.xml                   new URLs; dates refreshed
-
-Version 9 (10 Dec 2026) - claims audit
-- CLIP fire-panel protocol replaced with generic "addressable fire-panel loop protocols".
-- Standards brought to current editions: VDE-AR-N 4105:2026-03, EN 50549-1:2019+A1:2023, UL 1741 SB, IEEE 1547-2018, AS/NZS 4777.2:2020 Amd 2:2024, NRS 097-2-1:2024, OCPP 2.1, ISO 15118-2/-20, MISRA C:2025, Automotive SPICE 4.0, ISO 14001:2026, ISO 9001 2026 edition, ISO/IEC 27001:2022.
-- EN 50716 named as successor to EN 50128 (withdrawn 30 Oct 2026), site-wide incl. structured data and llms.txt.
-- Corrections: EN 50271 (gas detection) replaced by IEC 63027 (PV DC arc detection); "UL / IEC 61683" -> IEC 61683; DO-178B shown with DO-178C; Mbed marked legacy (Arm end of life July 2026); SIL spacing; AEC-Q100 spelling.
-- Decisions: TÜV SIL 2 / SIL 3 and Qi kept (evidence held); ISO/IEC 27001 reworded as ISMS implementation for clients.
-
-Version 10 (10 Dec 2026)
-- New insight: AI-Guided Kernel Optimization Engine (AKOE) requirements and system design, with PDF (pdf/insight-ai-guided-kernel-optimization-engine.pdf), redrawn deployment diagram and social image. Listed on Insights, the embedded hub, sitemap and llms.txt.
-- Engineering page: new section "Why our kernel and silicon work isn't public" with FAQ structured data.
-- Fixed stray "None" text after the topic label on 47 insight pages.
-
-Version 11 (10 Dec 2026)
-- New service page: energy-management-system.html (EMS benchmark: domain list and 6 sample requirements public; full 155-point benchmark sold as paid packages). Added to Engineering menu, footer, contact-form topic (#ems), WhatsApp topic, cross-links, sitemap and llms.txt.
-
-Version 12 (14 Dec 2026)
-- New page industries.html: railway, automotive, energy, medical, aerospace, space, telecoms, industrial automation, defence, each with standards and links. Added to Engineering menu, footer, homepage and engineering page links, sitemap, llms.txt.
-
-Version 13 (14 Dec 2026)
-- Three new insights: VPP and carrier-grade NAT; edge AI and robotics in industrial automation; Yocto embedded Linux product roadmap (with PDFs and social images), linked from Insights, the embedded hub and the Industries page.
-- Removed unsourced percentage claims from three insights (semiconductor program management, automotive compute, secure boot) and regenerated their PDFs.
-
-Version 14 (14 Dec 2026)
-- About page: corrected Prof. T. Viswanathan spelling and role (former Director, CSIR INSDOC; IISc professor; author of Telecommunication Switching Systems and Networks).
-
-Version 51 (14 Dec 2026)
-- Removed Brussels and Kuala Lumpur offices from footer, FAQs and structured data (offices now Singapore, Bengaluru and Delhi).
-
-Version 52 (14 Dec 2026)
-- New service page lab-setup.html (R&D and test lab setup) and anonymised case study case-study-power-electronics-rnd-lab.html. Added to Engineering menu, case studies, Industries (Energy), Engineering and Power electronics pages, contact topic (#lab), WhatsApp topic, sitemap and llms.txt.
-
-Version 53 (14 Dec 2026)
-- Removed India Accelerator everywhere (client logo and image, About us, Why De Incubator, Board advisory).
-- Added BOM analysis and optimisation: Engineering services (Lifecycle and compliance), Engineering incubation (deliverable and FAQ with JSON-LD), Industries (Industrial automation).
-
-Version 54 (15 Dec 2026)
-- Fixed remaining Brussels and Kuala Lumpur mentions (homepage stat now 3 offices, homepage and contact descriptions, contact page, Work with us, llms.txt).
-- Header tagline changed to "Product engineering and IP, Singapore" on all pages.
-- New privacy notice (privacy.html) with DPO Dr. Rajiv Ranjan; privacy line under contact and IP health check forms; Privacy notice and Cookie settings links in every footer; consent banner links to the notice and can be reopened.
-- UEN 201927027H in every footer and in Organisation structured data.
-- Mobile: smaller hero text so buttons show on the first screen; WhatsApp button hidden while the cookie banner is open.
-- Contact topics grouped (Engineering first, then Incubation, IP and advisory).
-- Accessibility: Industries and one insight heading order, NDA text box keyboard-reachable, descriptive incubation links, logo link name, larger footer tap targets.
-
-Version 55 (15 Dec 2026)
-- Lab photos added (images/lab): photo strip under "What we have delivered" on the homepage; bench photo on R&D lab setup (also its social-share image); inverter prototypes on Power electronics; control board on Engineering services.
-- R&D lab setup: added "Thermal and EMI" and "Reliability and environmental testing" lab types.
-- Mobile header: menu button no longer runs off small screens.
-
-Version 56 (15 Dec 2026)
-- About us: new "Working with research laboratories" section with three photos from the October 2026 working session at IISc, Bengaluru.
-- Research support: IISc converter bench photo.
-
-Version 57 (15 Dec 2026)
-- Solid-state transformers (SST) added: Power electronics (What we build and Service data), homepage GaN and SiC problem line, Industries (Energy), Engineering services, R&D lab setup lab types, llms.txt.
-
-Version 58 (15 Dec 2026)
-- EMS page: solid-state transformer (SST) integration in EMS build and support, SST in "Why De Incubator", new FAQ (with structured data) on using SSTs with an EMS.
-
-Version 59 (15 Dec 2026)
-- "Do as you document, and document as you do" added as a working rule (Why De Incubator, Engineering incubation).
-- R&D lab setup: quote from Dr. Rajiv Ranjan on in-house labs.
-- Incubation: reskilling for experienced professionals; four candidate checks; "hand-holding at every stage" (also on Engineering incubation).
-
-Version 60 (15 Dec 2026)
-- Mobile menu fix: the open menu now scrolls inside the screen, so all items (About, Work with us, Contact) are reachable on phones; page behind is locked while the menu is open; menu closes after a tap; WhatsApp button hidden while the menu is open.
-
-Version 61
-- Lab photos refreshed: sharper inverter control board close-up (images/lab/control-board-closeup.webp) and a new front-facing photo of Dr. Rajiv Ranjan at the power electronics bench (images/lab/engineer-at-bench.webp). Same file names, so homepage and engineering page pick them up automatically.
-- lab-setup.html: added a firmware bring-up photo (images/lab/firmware-bring-up.webp) below the test bench photo.
-- index.html: updated alt text for the bench photo.
+AFTER UPLOAD
+  Search Console: request indexing for the three new pages.
+  Analytics: GA4 (G-21TFYM85FC) already records utm_campaign=leadN from outreach emails for visitors who accept
+  cookies (GA4 > Reports > Acquisition > Traffic acquisition > Session campaign).
